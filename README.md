@@ -28,6 +28,9 @@ Turns the history of a law into a git repository.
   [joaquin-rossi/git-law-va-codex-iuris-canonici](https://github.com/joaquin-rossi/git-law-va-codex-iuris-canonici).
 - [`un-charter`](laws/un-charter): the Charter of the United Nations since 1945, with the
   Statute of the International Court of Justice, in English. Not published yet.
+- [`va-universi-dominici-gregis`](laws/va-universi-dominici-gregis): the apostolic constitution
+  on the vacancy of the Apostolic See and the election of the Pope since 1996, in Latin, with
+  everything else in English. Not published yet.
 
 ## Layout
 

@@ -1,0 +1,17 @@
+{% if proposal.procedure %}
+{{ proposal.procedure }}({{ proposal.id }}): {{ proposal.subject }}
+{% else %}
+original(1996): {{ proposal.subject }}
+{% endif %}
+
+{% if proposal.procedure %}
+Procedure: {{ proposal.procedure }}
+{% endif %}
+Promulgated: {{ proposal.decided }}
+In-force: {{ proposal.in_force }}
+{% for source in proposal.sources %}
+Source: {{ source }}
+{% endfor %}
+{% for coauthor in coauthors %}
+Co-authored-by: {{ coauthor.name }} <{{ coauthor.email }}>
+{% endfor %}
