@@ -38,6 +38,8 @@ class Git:
 class Build:
     path: Path
     commits: dict  # Proposal id -> commit hash.
+    heads: dict  # Proposal id -> commit that its branch has before it is merged.
+    versions: dict  # Proposal id -> {version id: commit hash}.
     trees: dict  # Proposal id -> {path: content}.
     parents: dict  # Proposal id -> id of the proposal it starts from.
     main: str
@@ -77,14 +79,17 @@ def message(law, proposal, commits):
     ) + "\n"
 
 
-def signature(law, proposal, tick):
-    author = proposal.author
-    committer = proposal.committer or author
-    if proposal.date.year < EPOCH_YEAR:
+def git_date(law, date):
+    """Incomplete dates become the first day they can be."""
+    year, month, day = date.first
+    return f"{year:04}-{month:02}-{day:02}T12:00:00{law.utc_offset}"
+
+
+def signature(law, author, committer, date, in_force, tick):
+    if date.year < EPOCH_YEAR:
         authored = committed = f"@{tick} +0000"
     else:
-        authored = f"{proposal.date}T12:00:00{law.utc_offset}"
-        committed = f"{proposal.in_force or proposal.date}T12:00:00{law.utc_offset}"
+        authored, committed = git_date(law, date), git_date(law, in_force or date)
     return {
         "GIT_AUTHOR_NAME": author,
         "GIT_AUTHOR_EMAIL": law.email(author),
@@ -114,45 +119,71 @@ def build(law, path):
     git = Git(path)
     git("init", "-q", "-b", "main")
     index = {"GIT_INDEX_FILE": str(path.resolve() / ".git" / "build-index")}
-    blobs, commits, trees, parents = {}, {}, {}, {}
+    blobs, commits, heads, versions, trees, parents = {}, {}, {}, {}, {}, {}
     previous = ""  # Last proposal integrated in main.
     tick = 0
 
-    for id in law.order:
-        proposal = law.proposals[id]
-        parent = proposal.base or previous
-        base = trees.get(parent, {"README.md": law.readme})
-        tree = apply(proposal, base, trees)
-        tree["README.md"] = law.readme
-        require(not parent or tree != base, f"{id}: changes nothing")
-        check_revert(proposal, tree, trees, parents)
-
+    def commit(tree, parent, text, *signed):
+        nonlocal tick
         write_blobs(git, blobs, tree.values())
         git("read-tree", "--empty", env=index)
         entries = "".join(f"100644 {blobs[tree[file]]}\t{file}\n" for file in sorted(tree))
         git("update-index", "--index-info", input=entries, env=index)
-
-        if proposal.date.year < EPOCH_YEAR:
+        if signed[2].year < EPOCH_YEAR:
             tick += 1
-        commits[id] = git(
-            "commit-tree",
-            git("write-tree", env=index),
-            *(["-p", commits[parent]] if parent else []),
-            input=message(law, proposal, commits),
-            env=signature(law, proposal, tick),
-        )
-        trees[id], parents[id] = tree, parent
-        if parent:
+        parent = ["-p", parent] if parent else []
+        env = signature(law, *signed, tick)
+        return git("commit-tree", git("write-tree", env=index), *parent, input=text, env=env)
+
+    def text_after(proposal, parent):
+        base = trees.get(parent, {"README.md": law.readme})
+        tree = apply(proposal, base, trees)
+        tree["README.md"] = law.readme
+        require(not parent or tree != base, f"{proposal.id}: changes nothing")
+        return tree
+
+    for id in law.history:
+        proposal = law.proposals[id]
+        signed = proposal.author, proposal.committer or proposal.author, proposal.date, proposal.in_force
+        opened_on = law.opened_on(proposal)
+        head, tree, versions[id] = commits.get(opened_on), trees.get(opened_on), {}
+        for version in proposal.versions:
+            missing = set(version.delete) - set(tree)
+            require(not missing, f"{id}: version {version.id} cannot delete {sorted(missing)}")
+            amended = {file: tree[file] for file in tree if file not in version.delete} | version.files
+            require(amended != tree, f"{id}: version {version.id} changes nothing")
+            text = law.render("version.txt", proposal=proposal, version=version) + "\n"
+            head = commit(amended, head, text, version.author, version.author, version.date, None)
+            tree, versions[id][version.id] = amended, head
+            git("update-ref", f"refs/heads/{version.branch}", head)
+
+        # The branch keeps every version. Main gets a single commit.
+        text = message(law, proposal, commits)
+        merged = proposal.state == "merged"
+        if proposal.versions or proposal.merge_after:
+            final = text_after(proposal, opened_on)
+            if final != tree:
+                head = commit(final, head, text, *signed)
+            heads[id], trees[id], parents[id] = head, final, opened_on
+        if merged or id not in heads:
+            parent = previous if merged else opened_on
+            trees[id], parents[id] = text_after(proposal, parent), parent
+            commits[id] = commit(trees[id], commits.get(parent), text, *signed)
+            heads.setdefault(id, commits[id])
+        else:
+            commits[id] = heads[id]
+        check_revert(proposal, trees[id], trees, parents)
+        if proposal is not law.root:
             git("update-ref", f"refs/heads/{proposal.branch}", commits[id])
         for tag in proposal.tags:
             git("tag", tag, commits[id])
-        if proposal.state == "merged":
+        if merged:
             previous = id
 
     git("update-ref", "refs/heads/main", commits[previous])
     (path / ".git" / "build-index").unlink()
     git("reset", "-q", "--hard", "main")
-    return Build(path, commits, trees, parents, commits[previous])
+    return Build(path, commits, heads, versions, trees, parents, commits[previous])
 
 
 def main():

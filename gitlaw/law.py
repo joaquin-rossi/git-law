@@ -1,6 +1,5 @@
 """Load and validate a law: its settings, its templates and its proposals."""
 
-import datetime
 import re
 import unicodedata
 from dataclasses import dataclass, field, fields
@@ -9,9 +8,13 @@ from pathlib import Path
 import jinja2
 import yaml
 
-STATES = {"merged", "closed", "draft"}
+from . import dates
+from .dates import Date
+
+STATES = {"merged", "closed", "open", "draft"}
 TREES = {"patch", "replace", "restore"}
 TEMPLATES = {"commit", "pull-request-title", "pull-request", "superseded", "release"}
+RESERVED = {"type", "version", "law", "proposal"}  # Names that reviews cannot declare.
 REFERENCE = re.compile(r"\{pr:([\w-]+)\}")
 
 
@@ -22,6 +25,30 @@ class LawError(Exception):
 def require(condition, message):
     if not condition:
         raise LawError(message)
+
+
+class Loader(yaml.SafeLoader):
+    """YAML reads 0533 as an octal number. Here it is a year."""
+
+    def construct_yaml_int(self, node):
+        if re.fullmatch(r"-?0\d{3}", node.value):
+            return node.value
+        return super().construct_yaml_int(node)
+
+
+Loader.add_constructor("tag:yaml.org,2002:int", Loader.construct_yaml_int)
+
+
+def read(path):
+    return yaml.load(path.read_text(encoding="utf-8"), Loader)
+
+
+def read_files(root):
+    return {
+        file.relative_to(root).as_posix(): file.read_text(encoding="utf-8")
+        for file in sorted(root.rglob("*"))
+        if file.is_file()
+    }
 
 
 def slug(name):
@@ -41,6 +68,19 @@ class ReviewType:
 
 
 @dataclass
+class Version:
+    """An earlier text of a proposal, before it was amended."""
+
+    id: str
+    subject: str
+    branch: str
+    files: dict
+    author: str
+    date: Date | None = None  # The date of its first review, unless given.
+    delete: list = field(default_factory=list)
+
+
+@dataclass
 class Proposal:
     id: str
     number: int  # Pull request number. Zero for the root commit.
@@ -51,12 +91,14 @@ class Proposal:
     description: str
     files: dict
     procedure: str = ""
-    decided: datetime.date | None = None  # The date of the last review, unless given.
-    proposed: datetime.date | None = None  # For drafts, which have no decision.
-    in_force: datetime.date | None = None
+    decided: Date | None = None  # The date of the last review, unless given.
+    proposed: Date | None = None  # For drafts, which have no decision.
+    in_force: Date | None = None
     coauthors: list = field(default_factory=list)
     committer: str = ""  # Who made the last review, unless given.
     base: str = ""
+    merge_after: str = ""  # A later pull request that is merged before this one.
+    versions: list = field(default_factory=list)
     milestone: str = ""
     labels: list = field(default_factory=list)
     tags: list = field(default_factory=list)
@@ -98,6 +140,39 @@ class Law:
     readme: str
     proposals: dict
     templates: jinja2.Environment
+
+    @property
+    def history(self):
+        """Every proposal in the order in which it is built, which is that of main."""
+        history = []
+
+        def add(id):
+            history.append(id)
+            for other in self.order:
+                if self.proposals[other].merge_after == id:
+                    add(other)
+
+        for id in self.order:
+            if not self.proposals[id].merge_after:
+                add(id)
+        return history
+
+    def merged_with(self, id):
+        """The proposal whose merge brings this one: itself, unless it waits."""
+        while self.proposals[id].merge_after:
+            id = self.proposals[id].merge_after
+        return self.proposals[id]
+
+    def opened_on(self, proposal):
+        """What main contains when the pull request is opened."""
+        if proposal.base:
+            return proposal.base
+        merged = [
+            id
+            for id in self.history
+            if self.proposals[id].state == "merged" and self.merged_with(id).number < proposal.number
+        ]
+        return merged[-1] if merged else ""
 
     @property
     def root(self):
@@ -142,18 +217,40 @@ def fill(values, required, optional, where):
     return {name: values.get(name) for name in [*required, *optional]}
 
 
+def parse_date(value, where):
+    try:
+        return None if value is None else dates.parse(value)
+    except ValueError as error:
+        raise LawError(f"{where}: {error}") from None
+
+
+def load_versions(directory, data):
+    """Read the versions of a proposal, oldest first."""
+    versions = []
+    for values in data.get("versions", []):
+        where = f"{directory.name}: version {values.get('id')}"
+        fill(values, ["id", "subject"], ["author", "date", "delete"], where)
+        values = {"author": data["author"], **values, "date": parse_date(values.get("date"), where)}
+        files = read_files(directory / "versions" / values["id"])
+        versions.append(Version(branch=f"version/{directory.name}/{values['id']}", files=files, **values))
+    folder = directory / "versions"
+    folders = {d.name for d in folder.iterdir()} if folder.exists() else set()
+    ids = [version.id for version in versions]
+    require(len(set(ids)) == len(ids), f"{directory.name}: versions has duplicates")
+    require(folders <= set(ids), f"{directory.name}: undeclared versions {sorted(folders - set(ids))}")
+    return versions
+
+
 def load_proposal(directory, number, procedures, types):
     id = directory.name
-    data = yaml.safe_load((directory / "proposal.yaml").read_text(encoding="utf-8"))
+    data = read(directory / "proposal.yaml")
     unknown = set(data) - {f.name for f in fields(Proposal)}
     require(not unknown, f"{id}: unknown {sorted(unknown)}")
-    root = directory / "files"
-    files = {
-        file.relative_to(root).as_posix(): file.read_text(encoding="utf-8")
-        for file in sorted(root.rglob("*"))
-        if file.is_file()
-    }
+    for name in ("decided", "proposed", "in_force"):
+        data[name] = parse_date(data.get(name), f"{id}: {name}")
+    data["versions"] = load_versions(directory, data)
     description = (directory / "description.md").read_text(encoding="utf-8").strip()
+    files = read_files(directory / "files")
     proposal = Proposal(id=id, number=number, description=description, files=files, **data)
 
     procedure = procedures.get(proposal.procedure) if number else {}
@@ -161,26 +258,36 @@ def load_proposal(directory, number, procedures, types):
     proposal.values = fill(
         proposal.values, procedure.get("required", []), procedure.get("optional", []), f"{id}: values"
     )
+    versions = {version.id: version for version in proposal.versions}
+    steps = [*versions, None]  # A review without a version is about the final text.
     reviews = []
     for review in proposal.reviews:
         values = dict(review)
-        name = values.pop("type", None)
+        name, version = values.pop("type", None), values.pop("version", None)
         require(name in procedure.get("reviews", []), f"{id}: {proposal.procedure} does not take a {name}")
+        require(version in steps, f"{id}: {name}: unknown version {version}, or out of order")
+        steps = steps[steps.index(version):]
         kind = types[name]
         values = fill(values, kind.required, kind.optional, f"{id}: {name}")
-        reviews.append({"type": name, **values})
+        if kind.date_field:
+            values[kind.date_field] = parse_date(values[kind.date_field], f"{id}: {name}")
         by, decided = kind.by or values.get(kind.by_field), values.get(kind.date_field)
+        if version:
+            versions[version].date = versions[version].date or decided
+        reviews.append({"type": name, "version": versions.get(version), **values})
     proposal.reviews = reviews
     if reviews and proposal.state == "merged":
         proposal.committer = proposal.committer or by or ""
     if reviews:
         proposal.decided = proposal.decided or decided
+    for version in proposal.versions:
+        version.date = version.date or proposal.date
     return proposal
 
 
 def load(path):
     path = Path(path)
-    settings = yaml.safe_load((path / "law.yaml").read_text(encoding="utf-8"))
+    settings = read(path / "law.yaml")
     types = {name: ReviewType(**kind) for name, kind in settings.pop("reviews").items()}
     law = Law(
         path=path,
@@ -208,8 +315,21 @@ def validate(law):
     templates = set(law.templates.list_templates())
     missing = (TEMPLATES | {f"reviews/{name}" for name in law.reviews}) - {t.rsplit(".", 1)[0] for t in templates}
     require(not missing, f"missing templates: {sorted(missing)}")
+    if any(proposal.versions for proposal in law.proposals.values()):
+        require("version.txt" in templates, "missing templates: ['version']")
+    for name, kind in law.reviews.items():
+        declared = {*kind.required, *kind.optional}
+        require(not declared & RESERVED, f"{name}: reserved names {sorted(declared & RESERVED)}")
+        require(not kind.date_field or kind.date_field in declared, f"{name}: undeclared date_field")
+    require("version" not in law.procedures, "version is a reserved name")
     for name, procedure in law.procedures.items():
         require(set(procedure.get("reviews", [])) <= set(law.reviews), f"{name}: unknown review")
+    for proposal in law.proposals.values():
+        id, target = proposal.id, law.proposals.get(proposal.merge_after)
+        if proposal.merge_after:
+            require(target and proposal.state == target.state == "merged", f"{id}: merge_after needs merged proposals")
+            require(target.number > proposal.number > 0, f"{id}: merge_after needs a later proposal")
+    position = {id: number for number, id in enumerate(law.history)}
     for proposal in law.proposals.values():
         id = proposal.id
         require(proposal.state in STATES, f"{id}: bad state")
@@ -217,7 +337,9 @@ def validate(law):
         require(proposal.date, f"{id}: needs decided or proposed")
         require(set(proposal.labels) <= set(law.labels), f"{id}: unknown label")
         require(not proposal.milestone or proposal.milestone in milestones, f"{id}: unknown milestone")
-        if proposal is not law.root:
+        if proposal is law.root:
+            require(proposal.state == "merged" and not proposal.versions, f"{id}: the first one is only a commit")
+        else:
             in_main = proposal.state == "merged"
             require(in_main != bool(proposal.base), f"{id}: only proposals outside main take a base")
         references = set(REFERENCE.findall(proposal.description))
@@ -225,4 +347,4 @@ def validate(law):
         references |= {x for x in (proposal.base, proposal.restore_from, proposal.superseded_by) if x}
         require(references <= known, f"{id}: unknown proposals {references - known}")
         for other in {*proposal.reverts, *proposal.partially_reverts, proposal.base, proposal.restore_from} - {""}:
-            require(law.proposals[other].number < proposal.number, f"{id}: {other} comes later")
+            require(position[other] < position[id], f"{id}: {other} comes later")

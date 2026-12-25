@@ -46,7 +46,7 @@ def render_reviews(law, proposal):
 def render_releases(law):
     """Name, tag and notes of each release, oldest first."""
     releases, changes, previous = [], [], None
-    for id in law.order:
+    for id in law.history:
         proposal = law.proposals[id]
         if proposal.state != "merged":
             continue
@@ -92,10 +92,10 @@ class GitHub:
         return items
 
 
-def publish(law, result):
-    github = GitHub(law.repo)
+def publish(law, result, github=None, remote=""):
+    github = github or GitHub(law.repo)
     git = Git(result.path)
-    remote = f"git@github.com:{law.repo}.git"
+    remote = remote or f"git@github.com:{law.repo}.git"
 
     def push(*refs):
         git("push", "-q", remote, *refs)
@@ -103,6 +103,35 @@ def publish(law, result):
     def change(method, path, data=None):
         time.sleep(PAUSE)
         return github.repository(method, path, data)
+
+    def known(proposal):
+        return {result.commits[proposal.id], result.heads[proposal.id], *result.versions[proposal.id].values()}
+
+    def opening(proposal):
+        """The commit a pull request starts with: its first version."""
+        return next(iter(result.versions[proposal.id].values()), result.heads[proposal.id])
+
+    def move(proposal, commit):
+        """Point the branch of an open pull request to another commit."""
+        pull = pulls[proposal.number]
+        if pull["head"]["sha"] == commit:
+            return
+        push(f"+{commit}:refs/heads/{proposal.branch}")
+        for _ in range(30):
+            pull = pulls[proposal.number] = github.repository("GET", f"pulls/{proposal.number}")
+            if pull["head"]["sha"] == commit:
+                return
+            time.sleep(PAUSE)
+        raise RuntimeError(f"#{proposal.number} did not move to {commit}")
+
+    def merge(proposal):
+        """Moving main to the same commit marks the pull request as merged."""
+        if not pulls[proposal.number].get("merged_at"):
+            move(proposal, result.commits[proposal.id])
+            push(f"{result.commits[proposal.id]}:refs/heads/main")
+        for other in law.pull_requests:
+            if other.merge_after == proposal.id:
+                merge(other)
 
     if github.call("GET", f"repos/{law.repo}", missing_ok=True) is None:
         name = law.repo.split("/")[1]
@@ -119,13 +148,12 @@ def publish(law, result):
     for number, pull in pulls.items():
         expected = law.pull_requests[number - 1] if number < len(law.order) else None
         require(
-            expected and pull["head"]["sha"] == result.commits[expected.id],
+            expected and pull["head"]["sha"] in known(expected),
             f"{law.repo} has a different pull request #{number}: delete the repository first",
         )
 
     if not remote_main:
         push(f"{result.commits[law.root.id]}:refs/heads/main")
-        remote_main = result.commits[law.root.id]
     labels = {label["name"] for label in github.every("labels")}
     for name in sorted(labels - set(law.labels)):
         github.repository("DELETE", f"labels/{name.replace(' ', '%20')}")
@@ -139,16 +167,22 @@ def publish(law, result):
     waiting = []  # Open pull requests whose result is still pending.
 
     def resolve():
-        nonlocal remote_main
         for proposal in waiting:
             pull = pulls[proposal.number]
-            done = github.repository("GET", f"issues/{proposal.number}/comments?per_page=100")
-            for comment in render_reviews(law, proposal)[len(done):]:
-                change("POST", f"issues/{proposal.number}/comments", {"body": comment})
-            if proposal.state == "merged" and not pull.get("merged_at"):
-                # Moving main to the same commit marks the pull request as merged.
-                push(f"{result.commits[proposal.id]}:refs/heads/main")
-            elif proposal.state == "closed" and pull["state"] == "open":
+            settled = pull.get("merged_at") or pull["state"] == "closed"
+            done = len(github.repository("GET", f"issues/{proposal.number}/comments?per_page=100"))
+            comments = render_reviews(law, proposal)
+            for number in range(done, len(comments)):
+                version = proposal.reviews[number]["version"] if number < len(proposal.reviews) else None
+                if not settled:
+                    commits = result.versions[proposal.id]
+                    move(proposal, commits[version.id] if version else result.heads[proposal.id])
+                change("POST", f"issues/{proposal.number}/comments", {"body": comments[number]})
+            if not settled:
+                move(proposal, result.heads[proposal.id])
+            if proposal.state == "merged" and not proposal.merge_after:
+                merge(proposal)
+            elif proposal.state == "closed" and not settled:
                 github.repository("PATCH", f"pulls/{proposal.number}", {"state": "closed"})
         waiting.clear()
 
@@ -156,12 +190,13 @@ def publish(law, result):
         # Proposals voted on the same day stay open together, unless one
         # starts from another.
         if waiting and (
-            waiting[0].date != proposal.date
-            or result.parents[proposal.id] in {other.id for other in waiting}
+            not proposal.date.exact
+            or waiting[0].date != proposal.date
+            or law.merged_with(law.opened_on(proposal)) in waiting
         ):
             resolve()
         if proposal.number not in pulls:
-            push(f"{result.commits[proposal.id]}:refs/heads/{proposal.branch}")
+            push(f"{opening(proposal)}:refs/heads/{proposal.branch}")
             title = render_title(law, proposal)
             pull = change("POST", "pulls", {
                 "title": title,
@@ -189,6 +224,9 @@ def publish(law, result):
     for title in law.milestones["close"]:
         github.repository("PATCH", f"milestones/{milestones[title]}", {"state": "closed"})
 
+    for proposal in law.pull_requests:
+        for version in proposal.versions:
+            push(f"{result.versions[proposal.id][version.id]}:refs/heads/{version.branch}")
     push("--tags")
     published = {release["tag_name"] for release in github.every("releases")}
     releases = render_releases(law)

@@ -13,6 +13,8 @@ Turns the history of a law into a git repository.
 | A version in force | A tag and a release |
 | Voted on the same day | A milestone |
 | A campaign without a final text | A draft pull request |
+| Approved, but not yet in force | An open pull request |
+| A text amended before it passed | Several commits in a branch, one in `main` |
 
 `main` is always the text that was applied at the time, legitimate or not.
 
@@ -34,6 +36,7 @@ laws/<name>/
     proposal.yaml        authors, dates, reviews, sources
     description.md       body of the pull request
     files/               the files the proposal adds or changes
+    versions/<version>/  the same, for each earlier version of the text
 ```
 
 Each law declares its own rules in `law.yaml`: how it can change, who votes, and
@@ -69,7 +72,40 @@ text, in any language. [`tests/laws/club-rules`](tests/laws/club-rules) is a
 small complete example.
 
 Descriptions and templates can link to another proposal with `{pr:<id>}`.
-Dates are always `YYYY-MM-DD`, except inside quoted text.
+
+### Versions
+
+For a text that was amended on its way, list the earlier versions, oldest first.
+A review can say which one it was about; otherwise it is about the final text.
+The commit message comes from `templates/version.txt`.
+
+```yaml
+versions:
+  - id: house
+    subject: Charge twenty coins
+    author: House
+reviews:
+  - type: house
+    version: house
+    date: 2003-04-01
+```
+
+The pull request shows every version. Before it is merged, a single commit with
+the final text replaces them, and each version stays in `version/<id>/<version>`.
+
+### Stages
+
+When a law takes effect in parts, each part is a proposal. Those already approved
+but not yet in force are `state: open`, with a `base`. A part that takes effect after a later
+pull request says so with `merge_after: <id>`: it keeps its number, but reaches
+`main` after that one.
+
+### Dates
+
+Dates are `YYYY-MM-DD`, except inside quoted text. Old ones can be incomplete, as
+in ISO 8601-2: `1140-05`, `1140`, `1140~` (approximate), `1140?` (uncertain),
+`1140%` (both) or `0449/0451` (some time between the two). Templates can use
+`exact`, `year`, `approximate` and `uncertain`.
 
 ## Use
 

@@ -1,0 +1,16 @@
+title: Allow guests
+subject: allow guests
+procedure: motion
+state: merged
+author: Grace
+values:
+  room: Library
+tags: [v3]
+release: Rules with guests
+
+reviews:
+  - type: assembly
+    date: 2009-03-01
+    members: 1000
+    votes_for: 300
+    votes_against: 100

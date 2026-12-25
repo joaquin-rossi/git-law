@@ -1,0 +1,14 @@
+title: Open on weekends
+subject: open on weekends
+procedure: motion
+state: merged
+author: Ada
+values:
+  room: Library
+
+reviews:
+  - type: assembly
+    date: 2008-02-01
+    members: 1000
+    votes_for: 300
+    votes_against: 100

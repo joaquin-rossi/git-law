@@ -8,8 +8,14 @@ milestone: Meeting of 2003
 values:
   room: Library
 
+versions:
+  - id: board
+    subject: Charge twenty coins
+    author: Board
+
 reviews:
   - type: board
+    version: board
     date: 2003-04-01
     advice: recommended
   - type: assembly

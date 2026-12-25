@@ -1,5 +1,5 @@
 {% set total = votantes or votos_si + votos_no %}
-**Cuerpo Electoral: {{ "aprobada" if proposal.state == "merged" else "rechazada" }}** ({{ fecha }})
+**Cuerpo Electoral: {{ "rechazada" if proposal.state == "closed" else "aprobada" }}** ({{ fecha }})
 
 | | Cantidad | Porcentaje |
 |---|---:|---:|

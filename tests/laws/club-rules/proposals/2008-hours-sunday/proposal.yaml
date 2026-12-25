@@ -1,0 +1,13 @@
+title: Open on Sundays
+subject: open on Sundays
+procedure: stage
+state: merged
+merge_after: 2009-guests
+author: Ada
+in_force: 2010-01-01
+
+reviews:
+  - type: stage
+    date: 2008-02-01
+    approved_in: 2008-hours
+    effective: 2010-01-01

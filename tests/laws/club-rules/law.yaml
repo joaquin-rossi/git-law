@@ -3,7 +3,15 @@ repo: example/club-rules
 description: The rules of an invented chess club
 email_domain: club.invalid
 utc_offset: '+00:00'
-order: [2001-rules, 2003-fees, 2005-merge, 2006-fees-again]
+order:
+  - 1950-rules
+  - 2003-fees
+  - 2005-merge
+  - 2006-fees-again
+  - 2008-hours
+  - 2008-hours-sunday
+  - 2009-guests
+  - 2010-clocks
 milestones:
   close: [Meeting of 2003]
   open: []
@@ -18,6 +26,9 @@ procedures:
     reviews: [board, assembly]
   decree:
     reviews: [decree]
+  # A part of a motion that takes effect later. It is not voted on again.
+  stage:
+    reviews: [stage]
 
 reviews:
   board:
@@ -32,3 +43,6 @@ reviews:
     by_field: officer
     date_field: date
     required: [date, officer]
+  stage:
+    date_field: date
+    required: [date, approved_in, effective]
