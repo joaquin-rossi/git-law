@@ -22,7 +22,7 @@ Remind the user to do this by hand:
 
 - Turn off "Allow comments on individual commits", in the settings of the repository,
   under Commits. GitHub has no known API for it, and otherwise outsiders can comment.
-- Add the repository to the scheduled task that runs `update-law`, in
+- Add the repository to the scheduled task that runs `law-update`, in
   [claude.ai/code/routines](https://claude.ai/code/routines). Otherwise it cannot do the
   dry run of that law.
 
@@ -64,6 +64,8 @@ What only applies to one law goes in `laws/<name>/CLAUDE.md`, in its language.
   with its misprints, and if it is missing, say so and label the proposal.
 - Edit an article only if the proposal expressly changed it.
 - If sources disagree, say so in the description or in the notes of the review.
+- If an error is already in the published `main`, `publish` cannot fix it. Leave the data
+  as it is, and say in the description of the proposal what is wrong and what the source says.
 - Dates are `YYYY-MM-DD`, except inside quoted text.
 - Drafts are only for serious campaigns that still lack a text or a confirmed vote. A
   campaign is serious if it has an identifiable promoter, says what it wants to change,
