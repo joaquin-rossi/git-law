@@ -3,7 +3,6 @@ description: La historia de la Constitución uruguaya en git
 email_domain: constitucion.invalid
 utc_offset: '-03:00'
 
-# The position in this list is the pull request number (the root commit has none).
 order:
   - 1830-constitucion
   - 1912-procedimiento
@@ -66,7 +65,6 @@ order:
   - 2029-reforma
   - 2029-paridad
 
-# In creation order.
 milestones:
   close:
     - Plebiscito del 1917-11-25
@@ -107,8 +105,6 @@ numbers:
   thousands: .
   decimal: ','
 
-# How the law can change, and the reviews each way takes. Branches are
-# procedure/id. A procedure can also declare "required" and "optional" values.
 procedures:
   ley:
     reviews: [votacion]
@@ -127,8 +123,6 @@ procedures:
   dictadura:
     reviews: [decreto, plebiscito]
 
-# Kinds of review: who decides, and the fields each proposal fills in. Each kind
-# has a template in templates/reviews/.
 reviews:
   plebiscito:
     by: Cuerpo Electoral
