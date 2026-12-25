@@ -1,0 +1,54 @@
+# git-law
+
+Turns the history of a law into a git repository. [README.md](README.md) explains
+the format; keep it current when the format or the publisher changes.
+
+## Commands
+
+```sh
+python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
+.venv/bin/python -m unittest
+.venv/bin/python -m gitlaw.build laws/<name> out/<name>   # local, safe
+.venv/bin/python -m gitlaw.publish laws/<name>            # writes to GitHub
+```
+
+Publish only when asked. Never edit a generated repository: fix the data here.
+
+## The metaphor
+
+When in doubt, do what git would do.
+
+- A pull request is the proposal: its description says what it changes and why.
+- A review is a comment, one for each vote or decision. Results go there, never in
+  titles, labels or descriptions.
+- Merged or closed is the outcome.
+- A commit subject says what the change does, not which act did it.
+- `main` is linear, with one commit for each merged proposal, and holds the text
+  that was applied at the time, legitimate or not.
+
+## Engine
+
+- `gitlaw/` knows nothing about any country, procedure or language. Whatever is
+  specific goes in `law.yaml`, the templates or the proposals.
+- Builds are deterministic: no clocks, randomness or network.
+- `publish` never rewrites `main` and never deletes a repository.
+- Generated repositories are closed to outsiders. This one accepts issues and
+  pull requests.
+- Out of scope: law without an official text, or with several parallel authorities.
+- Every feature needs a test. `tests/laws/club-rules` is the example law.
+
+## Data
+
+- Use official texts and cite the source. Never invent or complete a text: copy it
+  with its misprints, and if it is missing, say so and label the proposal.
+- Edit an article only if the proposal expressly changed it.
+- If sources disagree, say so in the description or in the notes of the review.
+- Dates are `YYYY-MM-DD`, except inside quoted text.
+- Drafts are only for serious campaigns that still lack a text or a confirmed vote.
+
+## Style
+
+- English, except inside `laws/constitucion-uruguay`, which is in Spanish.
+- Do not add comments about how the engine works in `laws/`; that goes in the README.
+- Keep documents short.
+- Commits and pull requests carry no AI attribution.
