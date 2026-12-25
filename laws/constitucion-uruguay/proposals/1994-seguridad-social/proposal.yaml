@@ -11,6 +11,13 @@ sources:
   - https://web.archive.org/web/20010211111710/http://www.parlamento.gub.uy/Constituciones/Const994.htm
 
 reviews:
+  - type: firmas
+    date: 1994-05-27
+    validas: 241610
+    notas: Es justo el diez por ciento de los 2.416.095 inscriptos, y el acta de la Corte da la misma cifra para {pr:1994-educacion}. No se encontró cuántas firmas se entregaron.
+    fuente:
+      nombre: Diario de Sesiones de la Asamblea General, 1995-02-15, págs. 5 y 6
+      url: https://archive.org/details/UruguayDiarioSesiones_AG_073_001
   - type: plebiscito
     date: 1994-11-27
     habilitados: 2328478
