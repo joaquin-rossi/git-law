@@ -23,12 +23,12 @@ leave the data alone where they do not, and write the doubt down in the pull req
 
 1. Read CLAUDE.md, README.md, and the `law.yaml` and README of the law.
 2. `git fetch`, then look at the pull requests of git-law:
-   - Open, from the branch `update/<law>`: an earlier run. Continue on that branch,
+   - Open, from `update/<law>` or `update/<law>-<n>`: an earlier run. Continue on that branch,
      keep the commits of others, and merge `origin/main` into it.
    - Open, from another branch: do not repeat what it already does.
    - Closed without merging: do not propose the same again without new facts.
 3. Otherwise create `update/<law>` from `origin/main`. If the branch is left over from a
-   pull request that is no longer open, add a suffix: `update/<law>-2`. Work in a clean
+   pull request that is no longer open, add the next number: `update/<law>-2`. Work in a clean
    checkout and leave uncommitted work of others alone.
 4. Create `.venv` as CLAUDE.md says, if it is missing.
 
