@@ -68,6 +68,11 @@ order:
   - 2029-reforma
   - 2029-paridad
   - 2029-orientales
+  - 2029-receso
+  - 2029-ciclo-electoral
+  - 2026-remuneraciones
+  - 2029-umbrales
+  - 2026-allanamientos
 
 milestones:
   close:
