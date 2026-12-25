@@ -139,3 +139,9 @@ delete it on GitHub and publish again. `publish` never deletes a repository, and
 refuses to touch one with a different history.
 
 Fix mistakes here, not in the generated repositories.
+
+## License
+
+Copyright (C) 2026 Joaquín Rossi. Licensed under the GNU Affero General Public
+License, version 3 or any later version (`AGPL-3.0-or-later`). See
+[LICENSE](LICENSE).
