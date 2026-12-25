@@ -47,6 +47,8 @@ When in doubt, do what git would do.
 
 ## Data
 
+What only applies to one law goes in `laws/<name>/CLAUDE.md`, in its language.
+
 - Include what would change the text of the law and was enacted or voted on, plus the
   drafts below. Leave out laws that only interpret it, and campaigns that ended without
   a vote, unless they were already published as drafts.
@@ -54,8 +56,6 @@ When in doubt, do what git would do.
   sources. Do not guess which articles it would have changed.
 - `superseded_by` is for proposals that lost to another one voted on the same day, not
   for those that merely failed on that day.
-- In Uruguay, `v<year>` and a release mark each text approved in a plebiscite, once for
-  each day, plus the one of 1830. `golpe-<year>` marks the last commit before a coup.
 - Use official texts and cite the source. Never invent or complete a text: copy it
   with its misprints, and if it is missing, say so and label the proposal.
 - Edit an article only if the proposal expressly changed it.
@@ -68,7 +68,7 @@ When in doubt, do what git would do.
 
 ## Style
 
-- English, except inside `laws/constitucion-uruguay`, which is in Spanish.
+- The project is in English. Each law in `laws/` is in its own language.
 - Do not add comments about how the engine works in `laws/`; that goes in the README.
 - Keep documents short.
 - Commits and pull requests carry no AI attribution.
