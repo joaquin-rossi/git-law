@@ -1,0 +1,21 @@
+title: Fin del Estatuto de la Revolución Argentina
+subject: dejar de aplicar el Estatuto de 1966
+procedure: caducidad
+state: merged
+decided: 1973-05-25
+author: Junta de Comandantes en Jefe
+milestone: Gobierno de facto 1966–1973
+tags:
+  - golpe-1976
+sources:
+  - https://archivos.juridicas.unam.mx/www/bjv/libros/10/4737/14.pdf
+reverts:
+  - '1966-estatuto'
+  - '1970-reforma-estatuto'
+  - '1971-reforma-estatuto'
+  - '1972-candidatos'
+delete:
+  - actos-de-facto/1966-acta.md
+  - actos-de-facto/1966-estatuto.md
+  - actos-de-facto/1970-reforma-del-estatuto.md
+  - actos-de-facto/1972-reforma-del-estatuto.md

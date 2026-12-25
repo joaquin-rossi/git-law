@@ -1,0 +1,24 @@
+title: Constitución de 1949
+subject: incluir derechos sociales y la reelección presidencial
+procedure: convencion
+state: merged
+in_force: 1949-03-16
+author: Partido Peronista
+milestone: Convención de 1949
+tags:
+  - v1949
+  - golpe-1955
+release: Constitución de 1949
+sources:
+  - https://web.archive.org/web/20200331144550/http://www.saij.gob.ar/docs-f/ediciones/libros/Constituciones_argentinas.pdf
+  - https://archivos.juridicas.unam.mx/www/bjv/libros/5/2113/21.pdf
+tree: replace
+
+reviews:
+  - type: necesidad
+    by: Congreso
+    date: 1948-08-27
+    notas: Ley 13.233.
+  - type: convencion
+    by: Convención Nacional Constituyente
+    date: 1949-03-11

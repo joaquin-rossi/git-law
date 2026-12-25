@@ -1,0 +1,19 @@
+title: Proyecto del Senado
+subject: declarar la necesidad de la reforma según el Senado
+procedure: convencion
+state: closed
+base: '1983-fin-estatuto'
+author: Partido Justicialista
+labels:
+  - texto-pendiente
+sources:
+  - https://blog.garcialema.com.ar/una-reforma-consensuada-progresivamente/
+
+reviews:
+  - type: necesidad
+    by: Cámara de Senadores
+    date: 1993-10-21
+    notas: Con dos tercios de todos sus miembros. No lo votó la Cámara de Diputados.
+    fuente:
+      nombre: García Lema
+      url: https://blog.garcialema.com.ar/una-reforma-consensuada-progresivamente/

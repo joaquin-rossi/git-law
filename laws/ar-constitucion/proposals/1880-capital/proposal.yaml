@@ -1,0 +1,20 @@
+title: Capital en Buenos Aires
+subject: fijar la capital en la ciudad de Buenos Aires
+procedure: convencion
+state: closed
+base: '1866-exportaciones'
+author: Congreso de la Nación
+labels:
+  - texto-pendiente
+  - por-verificar
+sources:
+  - https://es.wikipedia.org/wiki/Historia_constitucional_de_Argentina
+
+reviews:
+  - type: necesidad
+    by: Congreso
+    date: 1880-09
+    notas: Ley 1030. Nunca se promulgó, porque la provincia cedió la ciudad.
+    fuente:
+      nombre: Historia constitucional argentina
+      url: https://es.wikipedia.org/wiki/Historia_constitucional_de_Argentina

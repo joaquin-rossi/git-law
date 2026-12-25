@@ -1,0 +1,3 @@
+# Preámbulo
+
+Nos los Representantes del Pueblo de la Confederacion Argentina, reunidos en Congreso General Constituyente por voluntad y eleccion de las Provincias que la componen, en cumplimiento de pactos preexistentes; con el objeto de constituir la union nacional, afianzar la justicia, consolidar la paz interior, proveer á la defensa común, promover el bienestar general, y asegurar los beneficios de la libertad para nosotros, para nuestra posteridad, y para todos los hombres del mundo que quieran habitar en el suelo argentino: invocando la proteccion de Dios, fuente de toda razon y justicia: ordenamos, decretamos y establecemos esta Constitucion para la Confederacion Argentina:

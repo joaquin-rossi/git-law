@@ -1,0 +1,13 @@
+title: Constitución de 1853
+subject: texto original
+state: merged
+decided: 1853-05-01
+in_force: 1853-07-09
+author: Congreso General Constituyente
+tags:
+  - v1853
+release: Constitución de 1853
+sources:
+  - https://www.infoleg.gob.ar/?page_id=3873
+  - https://web.archive.org/web/20200331144550/http://www.saij.gob.ar/docs-f/ediciones/libros/Constituciones_argentinas.pdf
+tree: replace

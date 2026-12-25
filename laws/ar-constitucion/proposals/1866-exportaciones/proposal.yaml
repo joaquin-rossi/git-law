@@ -1,0 +1,27 @@
+title: Derechos de exportación
+subject: permitir los derechos de exportación después de 1866
+procedure: convencion
+state: merged
+author: Valentín Alsina
+milestone: Convención de 1866
+tags:
+  - v1866
+release: Reforma de 1866
+sources:
+  - https://web.archive.org/web/20200331144550/http://www.saij.gob.ar/docs-f/ediciones/libros/Constituciones_argentinas.pdf
+  - https://archivos.juridicas.unam.mx/www/bjv/libros/5/2113/19.pdf
+
+reviews:
+  - type: necesidad
+    by: Cámara de Senadores
+    date: 1866-06-09
+    votos_si: 17
+    votos_no: 3
+    notas: Ley 171. Hubo 8 ausentes.
+    fuente:
+      nombre: Reforma de 1866
+      url: https://es.wikipedia.org/wiki/Reforma_constitucional_argentina_de_1866
+  - type: convencion
+    by: Convención Nacional
+    date: 1866-09-12
+    notas: No se encontró una fuente que confirme los votos.

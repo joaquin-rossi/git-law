@@ -1,0 +1,84 @@
+repository:
+  name: joaquin-rossi/git-law-ar-constitucion
+  description: La historia de la Constitución argentina en git
+  topics: [argentina, constitucion, derecho]
+
+email_domain: constitucion.invalid
+utc_offset: '-03:00'
+
+order:
+  - 1853-constitucion
+  - 1860-buenos-aires
+  - 1866-exportaciones
+  - 1880-capital
+  - 1898-aduanas-libres
+  - 1898-diputados-ministros
+  - 1949-constitucion
+  - 1955-iglesia-estado
+  - 1956-proclama
+  - 1957-derechos-sociales
+  - 1958-fin-proclama
+  - 1966-estatuto
+  - 1970-reforma-estatuto
+  - 1971-reforma-estatuto
+  - 1972-candidatos
+  - 1972-estatuto-fundamental
+  - 1973-fin-estatuto
+  - 1976-estatuto
+  - 1976-suspension-opcion
+  - 1976-planeamiento
+  - 1977-derecho-opcion
+  - 1978-atribuciones
+  - 1979-interior
+  - 1981-fin-estatuto-fundamental
+  - 1983-disolucion-junta
+  - 1983-fin-estatuto
+  - 1993-senado
+  - 1994-pacto-de-olivos
+  - 1994-articulo-77
+
+milestones:
+  close:
+    - Convención de 1860
+    - Convención de 1866
+    - Convención de 1898
+    - Convención de 1949
+    - Gobierno de facto 1955–1958
+    - Convención de 1957
+    - Gobierno de facto 1966–1973
+    - Gobierno de facto 1976–1983
+    - Convención de 1994
+  open: []
+
+labels:
+  texto-pendiente:
+    color: d4a72c
+    description: Falta el texto oficial
+  por-verificar:
+    color: 8250df
+    description: Hay datos sin confirmar
+
+numbers:
+  thousands: .
+  decimal: ','
+
+procedures:
+  convencion:
+    reviews: [necesidad, convencion]
+  ley:
+    reviews: [sancion]
+  acto-de-facto:
+    reviews: [imposicion, convencion]
+  caducidad:
+    reviews: []
+
+reviews:
+  necesidad:
+    optional: [votos_si, votos_no, notas, fuente]
+  convencion:
+    optional: [rechazada, miembros, votos_si, votos_no, notas, fuente]
+  sancion:
+    by: Congreso
+    optional: [votos_si, votos_no, notas, fuente]
+  imposicion:
+    optional: [notas]

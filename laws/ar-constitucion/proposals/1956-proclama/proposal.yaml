@@ -1,0 +1,31 @@
+title: Anulación de la reforma de 1949
+subject: anular la reforma de 1949
+procedure: acto-de-facto
+state: merged
+decided: 1956-04-27
+author: Gobierno Provisional
+committer: Gobierno Provisional
+milestone: Gobierno de facto 1955–1958
+labels:
+  - texto-pendiente
+sources:
+  - https://argentinahistorica.com.ar/intro_libros.php?tema=1&doc=57&cap=500
+tree: restore
+restore_from: '1898-diputados-ministros'
+reverts:
+  - '1949-constitucion'
+
+reviews:
+  - type: imposicion
+    by: Gobierno Provisional
+    date: 1956-04-27
+  - type: convencion
+    by: Convención Nacional Constituyente
+    date: 1957-09-23
+    notas: |
+      Decisión posterior:
+
+      > Declarar que la Constitución Nacional que rige es la de 1853, con las reformas de 1860, 1866, 1898 y exclusión de la de 1949, sin perjuicio de los actos que hubiesen quedado definitivamente concluidos durante la vigencia de esta última.
+    fuente:
+      nombre: Reforma de 1957
+      url: https://es.wikipedia.org/wiki/Reforma_constitucional_argentina_de_1957
