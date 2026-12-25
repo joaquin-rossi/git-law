@@ -13,16 +13,14 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 .venv/bin/python -m gitlaw.publish laws/<name>            # writes to GitHub
 ```
 
-Publish only when asked. Never edit a generated repository: fix the data here.
+Publish only when asked. Data merged here reaches the generated repository only then.
+Never edit a generated repository: fix the data here.
 
 ### After publishing a new repository
 
-GitHub has no known API for these, so remind the user to do them by hand:
-
-- In the settings of the repository, under Commits, turn off "Allow comments on
-  individual commits". Otherwise outsiders can comment.
-- To hide the Agents tab, in the settings of the account, under Copilot, Cloud agent,
-  Repository access, choose "No repositories". It is enough to do it once.
+Remind the user to turn off "Allow comments on individual commits" by hand, in the
+settings of the repository, under Commits. GitHub has no known API for it, and
+otherwise outsiders can comment.
 
 ## The metaphor
 
@@ -49,16 +47,31 @@ When in doubt, do what git would do.
 
 ## Data
 
+What only applies to one law goes in `laws/<name>/CLAUDE.md`, in its language.
+
+- Include what would change the text of the law and was enacted or voted on, plus the
+  drafts below. Leave out laws that only interpret it, and campaigns that ended without
+  a vote, unless they were already published as drafts.
+- Without an official text, a proposal only adds a page that sums it up and cites its
+  sources. Do not guess which articles it would have changed.
+- `superseded_by` is for proposals that lost to another one voted on the same day, not
+  for those that merely failed on that day.
 - Use official texts and cite the source. Never invent or complete a text: copy it
   with its misprints, and if it is missing, say so and label the proposal.
 - Edit an article only if the proposal expressly changed it.
 - If sources disagree, say so in the description or in the notes of the review.
 - Dates are `YYYY-MM-DD`, except inside quoted text.
-- Drafts are only for serious campaigns that still lack a text or a confirmed vote.
+- Drafts are only for serious campaigns that still lack a text or a confirmed vote. A
+  campaign is serious if it has an identifiable promoter, says what it wants to change,
+  and has a public document of its own or press coverage. With both a text and a
+  confirmed vote, it becomes `open`; if it is abandoned, `closed`.
+- A milestone is named after a vote only once that vote is confirmed. Until then it is
+  named after what is certain, such as the elections a campaign aims for. Then rename it
+  like the others, with its date, and close the drafts that did not make it to the vote.
 
 ## Style
 
-- English, except inside `laws/constitucion-uruguay`, which is in Spanish.
+- The project is in English. Each law in `laws/` is in its own language.
 - Do not add comments about how the engine works in `laws/`; that goes in the README.
 - Keep documents short.
 - Commits and pull requests carry no AI attribution.

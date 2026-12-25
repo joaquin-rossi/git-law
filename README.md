@@ -20,9 +20,9 @@ Turns the history of a law into a git repository.
 
 ## Laws
 
-- [`constitucion-uruguay`](laws/constitucion-uruguay): the Constitution of Uruguay since
+- [`uy-constitucion`](laws/uy-constitucion): the Constitution of Uruguay since
   1830, in Spanish. Published as
-  [joaquin-rossi/git-law-constitucion-uruguay](https://github.com/joaquin-rossi/git-law-constitucion-uruguay).
+  [joaquin-rossi/git-law-uy-constitucion](https://github.com/joaquin-rossi/git-law-uy-constitucion).
 
 ## Layout
 
@@ -141,9 +141,9 @@ Needs Python 3.11 and git. Publishing also needs the
 ```sh
 pip install -r requirements.txt
 python3 -m unittest
-python3 -m gitlaw.build laws/constitucion-uruguay out/constitucion-uruguay
-python3 -m gitlaw.publish --dry-run laws/constitucion-uruguay
-python3 -m gitlaw.publish laws/constitucion-uruguay
+python3 -m gitlaw.build laws/uy-constitucion out/uy-constitucion
+python3 -m gitlaw.publish --dry-run laws/uy-constitucion
+python3 -m gitlaw.publish laws/uy-constitucion
 ```
 
 Builds are deterministic: the same input gives the same commit hashes, and the

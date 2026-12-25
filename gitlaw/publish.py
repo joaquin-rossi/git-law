@@ -501,7 +501,7 @@ def publish(law, result, github=None, remote="", dry=False):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("law", help="for example, laws/constitucion-uruguay")
+    parser.add_argument("law", help="for example, laws/uy-constitucion")
     parser.add_argument("--dry-run", action="store_true", help="say what would change, without changing it")
     args = parser.parse_args()
     try:
