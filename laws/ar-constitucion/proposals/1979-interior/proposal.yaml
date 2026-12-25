@@ -1,0 +1,15 @@
+title: Vuelta del reemplazo a Interior
+subject: devolver el reemplazo del presidente a Interior
+procedure: acto-de-facto
+state: merged
+author: Junta Militar
+milestone: Gobierno de facto 1976–1983
+sources:
+  - https://biblioteca.senado-ba.gov.ar/acta/Actas_Tomo3.pdf
+partially_reverts:
+  - '1976-planeamiento'
+
+reviews:
+  - type: imposicion
+    by: Junta Militar
+    date: 1979-01-11

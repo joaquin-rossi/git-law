@@ -1,0 +1,32 @@
+title: Diputados y ministros
+subject: cambiar la base de diputados y pasar a ocho ministros
+procedure: convencion
+state: merged
+author: Congreso de la Nación
+milestone: Convención de 1898
+tags:
+  - v1898
+  - golpe-1930
+  - golpe-1943
+release: Reforma de 1898
+sources:
+  - https://web.archive.org/web/20200331144550/http://www.saij.gob.ar/docs-f/ediciones/libros/Constituciones_argentinas.pdf
+  - https://web.archive.org/web/20240222033517/https://www4.hcdn.gob.ar/dependencias/dip/Convenciones_Constituyentes/Conv.%20Nac.%20Constit.%201898%20FINAL.pdf
+
+reviews:
+  - type: necesidad
+    by: Congreso
+    date: 1897-09-03
+    notas: Ley 3507.
+    fuente:
+      nombre: Ley 3507
+      url: https://argentinahistorica.com.ar/intro_archivo.php?tema=7&titulo=7&subtitulo=11&doc=255
+  - type: convencion
+    by: Convención Nacional
+    date: 1898-03-15
+    notas: |
+      - Artículo 37, en general: 59 a 19
+      - Ocho ministros: 41 a 22
+    fuente:
+      nombre: Diario de sesiones
+      url: https://web.archive.org/web/20240222033517/https://www4.hcdn.gob.ar/dependencias/dip/Convenciones_Constituyentes/Conv.%20Nac.%20Constit.%201898%20FINAL.pdf

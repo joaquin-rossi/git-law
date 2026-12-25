@@ -1,0 +1,38 @@
+title: Incorporación de Buenos Aires
+subject: incorporar a Buenos Aires con sus reformas
+procedure: convencion
+state: merged
+decided: 1860-09-23
+in_force: 1860-10-01
+author: Convención de la Provincia de Buenos Aires
+committer: Convención Nacional
+milestone: Convención de 1860
+tags:
+  - v1860
+release: Reforma de 1860
+sources:
+  - https://web.archive.org/web/20200331144550/http://www.saij.gob.ar/docs-f/ediciones/libros/Constituciones_argentinas.pdf
+  - https://archivos.juridicas.unam.mx/www/bjv/libros/5/2113/18.pdf
+tree: replace
+
+reviews:
+  - type: convencion
+    by: Convención de la Provincia de Buenos Aires
+    date: 1860-05-12
+    votos_si: 32
+    votos_no: 17
+    notas: Es la votación en general del proyecto, anterior a esta fecha. La fecha es la del cierre de la convención, que propuso las reformas.
+    fuente:
+      nombre: Reforma de 1860
+      url: https://es.wikipedia.org/wiki/Reforma_constitucional_argentina_de_1860
+  - type: necesidad
+    by: Congreso
+    date: 1860-06-25
+    notas: Ley 234.
+  - type: convencion
+    by: Convención Nacional
+    date: 1860-09-23
+    notas: Aprobada por aclamación, con cinco modificaciones a lo que propuso Buenos Aires.
+    fuente:
+      nombre: Reforma de 1860
+      url: https://es.wikipedia.org/wiki/Reforma_constitucional_argentina_de_1860

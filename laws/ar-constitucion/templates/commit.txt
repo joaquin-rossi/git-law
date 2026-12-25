@@ -1,0 +1,32 @@
+{% if proposal.procedure %}
+{{ proposal.procedure }}({{ proposal.id }}): {{ proposal.subject }}
+{% else %}
+inicial(1853): {{ proposal.subject }}
+{% endif %}
+
+{% if proposal.reverts or proposal.partially_reverts %}
+{% for id in proposal.reverts %}
+Revierte el commit {{ commits[id] }}.
+{% endfor %}
+{% for id in proposal.partially_reverts %}
+Revierte en parte el commit {{ commits[id] }}.
+{% endfor %}
+
+{% endif %}
+{% if proposal.procedure %}
+Via: {{ proposal.procedure }}
+{% endif %}
+Resultado: {{ {"draft": "pendiente", "closed": "rechazada"}.get(proposal.state) or {"acto-de-facto": "impuesta", "caducidad": "caducada"}.get(proposal.procedure, "aprobada") }}
+{% if proposal.decided %}
+Fecha: {{ proposal.decided }}
+{% endif %}
+{% if proposal.in_force %}
+Vigencia: {{ proposal.in_force }}
+{% endif %}
+Impulsor: {{ proposal.author }}
+{% for source in proposal.sources %}
+Fuente: {{ source }}
+{% endfor %}
+{% for coauthor in coauthors %}
+Co-authored-by: {{ coauthor.name }} <{{ coauthor.email }}>
+{% endfor %}

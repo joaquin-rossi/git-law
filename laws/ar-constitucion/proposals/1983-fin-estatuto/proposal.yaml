@@ -1,0 +1,21 @@
+title: Fin del Estatuto del Proceso
+subject: volver a la Constitución sin estatutos
+procedure: caducidad
+state: merged
+decided: 1983-12-10
+author: Junta Militar
+milestone: Gobierno de facto 1976–1983
+sources:
+  - https://biblioteca.senado-ba.gov.ar/acta/Actas_Tomo6.pdf
+  - https://archivos.juridicas.unam.mx/www/bjv/libros/10/4737/14.pdf
+reverts:
+  - '1976-estatuto'
+  - '1976-planeamiento'
+  - '1977-derecho-opcion'
+  - '1978-atribuciones'
+  - '1979-interior'
+delete:
+  - actos-de-facto/1976-acta.md
+  - actos-de-facto/1976-estatuto.md
+  - actos-de-facto/1977-derecho-de-opcion.md
+  - actos-de-facto/1983-disolucion-de-la-junta.md

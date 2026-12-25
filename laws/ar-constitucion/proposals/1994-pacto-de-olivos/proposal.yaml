@@ -1,0 +1,40 @@
+title: Reforma de 1994
+subject: permitir la reelección y ampliar derechos y controles
+procedure: convencion
+state: merged
+in_force: 1994-08-24
+author: Partido Justicialista
+coauthors:
+  - Unión Cívica Radical
+milestone: Convención de 1994
+tags:
+  - v1994
+release: Reforma de 1994
+sources:
+  - https://www.argentina.gob.ar/normativa/nacional/804/texto
+  - https://archivos.juridicas.unam.mx/www/bjv/libros/5/2113/23.pdf
+tree: replace
+
+reviews:
+  - type: necesidad
+    by: Cámara de Diputados
+    date: 1993-12-22
+    votos_si: 191
+    votos_no: 59
+    notas: Ley 24.309.
+    fuente:
+      nombre: Reforma de 1994
+      url: https://es.wikipedia.org/wiki/Reforma_constitucional_argentina_de_1994
+  - type: necesidad
+    by: Cámara de Senadores
+    date: 1993-12-29
+    votos_si: 32
+    votos_no: 16
+    notas: Ley 24.309.
+    fuente:
+      nombre: Reforma de 1994
+      url: https://es.wikipedia.org/wiki/Reforma_constitucional_argentina_de_1994
+  - type: convencion
+    by: Convención Nacional Constituyente
+    date: 1994-08-22
+    miembros: 305

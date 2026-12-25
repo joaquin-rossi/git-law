@@ -1,0 +1,16 @@
+title: Fin de la proclama de 1956
+subject: dejar de aplicar la proclama de 1956
+procedure: caducidad
+state: merged
+decided: 1958-05-01
+author: Gobierno Provisional
+milestone: Gobierno de facto 1955–1958
+tags:
+  - golpe-1962
+  - golpe-1966
+sources:
+  - https://argentinahistorica.com.ar/intro_libros.php?tema=1&doc=57&cap=500
+partially_reverts:
+  - '1956-proclama'
+delete:
+  - actos-de-facto/1956-proclama.md

@@ -1,0 +1,25 @@
+title: Derechos sociales
+subject: agregar los derechos del trabajo y la seguridad social
+procedure: convencion
+state: merged
+author: Convención Nacional Constituyente
+milestone: Convención de 1957
+tags:
+  - v1957
+release: Reforma de 1957
+sources:
+  - https://web.archive.org/web/20200331144550/http://www.saij.gob.ar/docs-f/ediciones/libros/Constituciones_argentinas.pdf
+  - https://archivos.juridicas.unam.mx/www/bjv/libros/5/2113/22.pdf
+
+reviews:
+  - type: necesidad
+    by: Gobierno Provisional
+    date: 1957-04-12
+    notas: Decreto-ley 3838/57. No lo votó el Congreso.
+  - type: convencion
+    by: Convención Nacional Constituyente
+    date: 1957-10-24
+    notas: La votación en general del artículo nuevo fue unánime.
+    fuente:
+      nombre: Texto comunicado al gobierno
+      url: https://archivos.juridicas.unam.mx/www/bjv/libros/5/2113/22.pdf

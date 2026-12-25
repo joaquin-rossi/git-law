@@ -1,0 +1,34 @@
+title: Fin del Estatuto Fundamental
+subject: volver al texto de 1957
+procedure: caducidad
+state: merged
+decided: 1981-05-24
+author: Junta de Comandantes en Jefe
+milestone: Gobierno de facto 1976–1983
+labels:
+  - por-verificar
+sources:
+  - https://www.argentina.gob.ar/sites/default/files/actas-tomo-ii-72-final.pdf
+  - https://archivos.juridicas.unam.mx/www/bjv/libros/10/4737/14.pdf
+reverts:
+  - '1972-estatuto-fundamental'
+restore_from: '1957-derechos-sociales'
+restore:
+  - constitucion/parte-2/titulo-1/seccion-1/capitulo-1/art-042.md
+  - constitucion/parte-2/titulo-1/seccion-1/capitulo-1/art-045.md
+  - constitucion/parte-2/titulo-1/seccion-1/capitulo-2/art-046.md
+  - constitucion/parte-2/titulo-1/seccion-1/capitulo-2/art-048.md
+  - constitucion/parte-2/titulo-1/seccion-1/capitulo-3/art-055.md
+  - constitucion/parte-2/titulo-1/seccion-1/capitulo-3/art-056.md
+  - constitucion/parte-2/titulo-1/seccion-1/capitulo-4/art-067.md
+  - constitucion/parte-2/titulo-1/seccion-1/capitulo-5/art-068.md
+  - constitucion/parte-2/titulo-1/seccion-1/capitulo-5/art-069.md
+  - constitucion/parte-2/titulo-1/seccion-1/capitulo-5/art-071.md
+  - constitucion/parte-2/titulo-1/seccion-2/capitulo-1/art-077.md
+  - constitucion/parte-2/titulo-1/seccion-2/capitulo-2/art-081.md
+  - constitucion/parte-2/titulo-1/seccion-2/capitulo-3/art-086.md
+  - constitucion/parte-2/titulo-1/seccion-2/capitulo-4/art-087.md
+  - constitucion/parte-2/titulo-1/seccion-3/capitulo-1/art-096.md
+  - constitucion/parte-2/titulo-2/art-105.md
+delete:
+  - actos-de-facto/1972-estatuto-fundamental.md

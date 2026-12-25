@@ -20,6 +20,8 @@ Turns the history of a law into a git repository.
 
 ## Laws
 
+- [`ar-constitucion`](laws/ar-constitucion): the Constitution of Argentina since 1853, in
+  Spanish, with the acts of its de facto governments. Not published yet.
 - [`us-constitution`](laws/us-constitution): the Constitution of the United States since
   1787, in English, with every amendment that got a final vote in either chamber of Congress.
 - [`uy-constitucion`](laws/uy-constitucion): the Constitution of Uruguay since

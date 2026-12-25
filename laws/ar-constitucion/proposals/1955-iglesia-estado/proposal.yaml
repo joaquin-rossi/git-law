@@ -1,0 +1,20 @@
+title: Relaciones entre la Iglesia y el Estado
+subject: reformar las relaciones entre la Iglesia y el Estado
+procedure: convencion
+state: closed
+base: '1949-constitucion'
+author: Partido Peronista
+labels:
+  - texto-pendiente
+  - por-verificar
+sources:
+  - https://dialnet.unirioja.es/descarga/articulo/1952617.pdf
+
+reviews:
+  - type: necesidad
+    by: Congreso
+    date: 1955-05
+    notas: Ley 14.404. La convención no llegó a reunirse.
+    fuente:
+      nombre: Dana Montaño
+      url: https://dialnet.unirioja.es/descarga/articulo/1952617.pdf

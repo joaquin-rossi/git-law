@@ -1,0 +1,17 @@
+title: Vuelta limitada del derecho a salir del país
+subject: devolver con límites el derecho a salir del país
+procedure: acto-de-facto
+state: merged
+author: Junta Militar
+milestone: Gobierno de facto 1976–1983
+sources:
+  - https://biblioteca.senado-ba.gov.ar/acta/Actas_Tomo1.pdf
+reverts:
+  - '1976-suspension-opcion'
+delete:
+  - actos-de-facto/1976-suspension-de-la-opcion.md
+
+reviews:
+  - type: imposicion
+    by: Junta Militar
+    date: 1977-09-01
