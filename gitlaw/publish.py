@@ -118,6 +118,8 @@ class Publisher:
         self.main = f"refs/heads/{law.repository.branch}"
         self.pulls = {}  # Pull request number -> what GitHub knows about it.
         self.milestones = {}  # Title -> what GitHub knows about it.
+        self.published = {}  # Ref on GitHub -> commit.
+        self.comments = {}  # Pull request number -> its comments.
 
     def note(self, what):
         self.changes.append(what)
@@ -128,6 +130,10 @@ class Publisher:
             self.note(what)
         if not self.dry:
             self.git("push", "-q", self.remote, *refs)
+        for commit, ref in (ref.lstrip("+").split(":") for ref in refs):
+            self.published[ref] = commit
+            if not commit:
+                del self.published[ref]
 
     def change(self, what, method, path, data=None):
         """Returns what GitHub answers, which is nothing in a dry run."""
@@ -150,18 +156,19 @@ class Publisher:
 
     def publish(self):
         current = self.create()
-        refs = self.remote_refs()
+        self.published = self.remote_refs()
         self.pulls = {pull["number"]: pull for pull in self.every("pulls?state=all")}
-        self.check(refs)
+        self.check(self.published)
         self.settings(current)
-        if self.main not in refs:
+        self.extras()
+        if self.main not in self.published:
             self.push("push the first text", f"{self.result.commits[self.law.root.id]}:{self.main}")
         self.labels()
         self.create_milestones()
         self.pull_requests()
         self.links()
         self.close_milestones()
-        self.refs(refs)
+        self.refs()
         self.releases()
         for number, pull in self.pulls.items():
             if not pull.get("locked"):
@@ -218,6 +225,21 @@ class Publisher:
             require(pull["head"]["ref"] == proposal.branch, f"#{number} is {pull['head']['ref']}, not {proposal.branch}")
             if pull["merged_at"]:
                 require(proposal.state == "merged", f"#{number} {proposal.id} is already merged")
+
+    def extras(self):
+        """Read the comments, and remove what this program never writes."""
+        for comment in sorted(self.every("issues/comments"), key=lambda comment: comment["id"]):
+            self.comments.setdefault(int(comment["issue_url"].split("/")[-1]), []).append(comment)
+        for comment in self.every("pulls/comments"):
+            number = comment["pull_request_url"].split("/")[-1]
+            self.change(f"#{number}: delete a comment on a line", "DELETE", f"pulls/comments/{comment['id']}")
+        for comment in self.every("comments"):
+            commit = comment["commit_id"][:7]
+            self.change(f"commit {commit}: delete a comment", "DELETE", f"comments/{comment['id']}")
+        for number in self.pulls:
+            # Without a text, it only held comments on lines.
+            if any(review["body"] or review["state"] != "COMMENTED" for review in self.every(f"pulls/{number}/reviews")):
+                print(f"warning: #{number} has a review added by hand, and GitHub cannot delete it", file=sys.stderr)
 
     def labels(self):
         current = {label["name"]: label for label in self.every("labels")}
@@ -279,7 +301,7 @@ class Publisher:
                 **data, "head": proposal.branch, "base": law.repository.branch,
             }) or {
                 **data, "number": number, "node_id": None, "state": "open", "merged_at": None, "labels": [],
-                "milestone": None, "head": {"ref": proposal.branch, "sha": first}, "new": True,
+                "assignees": [], "milestone": None, "head": {"ref": proposal.branch, "sha": first},
             }
             require(pull["number"] == number, f"{proposal.id} got number {pull['number']}")
             self.pulls[number] = pull
@@ -291,6 +313,8 @@ class Publisher:
         if labels != set(proposal.labels) or milestone != proposal.milestone:
             data = {"labels": proposal.labels, "milestone": self.milestones.get(proposal.milestone, {}).get("number")}
             self.change(f"#{number}: labels and milestone", "PATCH", f"issues/{number}", data)
+        if pull["assignees"]:
+            self.change(f"#{number}: remove the assignees", "PATCH", f"issues/{number}", {"assignees": []})
 
     def update(self, what, proposal, **data):
         number = proposal.number
@@ -305,6 +329,8 @@ class Publisher:
         if pull["state"] == "closed" and not pull["merged_at"]:
             # GitHub ignores what is pushed to a closed pull request.
             if proposal.state != "closed" or pull["head"]["sha"] != head:
+                if f"refs/heads/{proposal.branch}" not in self.published:
+                    self.push(f"#{number}: restore the branch", f"{pull['head']['sha']}:refs/heads/{proposal.branch}")
                 self.update("reopen", proposal, state="open")
         is_open = self.pulls[number]["state"] == "open"
         if is_open and pull["draft"] != (proposal.state == "draft"):
@@ -314,7 +340,7 @@ class Publisher:
             if not self.dry:
                 self.github.call("POST", "graphql", {"query": query, "variables": {"id": pull["node_id"]}})
 
-        current = [] if pull.get("new") else self.every(path)
+        current = self.comments.get(number, [])
         wanted = render_reviews(self.law, proposal)
         for index, body in enumerate(wanted):
             if index >= len(current):
@@ -373,18 +399,22 @@ class Publisher:
             ):
                 self.update("save the links again", proposal, body=render_body(self.law, proposal) + "\n")
 
-    def refs(self, before):
-        """Push the tags and the versions, and remove the ones that are gone."""
-        wanted = {}
+    def refs(self):
+        """Push the tags and the branches that are missing, and remove any other."""
+        wanted = {self.main: self.result.main}
         for proposal in self.law.proposals.values():
             commits = self.result.versions[proposal.id]
             wanted |= {f"refs/tags/{tag}": self.result.commits[proposal.id] for tag in proposal.tags}
             wanted |= {f"refs/heads/{version.branch}": commits[version.id] for version in proposal.versions}
-        gone = [ref for ref in before if ref not in wanted and (ref.startswith("refs/tags/") or "@" in ref)]
-        changed = [f"+{commit}:{ref}" for ref, commit in wanted.items() if before.get(ref) != commit]
+            if proposal.number:
+                wanted[f"refs/heads/{proposal.branch}"] = self.result.commits[proposal.id]
+        gone = [
+            ref for ref in self.published if ref not in wanted and ref.startswith(("refs/heads/", "refs/tags/"))
+        ]
+        changed = [f"+{commit}:{ref}" for ref, commit in wanted.items() if self.published.get(ref) != commit]
         if changed or gone:
             deleted = [f":{ref}" for ref in gone]
-            self.push(f"tags and versions: push {len(changed)}, delete {len(gone)}", *changed, *deleted)
+            self.push(f"branches and tags: push {len(changed)}, delete {len(gone)}", *changed, *deleted)
 
     def releases(self):
         current = {release["tag_name"]: release for release in self.every("releases")}
@@ -397,6 +427,8 @@ class Publisher:
                 self.change(f"release {tag}: create", "POST", "releases", data)
             elif not same(old["name"], name) or not same(old["body"], notes):
                 self.change(f"release {tag}: edit", "PATCH", f"releases/{old['id']}", {"name": name, "body": notes})
+            for asset in (old or {}).get("assets", []):
+                self.change(f"release {tag}: delete {asset['name']}", "DELETE", f"releases/assets/{asset['id']}")
         for release in current.values():
             self.change(f"release {release['tag_name']}: delete", "DELETE", f"releases/{release['id']}")
 

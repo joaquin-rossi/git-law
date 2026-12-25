@@ -240,6 +240,52 @@ class LawTest(unittest.TestCase):
                 run(github)
             self.assertEqual((github.snapshot(), github.writes), (refs, writes))
 
+    def test_extras(self):
+        """Whatever was added, edited or deleted by hand is found and undone."""
+        with tempfile.TemporaryDirectory() as directory, mock.patch("gitlaw.publish.PAUSE", 0), \
+                mock.patch("gitlaw.publish.time.sleep"), contextlib.redirect_stdout(io.StringIO()):
+            law, github = load(EXAMPLE), FakeGitHub(f"{directory}/github")
+            result = build(law, f"{directory}/repo")
+            publish(law, result, github, github.remote)
+            clean, main = github.snapshot(), result.main
+            extra = {"id": 1000, "body": "Hello."}
+            url = "https://github.invalid/pulls/1"
+
+            motions = {pull["number"]: pull["head"]["ref"] for pull in github.pulls}
+            for what, tamper in {
+                "#1: delete a comment": lambda: github.comments[1].append({**extra, "head": main}),
+                "#1: edit comment 1": lambda: github.comments[1][0].update(body="Hello."),
+                "#1: delete a comment on a line": lambda: github.line_comments.append({**extra, "pull_request_url": url}),
+                f"commit {main[:7]}: delete a comment": lambda: github.commit_comments.append({**extra, "commit_id": main}),
+                "#1: edit the text": lambda: github.pulls[0].update(title="Hello."),
+                "#1: remove the assignees": lambda: github.pulls[0].update(assignees=[{"login": "someone"}]),
+                "#1: labels and milestone": lambda: github.pulls[0]["labels"].append({"name": "other"}),
+                "#1: lock": lambda: github.pulls[0].update(locked=False),
+                "label other: delete": lambda: github.labels.append({"name": "other"}),
+                "milestone other: delete": lambda: github.milestones.append({"number": 1000, "title": "other", "state": "open"}),
+                "release other: delete": lambda: github.releases.append({**extra, "tag_name": "other", "name": "", "assets": []}),
+                f"release {github.releases[0]['tag_name']}: delete a.zip":
+                    lambda: github.releases[0]["assets"].append({"id": 1000, "name": "a.zip"}),
+                "branches and tags: push 0, delete 1": lambda: github.git("branch", "other", main),
+                "branches and tags: push 0, delete 1 ": lambda: github.git("tag", "other", main),
+                "branches and tags: push 1, delete 0": lambda: github.git("branch", "-D", motions[1]),
+                "branches and tags: push 1, delete 0 ": lambda: github.git("branch", "-f", motions[1], main),
+                "#7: restore the branch": lambda: github.git("branch", "-D", motions[7]),
+            }.items():
+                with self.subTest(what):
+                    tamper()
+                    self.assertNotEqual(github.snapshot(), clean)
+                    planned = publish(law, result, github, github.remote, dry=True)
+                    self.assertIn(what.strip(), planned)
+                    self.assertLessEqual(len(planned), 2)
+                    self.assertEqual(publish(law, result, github, github.remote), planned)
+                    self.assertEqual(github.snapshot(), clean)
+
+            github.reviews[1] = [{"body": "Hello.", "state": "COMMENTED"}]
+            with contextlib.redirect_stderr(io.StringIO()) as errors:
+                self.assertEqual(publish(law, result, github, github.remote, dry=True), [])
+            self.assertIn("#1 has a review added by hand", errors.getvalue())
+
     def test_repository(self):
         """The branch, the visibility and the rest of the settings come from law.yaml."""
         with tempfile.TemporaryDirectory() as directory, mock.patch("gitlaw.publish.PAUSE", 0), \

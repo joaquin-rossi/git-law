@@ -21,6 +21,7 @@ class FakeGitHub:
         self.pulls, self.comments, self.merges = [], {}, []
         self.reopened = []
         self.labels, self.milestones, self.releases = [], [], []
+        self.line_comments, self.commit_comments, self.reviews = [], [], {}
 
     def git(self, *args):
         return subprocess.run(["git", "-C", self.remote, *args], capture_output=True, text=True)
@@ -30,7 +31,10 @@ class FakeGitHub:
         for pull in self.pulls:
             if pull["state"] == "closed":
                 continue
-            head = self.git("rev-parse", f"refs/heads/{pull['head']['ref']}").stdout.strip()
+            head = self.git("rev-parse", "-q", "--verify", f"refs/heads/{pull['head']['ref']}").stdout.strip()
+            if not head:  # Deleting the branch closes it.
+                pull["state"] = "closed"
+                continue
             if head != pull["head"]["sha"]:
                 pull["head"]["sha"] = head
                 pull["heads"].append(head)
@@ -48,11 +52,13 @@ class FakeGitHub:
         refs = self.git("for-each-ref", "--format=%(refname) %(objectname)").stdout
         pulls = [
             (p["number"], self.state(p), p["head"], p["title"], p["body"].strip(), p["labels"],
-             (p["milestone"] or {}).get("title"), p["locked"], [c["body"] for c in self.comments.get(p["number"], [])])
+             (p["milestone"] or {}).get("title"), p["locked"], p["assignees"], [c["body"] for c in self.comments.get(p["number"], [])])
             for p in self.pulls
         ]
-        releases = sorted((r["tag_name"], r["name"], r["body"]) for r in self.releases)
-        return self.settings, refs, pulls, sorted((m["title"], m["state"]) for m in self.milestones), releases, self.labels
+        releases = sorted((r["tag_name"], r["name"], r["body"], len(r["assets"])) for r in self.releases)
+        milestones = sorted((m["title"], m["state"]) for m in self.milestones)
+        comments = self.line_comments, self.commit_comments
+        return copy.deepcopy((self.settings, refs, pulls, milestones, releases, self.labels, comments))
 
     def spend(self):
         self.writes += 1
@@ -75,8 +81,17 @@ class FakeGitHub:
     def every(self, path):
         self.refresh()
         match path.split("?")[0].split("/"):
-            case "issues", number, "comments":
-                items = self.comments.get(int(number), [])
+            case "issues", "comments":
+                items = [
+                    {**comment, "issue_url": f"https://github.invalid/issues/{number}"}
+                    for number, comments in self.comments.items() for comment in comments
+                ]
+            case "pulls", "comments":
+                items = self.line_comments
+            case "pulls", number, "reviews":
+                items = self.reviews.get(int(number), [])
+            case ("comments",):
+                items = self.commit_comments
             case (kind,):
                 items = getattr(self, kind)
         return copy.deepcopy(items)
@@ -113,12 +128,14 @@ class FakeGitHub:
                     "number": number, "node_id": number, "state": "open", "merged_at": None, "draft": data["draft"],
                     "head": {"ref": data["head"], "sha": head}, "heads": [head], "locked": False,
                     "title": data["title"], "body": data["body"], "labels": [], "milestone": None,
+                    "assignees": [],
                 })
                 return self.pulls[-1]
             case "PATCH", "pulls", number:
                 pull = self.pulls[int(number) - 1]
                 if data.get("state") == "open" and pull["state"] == "closed":
                     assert not pull["merged_at"]
+                    assert not self.git("rev-parse", "-q", "--verify", f"refs/heads/{pull['head']['ref']}").returncode
                     self.reopened.append(int(number))
                 pull |= data
                 return pull
@@ -131,6 +148,15 @@ class FakeGitHub:
                 self.next += 1
                 head = self.pulls[int(number) - 1]["head"]["sha"]
                 self.comments.setdefault(int(number), []).append({"id": self.next, "head": head, **data})
+            case "DELETE", "pulls", "comments", id:
+                self.line_comments.remove(self.find("line_comments", "id", id))
+            case "DELETE", "comments", id:
+                self.commit_comments.remove(self.find("commit_comments", "id", id))
+            case "DELETE", "releases", "assets", id:
+                for release in self.releases:
+                    release["assets"] = [asset for asset in release["assets"] if str(asset["id"]) != id]
+            case "PATCH", "issues", number if "assignees" in data:
+                self.pulls[int(number) - 1]["assignees"] = data["assignees"]
             case "PATCH", "issues", number:
                 milestone = data["milestone"] and self.find("milestones", "number", str(data["milestone"]))
                 self.pulls[int(number) - 1] |= {
@@ -140,7 +166,7 @@ class FakeGitHub:
                 self.pulls[int(number) - 1]["locked"] = True
             case "POST", ("labels" | "milestones" | "releases") as kind:
                 self.next += 1
-                item = {**data, "number": self.next, "id": self.next, "state": "open"} if kind != "labels" else data
+                item = {**data, "number": self.next, "id": self.next, "state": "open", "assets": []} if kind != "labels" else data
                 getattr(self, kind).append(item)
                 return item
             case ("PATCH" | "DELETE"), ("labels" | "milestones" | "releases") as kind, value:
