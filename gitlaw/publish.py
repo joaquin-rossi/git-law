@@ -151,7 +151,7 @@ def publish(law, result):
     for name in sorted(set(law.labels) - labels):
         github.repository("POST", "labels", {"name": name, **law.labels[name]})
     milestones = {m["title"]: m["number"] for m in github.every("milestones?state=all")}
-    for title in law.milestones:
+    for title in law.milestones["close"] + law.milestones["open"]:
         if title not in milestones:
             milestones[title] = change("POST", "milestones", {"title": title})["number"]
 
@@ -204,9 +204,8 @@ def publish(law, result):
         if any(number > proposal.number for number in numbers):
             body = render_body(law, proposal)
             github.repository("PATCH", f"pulls/{proposal.number}", {"body": body + "\n"})
-    for title in law.milestones:
-        if title not in law.open_milestones:
-            github.repository("PATCH", f"milestones/{milestones[title]}", {"state": "closed"})
+    for title in law.milestones["close"]:
+        github.repository("PATCH", f"milestones/{milestones[title]}", {"state": "closed"})
 
     push("--tags")
     published = {release["tag_name"] for release in github.every("releases")}

@@ -66,34 +66,34 @@ order:
   - 2029-reforma
   - 2029-paridad
 
-# In creation order. Every milestone is closed except the open ones.
+# In creation order.
 milestones:
-  - Plebiscito del 1917-11-25
-  - Plebiscito del 1934-04-19
-  - Plebiscito del 1938-03-27
-  - Plebiscito del 1942-11-29
-  - Plebiscito del 1946-11-24
-  - Plebiscito del 1950-11-26
-  - Plebiscito del 1951-12-16
-  - Plebiscito del 1958-11-30
-  - Plebiscito del 1962-11-25
-  - Plebiscito del 1966-11-27
-  - Plebiscito del 1971-11-28
-  - Dictadura 1973–1985
-  - Plebiscito del 1980-11-30
-  - Plebiscito del 1989-11-26
-  - Plebiscito del 1994-08-28
-  - Plebiscito del 1994-11-27
-  - Plebiscito del 1996-12-08
-  - Plebiscito del 1999-10-31
-  - Plebiscito del 2004-10-31
-  - Plebiscito del 2009-10-25
-  - Plebiscito del 2014-10-26
-  - Plebiscito del 2019-10-27
-  - Plebiscito del 2024-10-27
-  - Elecciones de 2029
-open_milestones:
-  - Elecciones de 2029
+  close:
+    - Plebiscito del 1917-11-25
+    - Plebiscito del 1934-04-19
+    - Plebiscito del 1938-03-27
+    - Plebiscito del 1942-11-29
+    - Plebiscito del 1946-11-24
+    - Plebiscito del 1950-11-26
+    - Plebiscito del 1951-12-16
+    - Plebiscito del 1958-11-30
+    - Plebiscito del 1962-11-25
+    - Plebiscito del 1966-11-27
+    - Plebiscito del 1971-11-28
+    - Dictadura 1973–1985
+    - Plebiscito del 1980-11-30
+    - Plebiscito del 1989-11-26
+    - Plebiscito del 1994-08-28
+    - Plebiscito del 1994-11-27
+    - Plebiscito del 1996-12-08
+    - Plebiscito del 1999-10-31
+    - Plebiscito del 2004-10-31
+    - Plebiscito del 2009-10-25
+    - Plebiscito del 2014-10-26
+    - Plebiscito del 2019-10-27
+    - Plebiscito del 2024-10-27
+  open:
+    - Elecciones de 2029
 
 labels:
   texto-pendiente:

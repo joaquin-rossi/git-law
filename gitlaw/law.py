@@ -94,8 +94,7 @@ class Law:
     email_domain: str
     utc_offset: str
     order: list
-    milestones: list
-    open_milestones: list
+    milestones: dict  # Titles to "close" and to leave "open".
     labels: dict
     text: dict
     readme: str
@@ -151,7 +150,9 @@ def validate(law):
     directories = {d.name for d in (law.path / "proposals").iterdir() if d.is_dir()}
     require(directories == known, f"order and proposals/ differ: {directories ^ known}")
     require(len(law.order) == len(known), "order has duplicates")
-    require(set(law.open_milestones) <= set(law.milestones), "unknown open milestone")
+    require(set(law.milestones) == {"close", "open"}, "milestones needs close and open")
+    milestones = law.milestones["close"] + law.milestones["open"]
+    require(len(set(milestones)) == len(milestones), "milestones has duplicates")
     for proposal in law.proposals.values():
         id = proposal.id
         require(proposal.outcome in OUTCOMES, f"{id}: bad outcome")
@@ -159,7 +160,7 @@ def validate(law):
         require(proposal.date, f"{id}: needs voted or authored")
         require(set(proposal.labels) <= set(law.labels), f"{id}: unknown label")
         require(
-            not proposal.milestone or proposal.milestone in law.milestones,
+            not proposal.milestone or proposal.milestone in milestones,
             f"{id}: unknown milestone",
         )
         if proposal is not law.root:
