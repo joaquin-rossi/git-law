@@ -28,6 +28,15 @@ SETTINGS = {
     "has_projects": False,
     "has_discussions": False,
     "pull_request_creation_policy": "collaborators_only",
+    "delete_branch_on_merge": False,
+}
+
+# Dependabot has nothing to do here, and reports are open to outsiders. The updates
+# go before the alerts, which turn them off too.
+SECURITY = {
+    "security updates": "automated-security-fixes",
+    "vulnerability alerts": "vulnerability-alerts",
+    "vulnerability reports": "private-vulnerability-reporting",
 }
 
 # Nobody can rewrite or delete the main branch. Pushing to it has to stay possible.
@@ -89,7 +98,7 @@ class GitHub:
                 command, input=None if data is None else json.dumps(data), capture_output=True, text=True
             )
             if not result.returncode:
-                return json.loads(result.stdout) if result.stdout.strip() else None
+                return json.loads(result.stdout) if result.stdout.strip() else {}
             if missing_ok and "HTTP 404" in result.stderr:
                 return None
             retry = any(s in result.stderr for s in ("rate limit", "HTTP 429", "HTTP 50"))
@@ -212,6 +221,13 @@ class Publisher:
             self.change("settings: topics", "PUT", "topics", {"names": repository.topics})
         if self.missing or self.get("actions/permissions")["enabled"]:
             self.change("settings: disable actions", "PUT", "actions/permissions", {"enabled": False})
+        for name, path in SECURITY.items():
+            if name == "vulnerability reports" and repository.visibility == "private":
+                continue  # Only public repositories have them.
+            # GitHub answers 404 to what is off, or says if it is enabled, or nothing at all.
+            found = {} if self.missing else self.github.repository("GET", path, missing_ok=True)
+            if found is not None and found.get("enabled", True):
+                self.change(f"settings: disable {name}", "DELETE", path)
 
     def protect(self):
         repository = self.law.repository

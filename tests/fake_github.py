@@ -18,6 +18,7 @@ class FakeGitHub:
         self.writes = 0  # Changes other than pushes.
         self.actions = True
         self.protection = None
+        self.security = {"automated-security-fixes", "vulnerability-alerts", "private-vulnerability-reporting"}
         self.next = 0  # Last id given to a comment or a release.
         self.pulls, self.comments, self.merges = [], {}, []
         self.reopened = []
@@ -59,7 +60,7 @@ class FakeGitHub:
         releases = sorted((r["tag_name"], r["name"], r["body"], len(r["assets"])) for r in self.releases)
         milestones = sorted((m["title"], m["state"]) for m in self.milestones)
         comments = self.line_comments, self.commit_comments
-        return copy.deepcopy((self.settings, self.protection, refs, pulls, milestones, releases, self.labels, comments))
+        return copy.deepcopy((self.settings, self.protection, self.security, refs, pulls, milestones, releases, self.labels, comments))
 
     def spend(self):
         self.writes += 1
@@ -76,7 +77,7 @@ class FakeGitHub:
             pull = self.pulls[data["variables"]["id"] - 1]
             pull["draft"] = "convertPullRequestToDraft" in data["query"]
         else:
-            self.settings = dict(data)
+            self.settings = {"delete_branch_on_merge": False, **data}
         return self.settings
 
     def every(self, path):
@@ -114,6 +115,13 @@ class FakeGitHub:
                 return {"enabled": self.actions}
             case "PUT", "actions", _:
                 self.actions = data["enabled"]
+            case "GET", "vulnerability-alerts":
+                return {} if "vulnerability-alerts" in self.security else None
+            case "GET", ("automated-security-fixes" | "private-vulnerability-reporting") as name:
+                return {"enabled": name in self.security}
+            case "DELETE", ("automated-security-fixes" | "vulnerability-alerts" | "private-vulnerability-reporting") as name:
+                assert name != "private-vulnerability-reporting" or self.settings["visibility"] == "public"
+                self.security.remove(name)
             case "GET", "branches", self.branch, "protection":
                 return self.protection
             case "PUT", "branches", self.branch, "protection":
