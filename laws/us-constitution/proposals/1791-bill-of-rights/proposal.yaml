@@ -12,8 +12,12 @@ sources:
 tags:
 - amendment-10
 release: Bill of Rights
+versions:
+- id: congress
+  subject: Propose the text sent to the States
 reviews:
 - type: house
+  version: congress
   date: 1789-09-24
   votes_for: 37
   votes_against: 14
@@ -22,10 +26,12 @@ reviews:
     url: https://voteview.com/rollcall/RH0010029
   notes: The vote was on the twelve articles together.
 - type: senate
+  version: congress
   date: 1789-09-25
   result: passed
   notes: The vote was on the twelve articles together. No tally was found.
 - type: ratification
+  version: congress
   date: 1791-12-15
   ratified: 11
   states: 14

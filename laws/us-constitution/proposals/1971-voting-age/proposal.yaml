@@ -12,8 +12,12 @@ sources:
 tags:
 - amendment-26
 release: Amendment XXVI
+versions:
+- id: congress
+  subject: Propose the text sent to the States
 reviews:
 - type: senate
+  version: congress
   date: 1971-03-10
   votes_for: 94
   votes_against: 0
@@ -21,6 +25,7 @@ reviews:
     name: Voteview
     url: https://voteview.com/rollcall/RS0920012
 - type: house
+  version: congress
   date: 1971-03-23
   votes_for: 401
   votes_against: 19
@@ -29,6 +34,7 @@ reviews:
     url: https://voteview.com/rollcall/RH0920016
   notes: Voteview has 400–19.
 - type: ratification
+  version: congress
   date: 1971-07-01
   states: 50
   notes: The GPO says "39 of 50". Thirty-eight were needed.

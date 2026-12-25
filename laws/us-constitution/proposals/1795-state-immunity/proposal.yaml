@@ -11,8 +11,12 @@ sources:
 tags:
 - amendment-11
 release: Amendment XI
+versions:
+- id: congress
+  subject: Propose the text sent to the States
 reviews:
 - type: senate
+  version: congress
   date: 1794-01-14
   votes_for: 23
   votes_against: 2
@@ -20,6 +24,7 @@ reviews:
     name: Voteview
     url: https://voteview.com/rollcall/RS0030005
 - type: house
+  version: congress
   date: 1794-03-04
   votes_for: 81
   votes_against: 9
@@ -27,6 +32,7 @@ reviews:
     name: Voteview
     url: https://voteview.com/rollcall/RH0030009
 - type: ratification
+  version: congress
   date: 1795-02-07
   notes: It was only declared in force on 1798-01-08, by a message of the President to Congress.
   source:

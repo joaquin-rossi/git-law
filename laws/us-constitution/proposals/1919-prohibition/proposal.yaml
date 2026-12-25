@@ -13,8 +13,12 @@ sources:
 tags:
 - amendment-18
 release: Amendment XVIII
+versions:
+- id: congress
+  subject: Propose the text sent to the States
 reviews:
 - type: senate
+  version: congress
   date: 1917-08-01
   votes_for: 65
   votes_against: 20
@@ -22,6 +26,7 @@ reviews:
     name: Voteview
     url: https://voteview.com/rollcall/RS0650121
 - type: house
+  version: congress
   date: 1917-12-17
   votes_for: 282
   votes_against: 128
@@ -29,11 +34,13 @@ reviews:
     name: Voteview
     url: https://voteview.com/rollcall/RH0650061
 - type: senate
+  version: congress
   date: 1917-12-18
   votes_for: 47
   votes_against: 8
   notes: The Senate agreed to the changes of the House. Voteview does not have this vote.
 - type: ratification
+  version: congress
   date: 1919-01-16
   ratified: 36
   states: 48

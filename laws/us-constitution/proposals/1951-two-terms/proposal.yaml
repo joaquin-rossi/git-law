@@ -12,8 +12,12 @@ sources:
 tags:
 - amendment-22
 release: Amendment XXII
+versions:
+- id: congress
+  subject: Propose the text sent to the States
 reviews:
 - type: house
+  version: congress
   date: 1947-02-06
   votes_for: 285
   votes_against: 121
@@ -22,6 +26,7 @@ reviews:
     url: https://voteview.com/rollcall/RH0800003
   notes: Voteview has 285–122.
 - type: senate
+  version: congress
   date: 1947-03-12
   votes_for: 59
   votes_against: 23
@@ -29,11 +34,13 @@ reviews:
     name: Voteview
     url: https://voteview.com/rollcall/RS0800019
 - type: house
+  version: congress
   date: 1947-03-21
   votes_for: 81
   votes_against: 29
   notes: The House agreed to the changes of the Senate. Voteview does not have this vote.
 - type: ratification
+  version: congress
   date: 1951-02-27
   ratified: 36
   states: 48

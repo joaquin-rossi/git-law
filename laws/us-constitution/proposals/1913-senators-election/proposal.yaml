@@ -12,8 +12,12 @@ sources:
 tags:
 - amendment-17
 release: Amendment XVII
+versions:
+- id: congress
+  subject: Propose the text sent to the States
 reviews:
 - type: house
+  version: congress
   date: 1911-04-13
   votes_for: 296
   votes_against: 16
@@ -22,6 +26,7 @@ reviews:
     url: https://voteview.com/rollcall/RH0620005
   notes: Voteview has 297–15.
 - type: senate
+  version: congress
   date: 1911-06-12
   votes_for: 64
   votes_against: 24
@@ -29,6 +34,7 @@ reviews:
     name: Voteview
     url: https://voteview.com/rollcall/RS0620026
 - type: house
+  version: congress
   date: 1912-05-13
   votes_for: 238
   votes_against: 39
@@ -37,6 +43,7 @@ reviews:
     url: https://voteview.com/rollcall/RH0620131
   notes: The House agreed to the changes of the Senate.
 - type: ratification
+  version: congress
   date: 1913-04-08
   ratified: 36
   states: 48

@@ -12,8 +12,12 @@ sources:
 tags:
 - amendment-14
 release: Amendment XIV
+versions:
+- id: congress
+  subject: Propose the text sent to the States
 reviews:
 - type: house
+  version: congress
   date: 1866-05-10
   votes_for: 127
   votes_against: 37
@@ -22,6 +26,7 @@ reviews:
     url: https://voteview.com/rollcall/RH0390208
   notes: Ames gives 128–37.
 - type: senate
+  version: congress
   date: 1866-06-08
   votes_for: 33
   votes_against: 11
@@ -29,6 +34,7 @@ reviews:
     name: Voteview
     url: https://voteview.com/rollcall/RS0390153
 - type: house
+  version: congress
   date: 1866-06-13
   votes_for: 137
   votes_against: 37
@@ -37,6 +43,7 @@ reviews:
     url: https://voteview.com/rollcall/RH0390259
   notes: The House agreed to the changes of the Senate. Other sources give 120–32.
 - type: ratification
+  version: congress
   date: 1868-07-09
   ratified: 28
   states: 37

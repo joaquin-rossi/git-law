@@ -13,8 +13,12 @@ sources:
 tags:
 - amendment-20
 release: Amendment XX
+versions:
+- id: congress
+  subject: Propose the text sent to the States
 reviews:
 - type: senate
+  version: congress
   date: 1932-01-06
   votes_for: 63
   votes_against: 7
@@ -22,6 +26,7 @@ reviews:
     name: Voteview
     url: https://voteview.com/rollcall/RS0720035
 - type: house
+  version: congress
   date: 1932-02-16
   votes_for: 335
   votes_against: 56
@@ -30,6 +35,7 @@ reviews:
     url: https://voteview.com/rollcall/RH0720016
   notes: Voteview has 336–56.
 - type: senate
+  version: congress
   date: 1932-03-02
   votes_for: 74
   votes_against: 0
@@ -38,6 +44,7 @@ reviews:
     url: https://voteview.com/rollcall/RS0720069
   notes: The Senate agreed to the conference report. Voteview has 74–3.
 - type: ratification
+  version: congress
   date: 1933-01-23
   ratified: 36
   states: 48
