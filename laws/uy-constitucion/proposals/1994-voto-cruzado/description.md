@@ -14,6 +14,8 @@ El texto es el del proyecto que votó el Senado.
 
 Tenía el apoyo de los principales partidos.
 
+Se votó como ley constitucional: en la sesión del Senado se citó el literal D del artículo 331. *América Latina Hoy* (nota 11) dice que se presentó por dos quintos de los legisladores, con 22 firmas. Esas firmas son las de los 22 senadores que lo presentaron, y no llegan a dos quintos de la Asamblea General.
+
 ## Impulsores
 
 Acuerdo entre los partidos en la Asamblea General.

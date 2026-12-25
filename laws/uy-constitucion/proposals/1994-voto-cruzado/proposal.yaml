@@ -28,8 +28,12 @@ reviews:
   - type: votacion
     by: Cámara de Senadores
     date: 1994-06-08
-    miembros: 30
+    miembros: 31
     votos_si: 22
+    notas: 'Es la votación en general: 22 en 22. El artículo 1 tuvo 23 en 23, y los artículos 2 y 3, 27 en 27. El total cuenta al Vicepresidente, que integra el Senado con voto (artículo 94). sudd.ch da 22 en 30.'
+    fuente:
+      nombre: Diario de Sesiones del Senado, 1994-06-08
+      url: https://web.archive.org/web/20070702064710/http://www.parlamento.gub.uy:80/sesiones/AccesoSesiones.asp?Url=/sesiones/diarios/senado/html/19940608s0018.htm
   - type: votacion
     by: Cámara de Representantes
     date: 1994-06-15
