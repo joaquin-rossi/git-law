@@ -232,7 +232,7 @@ def load_versions(directory, data):
         fill(values, ["id", "subject"], ["author", "date", "delete"], where)
         values = {"author": data["author"], **values, "date": parse_date(values.get("date"), where)}
         files = read_files(directory / "versions" / values["id"])
-        versions.append(Version(branch=f"version/{directory.name}/{values['id']}", files=files, **values))
+        versions.append(Version(branch=f"{data['procedure']}/{directory.name}@{values['id']}", files=files, **values))
     folder = directory / "versions"
     folders = {d.name for d in folder.iterdir()} if folder.exists() else set()
     ids = [version.id for version in versions]
@@ -321,7 +321,6 @@ def validate(law):
         declared = {*kind.required, *kind.optional}
         require(not declared & RESERVED, f"{name}: reserved names {sorted(declared & RESERVED)}")
         require(not kind.date_field or kind.date_field in declared, f"{name}: undeclared date_field")
-    require("version" not in law.procedures, "version is a reserved name")
     for name, procedure in law.procedures.items():
         require(set(procedure.get("reviews", [])) <= set(law.reviews), f"{name}: unknown review")
     for proposal in law.proposals.values():

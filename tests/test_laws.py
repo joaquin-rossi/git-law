@@ -84,7 +84,7 @@ class LawTest(unittest.TestCase):
             head, merged = result.heads["2003-fees"], result.commits["2003-fees"]
             subjects = git(result.path, "log", "--reverse", "--format=%an: %s", head).splitlines()
             self.assertEqual(subjects, ["Ada: First rules", "Board: Charge twenty coins", "Ada: Charge fees"])
-            self.assertEqual(show("version/2003-fees/board", "fees.md"), "Twenty coins.\n")
+            self.assertEqual(show("motion/2003-fees@board", "fees.md"), "Twenty coins.\n")
             self.assertEqual(show(head, "fees.md"), show(merged, "fees.md"))
             self.assertEqual(git(result.path, "rev-list", "--count", merged).strip(), "2")
 

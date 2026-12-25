@@ -91,7 +91,7 @@ reviews:
 ```
 
 The pull request shows every version. Before it is merged, a single commit with
-the final text replaces them, and each version stays in `version/<id>/<version>`.
+the final text replaces them, and each version stays in `<procedure>/<id>@<version>`.
 
 ### Stages
 
