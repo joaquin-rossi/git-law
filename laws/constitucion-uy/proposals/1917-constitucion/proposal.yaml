@@ -17,7 +17,7 @@ tree: replace
 
 reviews:
   - type: plebiscito
-    fecha: 1917-11-25
+    date: 1917-11-25
     votos_si: 86610
     votos_no: 4264
     notas: |

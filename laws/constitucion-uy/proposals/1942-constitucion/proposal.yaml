@@ -18,7 +18,7 @@ tree: replace
 
 reviews:
   - type: plebiscito
-    fecha: 1942-11-29
+    date: 1942-11-29
     habilitados: 858713
     votos_si: 443414
     votos_no: 131163

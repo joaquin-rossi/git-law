@@ -13,7 +13,7 @@ sources:
 
 reviews:
   - type: plebiscito
-    fecha: 1950-11-26
+    date: 1950-11-26
     habilitados: 1168206
     votantes: 828403
     votos_si: 2128

@@ -12,7 +12,7 @@ sources:
 
 reviews:
   - type: plebiscito
-    fecha: 1938-03-27
+    date: 1938-03-27
     habilitados: 636171
     votos_si: 333802
     votos_no: 6847

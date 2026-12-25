@@ -13,7 +13,7 @@ sources:
 
 reviews:
   - type: plebiscito
-    fecha: 1989-11-26
+    date: 1989-11-26
     habilitados: 2319022
     votantes: 2056355
     votos_si: 1681592

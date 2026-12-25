@@ -10,7 +10,7 @@ sources:
 
 reviews:
   - type: plebiscito
-    fecha: 2019-10-27
+    date: 2019-10-27
     habilitados: 2699463
     votantes: 2433364
     votos_si: 1139433

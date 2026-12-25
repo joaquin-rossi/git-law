@@ -10,7 +10,7 @@ sources:
 
 reviews:
   - type: plebiscito
-    fecha: 2009-10-25
+    date: 2009-10-25
     habilitados: 2563250
     votantes: 2304686
     votos_si: 862454

@@ -14,7 +14,7 @@ sources:
 
 reviews:
   - type: plebiscito
-    fecha: 1962-11-25
+    date: 1962-11-25
     habilitados: 1526888
     votantes: 1171020
     votos_si: 195623

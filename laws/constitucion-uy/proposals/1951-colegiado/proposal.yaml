@@ -18,16 +18,16 @@ tree: replace
 reviews:
   - type: votacion
     organo: Cámara de Representantes
-    fecha: 1951-10-10
+    date: 1951-10-10
     votos_si: 85
     votos_no: 14
   - type: votacion
     organo: Cámara de Senadores
-    fecha: 1951-10-26
+    date: 1951-10-26
     votos_si: 26
     votos_no: 4
   - type: plebiscito
-    fecha: 1951-12-16
+    date: 1951-12-16
     habilitados: 1158939
     votos_si: 232076
     votos_no: 197684

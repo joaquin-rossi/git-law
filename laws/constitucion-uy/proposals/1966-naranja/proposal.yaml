@@ -66,10 +66,10 @@ delete:
 reviews:
   - type: votacion
     organo: Asamblea General
-    fecha: 1966-08-24
+    date: 1966-08-24
     notas: No se encontró el recuento de votos.
   - type: plebiscito
-    fecha: 1966-11-27
+    date: 1966-11-27
     habilitados: 1658368
     votantes: 1231762
     votos_si: 786887

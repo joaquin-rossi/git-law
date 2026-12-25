@@ -17,11 +17,11 @@ sources:
 reviews:
   - type: votacion
     organo: Asamblea General
-    fecha: 1996-10-15
+    date: 1996-10-15
     miembros: 130
     votos_si: 87
   - type: plebiscito
-    fecha: 1996-12-08
+    date: 1996-12-08
     habilitados: 2343920
     votantes: 2013451
     votos_si: 1015828

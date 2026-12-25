@@ -14,7 +14,7 @@ sources:
 
 reviews:
   - type: plebiscito
-    fecha: 1994-11-27
+    date: 1994-11-27
     habilitados: 2328478
     votantes: 2130618
     votos_si: 694351

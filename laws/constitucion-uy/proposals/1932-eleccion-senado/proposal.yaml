@@ -11,5 +11,5 @@ sources:
 reviews:
   - type: votacion
     organo: Asamblea General
-    fecha: 1932-10-27
+    date: 1932-10-27
     notas: Sin plebiscito. No se encontró el recuento de votos.

@@ -12,7 +12,7 @@ sources:
 
 reviews:
   - type: plebiscito
-    fecha: 1958-11-30
+    date: 1958-11-30
     habilitados: 1410105
     votantes: 1005362
     votos_si: 153662

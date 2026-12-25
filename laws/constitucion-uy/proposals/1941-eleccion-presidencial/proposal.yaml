@@ -18,6 +18,6 @@ partially_reverts:
 
 reviews:
   - type: resolucion
-    fecha: 1941-04-16
+    date: 1941-04-16
     votos_si: 4
     votos_no: 3

@@ -17,7 +17,7 @@ tree: replace
 
 reviews:
   - type: plebiscito
-    fecha: 1934-04-19
+    date: 1934-04-19
     habilitados: 422865
     votos_si: 222145
     votos_no: 10124

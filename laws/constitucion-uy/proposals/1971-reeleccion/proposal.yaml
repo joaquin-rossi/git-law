@@ -12,7 +12,7 @@ sources:
 
 reviews:
   - type: plebiscito
-    fecha: 1971-11-28
+    date: 1971-11-28
     habilitados: 1875660
     votantes: 1664119
     votos_si: 491680

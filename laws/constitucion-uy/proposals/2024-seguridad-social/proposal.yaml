@@ -10,7 +10,7 @@ sources:
 
 reviews:
   - type: plebiscito
-    fecha: 2024-10-27
+    date: 2024-10-27
     habilitados: 2726777
     votantes: 2443801
     votos_si: 947381

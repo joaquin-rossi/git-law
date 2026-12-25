@@ -13,7 +13,7 @@ tree: replace
 
 reviews:
   - type: plebiscito
-    fecha: 1980-11-30
+    date: 1980-11-30
     habilitados: 1944951
     votantes: 1689424
     votos_si: 707118

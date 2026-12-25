@@ -11,7 +11,7 @@ sources:
 
 reviews:
   - type: plebiscito
-    fecha: 2014-10-26
+    date: 2014-10-26
     habilitados: 2620235
     votantes: 2372117
     votos_si: 1110283

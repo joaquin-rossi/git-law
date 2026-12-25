@@ -13,16 +13,16 @@ sources:
 reviews:
   - type: votacion
     organo: Cámara de Representantes
-    fecha: 1994-05-11
+    date: 1994-05-11
     miembros: 99
     votos_si: 62
   - type: votacion
     organo: Cámara de Senadores
-    fecha: 1994-06-08
+    date: 1994-06-08
     miembros: 30
     votos_si: 22
   - type: plebiscito
-    fecha: 1994-08-28
+    date: 1994-08-28
     habilitados: 2278375
     votantes: 1964771
     votos_si: 559321

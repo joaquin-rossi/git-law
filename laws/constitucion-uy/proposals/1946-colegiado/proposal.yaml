@@ -14,7 +14,7 @@ sources:
 
 reviews:
   - type: plebiscito
-    fecha: 1946-11-24
+    date: 1946-11-24
     habilitados: 993892
     votantes: 670229
     votos_si: 289101

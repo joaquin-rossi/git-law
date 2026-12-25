@@ -126,21 +126,16 @@ procedures:
 reviews:
   plebiscito:
     by: Cuerpo Electoral
-    date_field: fecha
-    required: [fecha, votos_si]
+    required: [votos_si]
     optional: [habilitados, votantes, votos_no, en_blanco, anulados, observados, solo_papeleta_si, notas, fuente]
   votacion:
     by_field: organo
-    date_field: fecha
-    required: [organo, fecha]
+    required: [organo]
     optional: [miembros, votos_si, votos_no, notas]
   resolucion:
     by: Corte Electoral
-    date_field: fecha
-    required: [fecha, votos_si, votos_no]
+    required: [votos_si, votos_no]
     optional: [notas]
   decreto:
     by: Poder Ejecutivo
-    date_field: fecha
-    required: [fecha]
     optional: [notas]

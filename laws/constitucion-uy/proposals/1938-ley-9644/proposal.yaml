@@ -11,10 +11,10 @@ sources:
 reviews:
   - type: votacion
     organo: Asamblea General
-    fecha: 1936-12-30
+    date: 1936-12-30
     notas: Dos tercios de cada cámara. No se encontró el recuento de votos.
   - type: plebiscito
-    fecha: 1938-03-27
+    date: 1938-03-27
     habilitados: 636171
     votos_si: 333802
     votos_no: 23385

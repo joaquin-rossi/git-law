@@ -15,7 +15,7 @@ STATES = {"merged", "closed", "open", "draft"}
 TREES = {"patch", "replace", "restore"}
 TEMPLATES = {"commit", "pull-request-title", "pull-request", "superseded", "release"}
 WORDING = {"approximate": 1, "uncertain": 1, "between": 2, "bc": 1}  # Blanks in each.
-RESERVED = {"type", "version", "law", "proposal"}  # Names that reviews cannot declare.
+RESERVED = {"type", "date", "version", "law", "proposal"}  # Names that reviews cannot declare.
 REFERENCE = re.compile(r"\{pr:([\w-]+)\}")
 
 
@@ -65,7 +65,6 @@ class ReviewType:
     optional: list = field(default_factory=list)
     by: str = ""  # Who always makes it...
     by_field: str = ""  # ...or the field that says who.
-    date_field: str = ""
 
 
 @dataclass
@@ -274,10 +273,9 @@ def load_proposal(directory, number, procedures, types):
         require(version in steps, f"{id}: {name}: unknown version {version}, or out of order")
         steps = steps[steps.index(version):]
         kind = types[name]
-        values = fill(values, kind.required, kind.optional, f"{id}: {name}")
-        if kind.date_field:
-            values[kind.date_field] = parse_date(values[kind.date_field], f"{id}: {name}")
-        by, decided = kind.by or values.get(kind.by_field), values.get(kind.date_field)
+        values = fill(values, ["date", *kind.required], kind.optional, f"{id}: {name}")
+        by, decided = kind.by or values.get(kind.by_field), parse_date(values["date"], f"{id}: {name}")
+        values["date"] = decided
         if version:
             versions[version].date = versions[version].date or decided
         reviews.append({"type": name, "version": versions.get(version), **values})
@@ -331,7 +329,6 @@ def validate(law):
     for name, kind in law.reviews.items():
         declared = {*kind.required, *kind.optional}
         require(not declared & RESERVED, f"{name}: reserved names {sorted(declared & RESERVED)}")
-        require(not kind.date_field or kind.date_field in declared, f"{name}: undeclared date_field")
     for name, procedure in law.procedures.items():
         require(set(procedure.get("reviews", [])) <= set(law.reviews), f"{name}: unknown review")
     for proposal in law.proposals.values():

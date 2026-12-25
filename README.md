@@ -40,7 +40,7 @@ laws/<name>/
 ```
 
 Each law declares its own rules in `law.yaml`: how it can change, who votes, and
-the values that each vote has. A proposal only fills in those values:
+the values that each vote has, besides its `date`. A proposal only fills in those values:
 
 ```yaml
 # law.yaml
@@ -51,8 +51,7 @@ procedures:
 reviews:
   assembly:
     by: Assembly
-    date_field: date
-    required: [date, votes_for, votes_against]
+    required: [votes_for, votes_against]
 ```
 
 ```yaml

@@ -39,16 +39,12 @@ procedures:
 reviews:
   board:
     by: Board
-    date_field: date
-    required: [date, advice]
+    required: [advice]
   assembly:
     by: Assembly
-    date_field: date
-    required: [date, members, votes_for, votes_against]
+    required: [members, votes_for, votes_against]
   decree:
     by_field: officer
-    date_field: date
-    required: [date, officer]
+    required: [officer]
   stage:
-    date_field: date
-    required: [date, approved_in, effective]
+    required: [approved_in, effective]
