@@ -149,11 +149,13 @@ python3 -m gitlaw.publish laws/constitucion-uruguay
 Builds are deterministic: the same input gives the same commit hashes, and the
 order in `law.yaml` sets the pull request numbers.
 
-Generated repositories are read-only for everyone else. Publishing again updates
-only what changed: new proposals, descriptions, reviews, labels, milestones,
-releases, and the branches of pull requests that were not merged. Changes made by
-hand on GitHub are undone: edits are overwritten, what was deleted is restored, and
-extra comments, labels, milestones, releases, tags and branches are deleted.
+Generated repositories are read-only for everyone else, and nobody can force-push to
+`main` or delete it, except in private ones, where free plans do not allow it.
+Publishing again updates only what changed: new proposals, descriptions, reviews,
+labels, milestones, releases, and the branches of pull requests that were not
+merged. Changes made by hand on GitHub are undone: edits are overwritten, what was
+deleted is restored, and extra comments, labels, milestones, releases, tags and
+branches are deleted.
 
 `--dry-run` lists what would change without changing anything. It exits with 0 if the
 repository is up to date, 1 if there is something to publish, and 2 if `publish`

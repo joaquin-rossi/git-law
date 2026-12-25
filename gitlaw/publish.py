@@ -30,6 +30,16 @@ SETTINGS = {
     "pull_request_creation_policy": "collaborators_only",
 }
 
+# Nobody can rewrite or delete the main branch. Pushing to it has to stay possible.
+PROTECTION = {
+    "enforce_admins": True,
+    "allow_force_pushes": False,
+    "allow_deletions": False,
+    "required_status_checks": None,
+    "required_pull_request_reviews": None,
+    "restrictions": None,
+}
+
 
 def render_title(law, proposal):
     return law.render("pull-request-title.txt", proposal=proposal)
@@ -87,8 +97,8 @@ class GitHub:
                 raise RuntimeError(f"{method} {path}: {result.stderr.strip()}")
             time.sleep(wait)
 
-    def repository(self, method, path, data=None):
-        return self.call(method, f"repos/{self.repo}/{path}".rstrip("/"), data)
+    def repository(self, method, path, data=None, missing_ok=False):
+        return self.call(method, f"repos/{self.repo}/{path}".rstrip("/"), data, missing_ok)
 
     def every(self, path):
         items, page = [], 1
@@ -163,6 +173,7 @@ class Publisher:
         self.extras()
         if self.main not in self.published:
             self.push("push the first text", f"{self.result.commits[self.law.root.id]}:{self.main}")
+        self.protect()
         self.labels()
         self.create_milestones()
         self.pull_requests()
@@ -201,6 +212,21 @@ class Publisher:
             self.change("settings: topics", "PUT", "topics", {"names": repository.topics})
         if self.missing or self.get("actions/permissions")["enabled"]:
             self.change("settings: disable actions", "PUT", "actions/permissions", {"enabled": False})
+
+    def protect(self):
+        repository = self.law.repository
+        if repository.visibility == "private":
+            return  # Free plans do not allow it.
+        path = f"branches/{quote(repository.branch, safe='')}/protection"
+        current = None if self.missing else self.github.repository("GET", path, missing_ok=True)
+        # Each rule is an object, which says if it is enabled or only appears when it is.
+        # Requiring signatures is not part of what the PUT below sets.
+        rules = {
+            name for name, rule in (current or {}).items()
+            if isinstance(rule, dict) and rule.get("enabled", True) and name != "required_signatures"
+        }
+        if rules != {"enforce_admins"}:
+            self.change(f"settings: protect {repository.branch}", "PUT", path, PROTECTION)
 
     def check(self, refs):
         """Before changing anything, refuse what would rewrite published history."""

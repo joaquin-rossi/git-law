@@ -17,6 +17,7 @@ class FakeGitHub:
         self.settings = None
         self.writes = 0  # Changes other than pushes.
         self.actions = True
+        self.protection = None
         self.next = 0  # Last id given to a comment or a release.
         self.pulls, self.comments, self.merges = [], {}, []
         self.reopened = []
@@ -58,7 +59,7 @@ class FakeGitHub:
         releases = sorted((r["tag_name"], r["name"], r["body"], len(r["assets"])) for r in self.releases)
         milestones = sorted((m["title"], m["state"]) for m in self.milestones)
         comments = self.line_comments, self.commit_comments
-        return copy.deepcopy((self.settings, refs, pulls, milestones, releases, self.labels, comments))
+        return copy.deepcopy((self.settings, self.protection, refs, pulls, milestones, releases, self.labels, comments))
 
     def spend(self):
         self.writes += 1
@@ -96,7 +97,7 @@ class FakeGitHub:
                 items = getattr(self, kind)
         return copy.deepcopy(items)
 
-    def repository(self, method, path, data=None):
+    def repository(self, method, path, data=None, missing_ok=False):
         self.refresh()
         if method != "GET":
             self.spend()
@@ -113,6 +114,15 @@ class FakeGitHub:
                 return {"enabled": self.actions}
             case "PUT", "actions", _:
                 self.actions = data["enabled"]
+            case "GET", "branches", self.branch, "protection":
+                return self.protection
+            case "PUT", "branches", self.branch, "protection":
+                assert self.settings["visibility"] == "public"
+                assert not self.git("rev-parse", "-q", "--verify", f"refs/heads/{self.branch}").returncode
+                self.protection = {
+                    name: {"enabled": rule} if isinstance(rule, bool) else rule
+                    for name, rule in data.items() if rule is not None
+                }
             case "PATCH", "":
                 self.settings |= data
             case "PUT", "topics":

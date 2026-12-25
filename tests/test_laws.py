@@ -261,6 +261,9 @@ class LawTest(unittest.TestCase):
                 "#1: remove the assignees": lambda: github.pulls[0].update(assignees=[{"login": "someone"}]),
                 "#1: labels and milestone": lambda: github.pulls[0]["labels"].append({"name": "other"}),
                 "#1: lock": lambda: github.pulls[0].update(locked=False),
+                "settings: protect main": lambda: setattr(github, "protection", None),
+                "settings: protect main ": lambda: github.protection.update(allow_force_pushes={"enabled": True}),
+                "settings: protect main  ": lambda: github.protection.update(required_pull_request_reviews={}),
                 "label other: delete": lambda: github.labels.append({"name": "other"}),
                 "milestone other: delete": lambda: github.milestones.append({"number": 1000, "title": "other", "state": "open"}),
                 "release other: delete": lambda: github.releases.append({**extra, "tag_name": "other", "name": "", "assets": []}),
@@ -308,9 +311,11 @@ class LawTest(unittest.TestCase):
             self.assertEqual(github.git("branch", "--list", "main").stdout, "")
             self.assertEqual(github.settings["visibility"], "private")
             self.assertEqual(github.settings["topics"], ["chess", "rules"])
+            self.assertIsNone(github.protection)
 
             run("public", private, ("private", "public"), ("[chess, rules]", "[chess]"), ("  homepage: https://club.invalid\n", ""))
             self.assertEqual(github.settings["visibility"], "public")
+            self.assertTrue(github.protection["enforce_admins"]["enabled"])
             self.assertEqual(github.settings["topics"], ["chess"])
             self.assertEqual(github.settings["homepage"], "")
 
