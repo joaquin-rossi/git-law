@@ -1,0 +1,3 @@
+# Art. 1
+
+DE ROMANO PONTIFICE

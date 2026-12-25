@@ -1,0 +1,3 @@
+# Art. 7
+
+NORMAE GENERALES

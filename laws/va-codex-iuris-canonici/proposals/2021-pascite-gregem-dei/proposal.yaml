@@ -1,0 +1,18 @@
+title: New Book VI, on penal sanctions (Pascite gregem Dei)
+subject: replace Book VI, on penal sanctions
+procedure: apostolic-constitution
+state: merged
+author: Pontifical Council for Legislative Texts
+in_force: 2021-12-08
+tags:
+  - v2021-05-23
+release: Code of Canon Law after Pascite gregem Dei
+sources:
+  - https://www.vatican.va/archive/aas/documents/2021/acta-giugno2021.pdf
+delete:
+  - liber-6/pars-2/titulus-03/can-1378.md
+reviews:
+  - type: promulgation
+    by: Francis
+    date: 2021-05-23
+    published_in: L'Osservatore Romano

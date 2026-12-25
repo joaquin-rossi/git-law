@@ -1,0 +1,3 @@
+# Art. 4
+
+DE TESTIMONIORUM FIDE

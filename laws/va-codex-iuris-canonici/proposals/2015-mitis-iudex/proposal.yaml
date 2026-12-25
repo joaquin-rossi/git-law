@@ -1,0 +1,25 @@
+title: Trials on the nullity of marriage (Mitis Iudex Dominus Iesus)
+subject: simplify the trials on the nullity of marriage
+procedure: motu-proprio
+state: merged
+author: Commission led by the Dean of the Roman Rota
+in_force: 2015-12-08
+tags:
+  - v2015-08-15
+release: Code of Canon Law after Mitis Iudex Dominus Iesus
+sources:
+  - https://www.vatican.va/archive/aas/documents/2015/acta-settembre2015.pdf
+delete:
+  - liber-7/pars-3/titulus-01/caput-01/art-2/can-1675.md
+  - liber-7/pars-3/titulus-01/caput-01/art-4/can-1678.md
+  - liber-7/pars-3/titulus-01/caput-01/art-5/can-1681.md
+  - liber-7/pars-3/titulus-01/caput-01/art-5/can-1682.md
+  - liber-7/pars-3/titulus-01/caput-01/art-6/can-1686.md
+  - liber-7/pars-3/titulus-01/caput-01/art-6/can-1687.md
+  - liber-7/pars-3/titulus-01/caput-01/art-7/can-1689.md
+  - liber-7/pars-3/titulus-01/caput-01/art-7/can-1690.md
+reviews:
+  - type: promulgation
+    by: Francis
+    date: 2015-08-15
+    published_in: L'Osservatore Romano

@@ -1,0 +1,3 @@
+# Art. 3
+
+DE TESTIUM EXAMINE
