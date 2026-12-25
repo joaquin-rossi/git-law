@@ -1,0 +1,21 @@
+title: Balanced budget
+subject: require a balanced budget
+procedure: amendment
+state: closed
+author: Orrin Grant Hatch
+base: 1992-congressional-pay
+labels:
+- unverified
+values:
+  congress: 105
+  resolution: S.J.Res. 1
+sources:
+- https://www.govinfo.gov/content/pkg/BILLS-105sjres1rs/html/BILLS-105sjres1rs.htm
+reviews:
+- type: senate
+  date: 1997-03-04
+  votes_for: 66
+  votes_against: 34
+  source:
+    name: Voteview
+    url: https://voteview.com/rollcall/RS1050024

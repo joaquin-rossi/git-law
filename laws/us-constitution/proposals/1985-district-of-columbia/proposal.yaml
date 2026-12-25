@@ -1,0 +1,37 @@
+title: Congress members for the District of Columbia
+subject: treat the District of Columbia as a State
+procedure: amendment
+state: closed
+author: Don Edwards
+base: 1971-voting-age
+values:
+  congress: 95
+  resolution: H.J.Res. 554
+sources:
+- https://www.govinfo.gov/content/pkg/CDOC-110hdoc50/html/CDOC-110hdoc50.htm
+- https://www.everycrsreport.com/reports/R47959.html
+- https://www.congress.gov/crs_external_products/RL/PDF/RL33830/RL33830.21.pdf
+reviews:
+- type: house
+  date: 1978-03-02
+  votes_for: 289
+  votes_against: 127
+  source:
+    name: Voteview
+    url: https://voteview.com/rollcall/RH0950784
+- type: senate
+  date: 1978-08-22
+  votes_for: 67
+  votes_against: 32
+  source:
+    name: Voteview
+    url: https://voteview.com/rollcall/RS0950986
+- type: ratification
+  date: 1985-08-22
+  ratified: 16
+  states: 50
+  result: not ratified
+  notes: 'The deadline passed. Its day is computed: seven years from the vote of the Senate.'
+  source:
+    name: CRS, report RL33830
+    url: https://www.congress.gov/crs_external_products/RL/PDF/RL33830/RL33830.21.pdf

@@ -1,0 +1,20 @@
+title: Protection of the flag, as voted by the Senate in 1995
+subject: allow laws against the desecration of the flag
+procedure: amendment
+state: closed
+author: Orrin Grant Hatch
+base: 1992-congressional-pay
+values:
+  congress: 104
+  resolution: S.J.Res. 31
+sources:
+- https://amendmentsproject.org/amendments/b104-s00031/
+- https://www.govinfo.gov/content/pkg/CREC-1995-12-11/html/CREC-1995-12-11-pt1-PgS18316-2.htm
+reviews:
+- type: senate
+  date: 1995-12-12
+  votes_for: 63
+  votes_against: 36
+  source:
+    name: Voteview
+    url: https://voteview.com/rollcall/RS1040600

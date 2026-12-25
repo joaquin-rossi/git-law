@@ -1,0 +1,23 @@
+title: Prohibition on paying the Confederate debt
+subject: forbid paying the Confederate debt
+procedure: amendment
+state: closed
+author: John Franklin Farnsworth
+base: 1865-abolition
+labels:
+- missing-text
+values:
+  congress: 39
+  resolution: H.J.Res. 9
+sources:
+- https://amendmentsproject.org/amendments/b039-h00009/
+- https://archive.org/details/proposedamendmen00amesrich
+reviews:
+- type: house
+  date: 1865-12-19
+  votes_for: 151
+  votes_against: 11
+  source:
+    name: Voteview
+    url: https://voteview.com/rollcall/RH0390028
+  notes: Ames gives 150–11.

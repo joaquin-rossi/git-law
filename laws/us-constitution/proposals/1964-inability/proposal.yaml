@@ -1,0 +1,28 @@
+title: Presidential inability, as passed by the Senate in 1964
+subject: settle the inability of the President
+procedure: amendment
+state: closed
+author: Birch Evans Bayh
+base: 1964-poll-tax
+values:
+  congress: 88
+  resolution: S.J.Res. 139
+sources:
+- https://amendmentsproject.org/amendments/b088-s00139/
+- https://www.govinfo.gov/content/pkg/GPO-CRECB-1964-pt17/pdf/GPO-CRECB-1964-pt17-15-2.pdf
+- https://www.govinfo.gov/content/pkg/GPO-CRECB-1964-pt18/pdf/GPO-CRECB-1964-pt18-1-1.pdf
+reviews:
+- type: senate
+  date: 1964-09-28
+  source:
+    name: Congressional Record
+    url: https://www.govinfo.gov/content/pkg/GPO-CRECB-1964-pt17/pdf/GPO-CRECB-1964-pt17-15-2.pdf
+  result: passed
+  notes: Voice vote. The Senate reconsidered it to vote by yeas and nays the next day.
+- type: senate
+  date: 1964-09-29
+  votes_for: 65
+  votes_against: 0
+  source:
+    name: Voteview
+    url: https://voteview.com/rollcall/RS0880530

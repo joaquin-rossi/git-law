@@ -1,0 +1,20 @@
+title: Religious Freedom Amendment
+subject: protect prayer and religion on public property
+procedure: amendment
+state: closed
+author: Ernest James Istook Jr.
+base: 1992-congressional-pay
+values:
+  congress: 105
+  resolution: H.J.Res. 78
+sources:
+- https://www.govinfo.gov/content/pkg/BILLS-105hjres78rh/html/BILLS-105hjres78rh.htm
+- https://www.govinfo.gov/content/pkg/CREC-1998-06-04/html/CREC-1998-06-04-pt1-PgH4069-6.htm
+reviews:
+- type: house
+  date: 1998-06-04
+  votes_for: 224
+  votes_against: 203
+  source:
+    name: Voteview
+    url: https://voteview.com/rollcall/RH1050829

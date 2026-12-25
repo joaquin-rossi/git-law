@@ -1,0 +1,20 @@
+title: Direct election of Senators
+subject: elect Senators by the people
+procedure: amendment
+state: closed
+author: Henry St. George Tucker
+base: 1870-suffrage-race
+values:
+  congress: 52
+  resolution: H.J.Res. 90
+sources:
+- https://amendmentsproject.org/amendments/b052-h00090/
+- https://www.govinfo.gov/content/pkg/GPO-CRECB-1893-pt1-v24/pdf/GPO-CRECB-1893-pt1-v24-25-2.pdf
+reviews:
+- type: house
+  date: 1893-01-16
+  source:
+    name: Congressional Record
+    url: https://www.govinfo.gov/content/pkg/GPO-CRECB-1893-pt1-v24/pdf/GPO-CRECB-1893-pt1-v24-25-2.pdf
+  result: passed
+  notes: Passed on a motion to suspend the rules. No tally was found.

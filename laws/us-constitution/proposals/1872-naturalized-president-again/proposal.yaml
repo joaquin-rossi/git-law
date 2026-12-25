@@ -1,0 +1,22 @@
+title: Naturalized citizens as President (December 1872)
+subject: let naturalized citizens be President
+procedure: amendment
+state: closed
+author: George Washington Morgan
+base: 1870-suffrage-race
+labels:
+- unverified
+values:
+  congress: 42
+sources:
+- https://amendmentsproject.org/amendments/b042-h18721216mo/
+- https://archive.org/details/proposedamendmen00amesrich
+reviews:
+- type: house
+  date: 1872-12-16
+  votes_for: 84
+  votes_against: 71
+  source:
+    name: Voteview
+    url: https://voteview.com/rollcall/RH0420380
+  notes: The motion was to suspend the rules and pass it. Ames gives 82–71.

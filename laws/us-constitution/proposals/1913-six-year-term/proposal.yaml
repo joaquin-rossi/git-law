@@ -1,0 +1,20 @@
+title: Single six-year term for the President, as voted by the Senate
+subject: set a single six-year presidential term
+procedure: amendment
+state: closed
+author: John Downey Works
+base: 1870-suffrage-race
+values:
+  congress: 62
+  resolution: S.J.Res. 78
+sources:
+- https://amendmentsproject.org/amendments/b062-s00078/
+- https://www.govinfo.gov/content/pkg/GPO-CRECB-1913-pt3-v49/pdf/GPO-CRECB-1913-pt3-v49-7-1.pdf
+reviews:
+- type: senate
+  date: 1913-02-01
+  votes_for: 47
+  votes_against: 23
+  source:
+    name: Voteview
+    url: https://voteview.com/rollcall/RS0620334

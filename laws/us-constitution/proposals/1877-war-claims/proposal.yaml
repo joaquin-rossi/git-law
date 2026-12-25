@@ -1,0 +1,20 @@
+title: No payment of war claims to disloyal persons
+subject: forbid paying war claims of disloyal persons
+procedure: amendment
+state: closed
+author: Mr. Hunter of Indiana
+base: 1870-suffrage-race
+values:
+  congress: 44
+sources:
+- https://archive.org/details/proposedamendmen00amesrich
+- https://www.govinfo.gov/content/pkg/GPO-CRECB-1877-pt1-v5/pdf/GPO-CRECB-1877-pt1-v5-39-2.pdf
+reviews:
+- type: house
+  date: 1877-01-22
+  votes_for: 125
+  votes_against: 71
+  source:
+    name: Voteview
+    url: https://voteview.com/rollcall/RH0440247
+  notes: The motion was to suspend the rules and pass it.

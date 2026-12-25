@@ -1,0 +1,20 @@
+title: Balanced budget, as passed by the Senate in 1982
+subject: require a balanced budget
+procedure: amendment
+state: closed
+author: James Strom Thurmond
+base: 1971-voting-age
+values:
+  congress: 97
+  resolution: S.J.Res. 58
+sources:
+- https://amendmentsproject.org/amendments/b097-s00058/
+- https://www.govinfo.gov/content/pkg/GPO-CRECB-1982-pt14/pdf/GPO-CRECB-1982-pt14-5-1.pdf
+reviews:
+- type: senate
+  date: 1982-08-04
+  votes_for: 69
+  votes_against: 31
+  source:
+    name: Voteview
+    url: https://voteview.com/rollcall/RS0970785

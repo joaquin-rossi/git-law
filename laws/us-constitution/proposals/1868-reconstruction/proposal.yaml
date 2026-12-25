@@ -1,0 +1,46 @@
+title: Citizenship, due process and equal protection
+subject: guarantee citizenship and equal protection
+procedure: amendment
+state: merged
+author: Thaddeus Stevens
+values:
+  congress: 39
+  resolution: H.J.Res. 127
+sources:
+- https://www.archives.gov/founding-docs/amendments-11-27
+- https://www.govinfo.gov/content/pkg/CDOC-110hdoc50/html/CDOC-110hdoc50.htm
+tags:
+- amendment-14
+release: Amendment XIV
+reviews:
+- type: house
+  date: 1866-05-10
+  votes_for: 127
+  votes_against: 37
+  source:
+    name: Voteview
+    url: https://voteview.com/rollcall/RH0390208
+  notes: Ames gives 128–37.
+- type: senate
+  date: 1866-06-08
+  votes_for: 33
+  votes_against: 11
+  source:
+    name: Voteview
+    url: https://voteview.com/rollcall/RS0390153
+- type: house
+  date: 1866-06-13
+  votes_for: 137
+  votes_against: 37
+  source:
+    name: Voteview
+    url: https://voteview.com/rollcall/RH0390259
+  notes: The House agreed to the changes of the Senate. Other sources give 120–32.
+- type: ratification
+  date: 1868-07-09
+  ratified: 28
+  states: 37
+  notes: Ohio and New Jersey had withdrawn their ratification, and the count includes them.
+  source:
+    name: GPO, The Constitution of the United States of America (H. Doc. 110-50)
+    url: https://www.govinfo.gov/content/pkg/CDOC-110hdoc50/html/CDOC-110hdoc50.htm

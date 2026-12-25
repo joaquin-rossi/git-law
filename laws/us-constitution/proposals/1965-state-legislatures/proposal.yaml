@@ -1,0 +1,21 @@
+title: Apportionment of State legislatures
+subject: let States weigh more than population in one house
+procedure: amendment
+state: closed
+author: Everett McKinley Dirksen
+base: 1964-poll-tax
+labels:
+- missing-text
+values:
+  congress: 89
+  resolution: S.J.Res. 66
+sources:
+- https://www.govinfo.gov/content/pkg/GPO-CRECB-1965-pt14/pdf/GPO-CRECB-1965-pt14-6-1.pdf
+reviews:
+- type: senate
+  date: 1965-08-04
+  votes_for: 57
+  votes_against: 39
+  source:
+    name: Voteview
+    url: https://voteview.com/rollcall/RS0890177

@@ -1,0 +1,23 @@
+title: Direct election of the President, as voted by the Senate
+subject: elect the President by direct vote
+procedure: amendment
+state: closed
+author: Birch Evans Bayh
+base: 1971-voting-age
+labels:
+- unverified
+values:
+  congress: 96
+  resolution: S.J.Res. 28
+sources:
+- https://amendmentsproject.org/amendments/b096-s00028/
+- https://www.govinfo.gov/content/pkg/GPO-CRECB-1979-pt14/pdf/GPO-CRECB-1979-pt14-3-1.pdf
+reviews:
+- type: senate
+  date: 1979-07-10
+  votes_for: 51
+  votes_against: 48
+  source:
+    name: Voteview
+    url: https://voteview.com/rollcall/RS0960161
+  notes: Voteview calls it S.J.Res. 26.

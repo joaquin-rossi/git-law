@@ -20,6 +20,8 @@ Turns the history of a law into a git repository.
 
 ## Laws
 
+- [`us-constitution`](laws/us-constitution): the Constitution of the United States since
+  1787, in English, with every amendment that got a final vote in either chamber of Congress.
 - [`uy-constitucion`](laws/uy-constitucion): the Constitution of Uruguay since
   1830, in Spanish. Published as
   [joaquin-rossi/git-law-uy-constitucion](https://github.com/joaquin-rossi/git-law-uy-constitucion).

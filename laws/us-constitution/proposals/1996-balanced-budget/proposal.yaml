@@ -1,0 +1,41 @@
+title: Balanced budget (1995 and 1996)
+subject: require a balanced budget
+procedure: amendment
+state: closed
+author: Joe Linus Barton
+base: 1992-congressional-pay
+values:
+  congress: 104
+  resolution: H.J.Res. 1
+sources:
+- https://amendmentsproject.org/amendments/b104-h00001/
+- https://www.govinfo.gov/content/pkg/BILLS-104hjres1eh/html/BILLS-104hjres1eh.htm
+- https://www.govinfo.gov/content/pkg/CREC-1995-03-02/html/CREC-1995-03-02-pt1-PgS3311-5.htm
+versions:
+- id: house
+  subject: Require a balanced budget, without a limit to the courts
+  author: House of Representatives
+reviews:
+- type: house
+  version: house
+  date: 1995-01-26
+  votes_for: 300
+  votes_against: 132
+  source:
+    name: Voteview
+    url: https://voteview.com/rollcall/RH1040047
+- type: senate
+  date: 1995-03-02
+  votes_for: 65
+  votes_against: 35
+  source:
+    name: Voteview
+    url: https://voteview.com/rollcall/RS1040098
+- type: senate
+  date: 1996-06-06
+  votes_for: 64
+  votes_against: 35
+  source:
+    name: Voteview
+    url: https://voteview.com/rollcall/RS1040771
+  notes: The Senate voted on it again after reconsidering the first vote.

@@ -1,0 +1,3 @@
+# Proposed amendment: Temporary Representatives after a disaster
+
+On any date that the total number of vacancies in the House of Representatives exceeds half of the authorized membership thereof, and for a period of sixty days thereafter, the executive authority of each State shall have power to make temporary appointments to fill any vacancies, including those happening during such period, in the representation from his State in the House of Representatives. Any person temporarily appointed to fill any such vacancy shall serve until the people fill the vacancy by election as provided for by article I, section 2, of the Constitution.

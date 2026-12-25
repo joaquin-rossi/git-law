@@ -1,0 +1,20 @@
+title: Woman suffrage
+subject: extend the vote to women
+procedure: amendment
+state: closed
+author: Frank Wheeler Mondell
+base: 1913-senators-election
+values:
+  congress: 63
+  resolution: H.J.Res. 1
+sources:
+- https://amendmentsproject.org/amendments/b063-h00001/
+- https://www.govinfo.gov/content/pkg/GPO-CRECB-1915-pt2-v52/pdf/GPO-CRECB-1915-pt2-v52-5-2.pdf
+reviews:
+- type: house
+  date: 1915-01-12
+  votes_for: 174
+  votes_against: 204
+  source:
+    name: Voteview
+    url: https://voteview.com/rollcall/RH0630238

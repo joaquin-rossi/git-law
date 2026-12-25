@@ -1,0 +1,20 @@
+title: Balanced budget, as voted by the House in 1982
+subject: require a balanced budget
+procedure: amendment
+state: closed
+author: Edgar Lanier Jenkins
+base: 1971-voting-age
+values:
+  congress: 97
+  resolution: H.J.Res. 350
+sources:
+- https://amendmentsproject.org/amendments/b097-h00350/
+- https://www.govinfo.gov/content/pkg/GPO-CRECB-1982-pt20/pdf/GPO-CRECB-1982-pt20-1-2.pdf
+reviews:
+- type: house
+  date: 1982-10-01
+  votes_for: 236
+  votes_against: 187
+  source:
+    name: Voteview
+    url: https://voteview.com/rollcall/RH0970716

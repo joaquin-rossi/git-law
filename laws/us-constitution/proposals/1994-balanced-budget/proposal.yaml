@@ -1,0 +1,22 @@
+title: Balanced budget, as voted by the Senate in 1994
+subject: require a balanced budget
+procedure: amendment
+state: closed
+author: Paul Martin Simon
+base: 1992-congressional-pay
+labels:
+- unverified
+values:
+  congress: 103
+  resolution: S.J.Res. 41
+sources:
+- https://amendmentsproject.org/amendments/b103-s00041/
+- https://www.govinfo.gov/content/pkg/BILLS-103sjres41rs/html/BILLS-103sjres41rs.htm
+reviews:
+- type: senate
+  date: 1994-03-01
+  votes_for: 63
+  votes_against: 37
+  source:
+    name: Voteview
+    url: https://voteview.com/rollcall/RS1030443

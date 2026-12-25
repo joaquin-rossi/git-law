@@ -1,0 +1,37 @@
+title: No poll tax in federal elections
+subject: ban the poll tax in federal elections
+procedure: amendment
+state: merged
+author: Spessard Lindsey Holland
+values:
+  congress: 87
+  resolution: S.J.Res. 29
+sources:
+- https://www.archives.gov/founding-docs/amendments-11-27
+- https://www.govinfo.gov/content/pkg/CDOC-110hdoc50/html/CDOC-110hdoc50.htm
+tags:
+- amendment-24
+release: Amendment XXIV
+reviews:
+- type: senate
+  date: 1962-03-27
+  votes_for: 77
+  votes_against: 16
+  source:
+    name: Voteview
+    url: https://voteview.com/rollcall/RS0870226
+- type: house
+  date: 1962-08-27
+  votes_for: 295
+  votes_against: 86
+  source:
+    name: Voteview
+    url: https://voteview.com/rollcall/RH0870193
+  notes: The motion was to suspend the rules and pass it.
+- type: ratification
+  date: 1964-01-23
+  ratified: 38
+  states: 50
+  source:
+    name: GPO, The Constitution of the United States of America (H. Doc. 110-50)
+    url: https://www.govinfo.gov/content/pkg/CDOC-110hdoc50/html/CDOC-110hdoc50.htm

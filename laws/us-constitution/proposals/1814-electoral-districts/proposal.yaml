@@ -1,0 +1,23 @@
+title: Electors by districts
+subject: elect the presidential electors by districts
+procedure: amendment
+state: closed
+author: Israel Pickens
+base: 1804-president-election
+labels:
+- unverified
+values:
+  congress: 13
+sources:
+- https://amendmentsproject.org/amendments/b013-h18131220pi/
+- https://archive.org/details/proposedamendmen00amesrich
+reviews:
+- type: house
+  date: 1814-01-31
+  votes_for: 83
+  votes_against: 64
+  source:
+    name: Voteview
+    url: https://voteview.com/rollcall/RH0130111
+  result: rejected
+  notes: 'The vote was on agreeing with the Committee of the Whole, which had rejected the resolution: the yeas are votes against it.'

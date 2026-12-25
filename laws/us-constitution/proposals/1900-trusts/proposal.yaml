@@ -1,0 +1,23 @@
+title: Federal power over trusts
+subject: let Congress regulate trusts and monopolies
+procedure: amendment
+state: closed
+author: John James Jenkins
+base: 1870-suffrage-race
+labels:
+- missing-text
+- unverified
+values:
+  congress: 56
+  resolution: H.J.Res. 138
+sources:
+- https://amendmentsproject.org/amendments/b056-h00138/
+- https://www.govinfo.gov/content/pkg/GPO-CRECB-1900-pt7-v33/pdf/GPO-CRECB-1900-pt7-v33-12-2.pdf
+reviews:
+- type: house
+  date: 1900-06-01
+  votes_for: 154
+  votes_against: 132
+  source:
+    name: Voteview
+    url: https://voteview.com/rollcall/RH0560071

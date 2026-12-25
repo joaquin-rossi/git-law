@@ -1,0 +1,21 @@
+title: Limits on campaign money
+subject: allow limits on campaign money
+procedure: amendment
+state: closed
+author: Ernest Frederick Hollings
+base: 1992-congressional-pay
+labels:
+- unverified
+values:
+  congress: 105
+  resolution: S.J.Res. 18
+sources:
+- https://www.govinfo.gov/content/pkg/BILLS-105sjres18pcs/html/BILLS-105sjres18pcs.htm
+reviews:
+- type: senate
+  date: 1997-03-18
+  votes_for: 38
+  votes_against: 61
+  source:
+    name: Voteview
+    url: https://voteview.com/rollcall/RS1050031

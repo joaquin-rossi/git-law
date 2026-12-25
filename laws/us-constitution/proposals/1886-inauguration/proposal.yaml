@@ -1,0 +1,21 @@
+title: Inauguration at the end of April
+subject: move the start of terms to the end of April
+procedure: amendment
+state: closed
+author: John James Ingalls
+base: 1870-suffrage-race
+values:
+  congress: 49
+  resolution: S.J.Res. 55
+sources:
+- https://amendmentsproject.org/amendments/b049-s00055/
+- https://archive.org/details/proposedamendmen00amesrich
+- https://www.govinfo.gov/content/pkg/GPO-CRECB-1886-pt6-v17/pdf/GPO-CRECB-1886-pt6-v17-9-1.pdf
+reviews:
+- type: senate
+  date: 1886-06-18
+  source:
+    name: Congressional Record
+    url: https://www.govinfo.gov/content/pkg/GPO-CRECB-1886-pt6-v17/pdf/GPO-CRECB-1886-pt6-v17-9-1.pdf
+  result: passed
+  notes: Voice vote.

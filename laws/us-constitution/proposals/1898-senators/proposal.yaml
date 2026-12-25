@@ -1,0 +1,20 @@
+title: Direct election of Senators, at the option of each State
+subject: let each State elect its Senators by the people
+procedure: amendment
+state: closed
+author: John Blaisdell Corliss
+base: 1870-suffrage-race
+values:
+  congress: 55
+  resolution: H.J.Res. 5
+sources:
+- https://amendmentsproject.org/amendments/b055-h00005/
+- https://www.govinfo.gov/content/pkg/GPO-CRECB-1898-pt5-v31/pdf/GPO-CRECB-1898-pt5-v31-20-2.pdf
+reviews:
+- type: house
+  date: 1898-05-11
+  votes_for: 184
+  votes_against: 11
+  source:
+    name: Voteview
+    url: https://voteview.com/rollcall/RH0550108

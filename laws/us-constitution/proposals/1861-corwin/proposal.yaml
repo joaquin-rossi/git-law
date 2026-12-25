@@ -1,0 +1,28 @@
+title: Corwin Amendment
+subject: protect slavery in the States from Congress
+procedure: amendment
+state: open
+author: Thomas Corwin
+base: 1804-president-election
+milestone: Votes of 1861-03-02
+values:
+  congress: 36
+  resolution: H.J.Res. 80
+sources:
+- https://www.govinfo.gov/content/pkg/CDOC-110hdoc50/html/CDOC-110hdoc50.htm
+- https://www.everycrsreport.com/reports/R47959.html
+reviews:
+- type: house
+  date: 1861-02-28
+  votes_for: 133
+  votes_against: 65
+  source:
+    name: Voteview
+    url: https://voteview.com/rollcall/RH0360412
+- type: senate
+  date: 1861-03-02
+  votes_for: 24
+  votes_against: 12
+  source:
+    name: Voteview
+    url: https://voteview.com/rollcall/RS0360598

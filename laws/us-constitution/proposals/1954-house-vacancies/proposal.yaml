@@ -1,0 +1,20 @@
+title: Temporary Representatives after a disaster
+subject: fill the House after a disaster
+procedure: amendment
+state: closed
+author: William Fife Knowland
+base: 1951-two-terms
+values:
+  congress: 83
+  resolution: S.J.Res. 39
+sources:
+- https://amendmentsproject.org/amendments/b083-s00039/
+- https://www.govinfo.gov/content/pkg/GPO-CRECB-1954-pt6/pdf/GPO-CRECB-1954-pt6-7-1.pdf
+reviews:
+- type: senate
+  date: 1954-06-04
+  votes_for: 70
+  votes_against: 1
+  source:
+    name: Voteview
+    url: https://voteview.com/rollcall/RS0830160

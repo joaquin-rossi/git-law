@@ -1,0 +1,36 @@
+title: Separate election of President and Vice President
+subject: elect the President and Vice President separately
+procedure: amendment
+state: merged
+author: DeWitt Clinton
+values:
+  congress: 8
+sources:
+- https://www.archives.gov/founding-docs/amendments-11-27
+- https://www.govinfo.gov/content/pkg/CDOC-110hdoc50/html/CDOC-110hdoc50.htm
+tags:
+- amendment-12
+release: Amendment XII
+reviews:
+- type: senate
+  date: 1803-12-02
+  votes_for: 22
+  votes_against: 10
+  source:
+    name: Voteview
+    url: https://voteview.com/rollcall/RS0080015
+- type: house
+  date: 1803-12-09
+  votes_for: 84
+  votes_against: 42
+  source:
+    name: Voteview
+    url: https://voteview.com/rollcall/RH0080024
+  notes: Ames gives 83–42. Voteview dates it December 8.
+- type: ratification
+  date: 1804-06-15
+  ratified: 13
+  states: 17
+  source:
+    name: GPO, The Constitution of the United States of America (H. Doc. 110-50)
+    url: https://www.govinfo.gov/content/pkg/CDOC-110hdoc50/html/CDOC-110hdoc50.htm

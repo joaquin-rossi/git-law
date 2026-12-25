@@ -1,0 +1,20 @@
+title: Woman suffrage
+subject: extend the vote to women
+procedure: amendment
+state: closed
+author: George Earle Chamberlain
+base: 1913-senators-election
+values:
+  congress: 63
+  resolution: S.J.Res. 1
+sources:
+- https://amendmentsproject.org/amendments/b063-s00001/
+- https://www.govinfo.gov/content/pkg/GPO-CRECB-1914-pt5-v51/pdf/GPO-CRECB-1914-pt5-v51-15-1.pdf
+reviews:
+- type: senate
+  date: 1914-03-19
+  votes_for: 35
+  votes_against: 34
+  source:
+    name: Voteview
+    url: https://voteview.com/rollcall/RS0630227

@@ -1,0 +1,20 @@
+title: Equal rights for women, as passed by the House in 1970
+subject: guarantee equal rights regardless of sex
+procedure: amendment
+state: closed
+author: Martha Wright Griffiths
+base: 1967-inability
+values:
+  congress: 91
+  resolution: H.J.Res. 264
+sources:
+- https://amendmentsproject.org/amendments/b091-h00264/
+- https://www.govinfo.gov/content/pkg/GPO-CRECB-1970-pt21/pdf/GPO-CRECB-1970-pt21-1-2.pdf
+reviews:
+- type: house
+  date: 1970-08-10
+  votes_for: 352
+  votes_against: 15
+  source:
+    name: Voteview
+    url: https://voteview.com/rollcall/RH0910326

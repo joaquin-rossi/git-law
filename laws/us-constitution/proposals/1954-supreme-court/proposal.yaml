@@ -1,0 +1,20 @@
+title: Nine justices, retired at seventy-five
+subject: fix the Supreme Court at nine justices
+procedure: amendment
+state: closed
+author: John Marshall Butler
+base: 1951-two-terms
+values:
+  congress: 83
+  resolution: S.J.Res. 44
+sources:
+- https://amendmentsproject.org/amendments/b083-s00044/
+- https://www.govinfo.gov/content/pkg/GPO-CRECB-1954-pt5/pdf/GPO-CRECB-1954-pt5-8-1.pdf
+reviews:
+- type: senate
+  date: 1954-05-11
+  votes_for: 58
+  votes_against: 19
+  source:
+    name: Voteview
+    url: https://voteview.com/rollcall/RS0830140

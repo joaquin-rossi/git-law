@@ -1,0 +1,20 @@
+title: Bricker Amendment
+subject: limit treaties and executive agreements
+procedure: amendment
+state: closed
+author: John William Bricker
+base: 1951-two-terms
+values:
+  congress: 83
+  resolution: S.J.Res. 1
+sources:
+- https://amendmentsproject.org/amendments/b083-s00001/
+- https://www.govinfo.gov/content/pkg/GPO-CRECB-1954-pt2/pdf/GPO-CRECB-1954-pt2-15-1.pdf
+reviews:
+- type: senate
+  date: 1954-02-26
+  votes_for: 60
+  votes_against: 31
+  source:
+    name: Voteview
+    url: https://voteview.com/rollcall/RS0830109

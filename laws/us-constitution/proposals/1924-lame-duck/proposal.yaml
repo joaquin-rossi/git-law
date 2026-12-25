@@ -1,0 +1,20 @@
+title: Terms to start in January
+subject: start the terms of office in January
+procedure: amendment
+state: closed
+author: George William Norris
+base: 1920-woman-suffrage
+values:
+  congress: 68
+  resolution: S.J.Res. 22
+sources:
+- https://amendmentsproject.org/amendments/b068-s00022/
+- https://www.govinfo.gov/content/pkg/GPO-CRECB-1924-pt5-v65/pdf/GPO-CRECB-1924-pt5-v65-3-1.pdf
+reviews:
+- type: senate
+  date: 1924-03-18
+  votes_for: 63
+  votes_against: 7
+  source:
+    name: Voteview
+    url: https://voteview.com/rollcall/RS0680069

@@ -1,0 +1,21 @@
+title: Single six-year term for the President
+subject: set a single six-year presidential term
+procedure: amendment
+state: closed
+author: Clarkson Nott Potter
+base: 1870-suffrage-race
+values:
+  congress: 43
+  resolution: H.J.Res. 147
+sources:
+- https://amendmentsproject.org/amendments/b043-h00147/
+- https://archive.org/details/proposedamendmen00amesrich
+- https://www.govinfo.gov/content/pkg/GPO-CRECB-1875-pt1-v3/pdf/GPO-CRECB-1875-pt1-v3-30-2.pdf
+reviews:
+- type: house
+  date: 1875-01-26
+  votes_for: 134
+  votes_against: 104
+  source:
+    name: Voteview
+    url: https://voteview.com/rollcall/RH0430284

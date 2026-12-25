@@ -1,0 +1,21 @@
+title: End of Prohibition, as voted by the House in 1932
+subject: repeal the prohibition of alcohol
+procedure: amendment
+state: closed
+author: Henry Thomas Rainey
+base: 1920-woman-suffrage
+values:
+  congress: 72
+  resolution: H.J.Res. 480
+sources:
+- https://amendmentsproject.org/amendments/b072-h00480/
+- https://www.govinfo.gov/content/pkg/GPO-CRECB-1933-pt1-v76/pdf/GPO-CRECB-1933-pt1-v76-1-2.pdf
+reviews:
+- type: house
+  date: 1932-12-05
+  votes_for: 272
+  votes_against: 144
+  source:
+    name: Voteview
+    url: https://voteview.com/rollcall/RH0720087
+  notes: The motion was to suspend the rules and pass it.

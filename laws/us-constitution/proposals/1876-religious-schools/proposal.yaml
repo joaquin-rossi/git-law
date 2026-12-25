@@ -1,0 +1,34 @@
+title: Blaine Amendment
+subject: bar public funds for religious schools
+procedure: amendment
+state: closed
+author: James Gillespie Blaine
+base: 1870-suffrage-race
+values:
+  congress: 44
+  resolution: H.J.Res. 1
+sources:
+- https://amendmentsproject.org/amendments/b044-h00001/
+- https://archive.org/details/proposedamendmen00amesrich
+- https://www.govinfo.gov/content/pkg/GPO-CRECB-1876-pt6-v4/pdf/GPO-CRECB-1876-pt6-v4-6-2.pdf
+- https://www.govinfo.gov/content/pkg/GPO-CRECB-1876-pt6-v4/pdf/GPO-CRECB-1876-pt6-v4-14-1.pdf
+versions:
+- id: house
+  subject: Bar public school funds for religious sects
+  author: House of Representatives
+reviews:
+- type: house
+  version: house
+  date: 1876-08-04
+  votes_for: 180
+  votes_against: 7
+  source:
+    name: Voteview
+    url: https://voteview.com/rollcall/RH0440173
+- type: senate
+  date: 1876-08-14
+  votes_for: 28
+  votes_against: 16
+  source:
+    name: Voteview
+    url: https://voteview.com/rollcall/RS0440340

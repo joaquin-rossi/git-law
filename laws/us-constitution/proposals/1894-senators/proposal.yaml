@@ -1,0 +1,20 @@
+title: Direct election of Senators
+subject: elect Senators by the people
+procedure: amendment
+state: closed
+author: Henry St. George Tucker
+base: 1870-suffrage-race
+values:
+  congress: 53
+  resolution: H.J.Res. 20
+sources:
+- https://amendmentsproject.org/amendments/b053-h00020/
+- https://www.govinfo.gov/content/pkg/GPO-CRECB-1894-pt8-v26/pdf/GPO-CRECB-1894-pt8-v26-9-1.pdf
+reviews:
+- type: house
+  date: 1894-07-21
+  votes_for: 141
+  votes_against: 51
+  source:
+    name: Voteview
+    url: https://voteview.com/rollcall/RH0530295

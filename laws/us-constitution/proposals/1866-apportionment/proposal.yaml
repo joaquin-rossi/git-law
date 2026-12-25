@@ -1,0 +1,29 @@
+title: Fewer Representatives for the States that deny the vote by race
+subject: reduce representation where race limits the vote
+procedure: amendment
+state: closed
+author: Thaddeus Stevens
+base: 1865-abolition
+labels:
+- unverified
+values:
+  congress: 39
+  resolution: H.J.Res. 51
+sources:
+- https://amendmentsproject.org/amendments/b039-h00051/
+- https://archive.org/details/proposedamendmen00amesrich
+reviews:
+- type: house
+  date: 1866-01-31
+  votes_for: 120
+  votes_against: 46
+  source:
+    name: Voteview
+    url: https://voteview.com/rollcall/RH0390051
+- type: senate
+  date: 1866-03-09
+  votes_for: 25
+  votes_against: 22
+  source:
+    name: Voteview
+    url: https://voteview.com/rollcall/RS0390056

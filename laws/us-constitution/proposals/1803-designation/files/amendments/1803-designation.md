@@ -1,0 +1,3 @@
+# Proposed amendment: Separate ballots for President and Vice President, as passed by the House
+
+In all future elections of President and Vice President, the Electors shall name in their ballots the person voted for as President, and in distinct ballots the person voted for as Vice President; of whom, one at least shall not be an inhabitant of the same State with themselves. The person voted for as President having a majority of the votes of all the Electors appointed, shall be the President; and if there shall be no person having such majority, the President shall be chosen from the highest numbers, not exceeding three, on the list for President, by the House of Representatives, in the manner directed by the Constitution.

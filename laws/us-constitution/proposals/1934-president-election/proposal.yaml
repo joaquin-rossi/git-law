@@ -1,0 +1,28 @@
+title: Abolition of the electors
+subject: abolish the presidential electors
+procedure: amendment
+state: closed
+author: George William Norris
+base: 1933-prohibition-repeal
+values:
+  congress: 73
+  resolution: S.J.Res. 29
+sources:
+- https://amendmentsproject.org/amendments/b073-s00029/
+- https://www.govinfo.gov/content/pkg/GPO-CRECB-1934-pt9-v78/pdf/GPO-CRECB-1934-pt9-v78-2-1.pdf
+reviews:
+- type: senate
+  date: 1934-05-21
+  votes_for: 42
+  votes_against: 24
+  source:
+    name: Voteview
+    url: https://voteview.com/rollcall/RS0730197
+  notes: The Senate reconsidered it the next day.
+- type: senate
+  date: 1934-05-22
+  votes_for: 52
+  votes_against: 29
+  source:
+    name: Voteview
+    url: https://voteview.com/rollcall/RS0730198

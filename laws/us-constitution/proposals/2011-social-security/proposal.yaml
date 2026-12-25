@@ -1,0 +1,22 @@
+title: Balanced budget without touching Social Security
+subject: require a balanced budget and spare Social Security
+procedure: amendment
+state: closed
+author: Mark Udall
+base: 1992-congressional-pay
+milestone: Votes of 2011-12-14
+labels:
+- unverified
+values:
+  congress: 112
+  resolution: S.J.Res. 24
+sources:
+- https://www.govinfo.gov/content/pkg/BILLS-112sjres24is/html/BILLS-112sjres24is.htm
+reviews:
+- type: senate
+  date: 2011-12-14
+  votes_for: 21
+  votes_against: 79
+  source:
+    name: Voteview
+    url: https://voteview.com/rollcall/RS1120228

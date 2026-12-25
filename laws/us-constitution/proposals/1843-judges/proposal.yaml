@@ -1,0 +1,24 @@
+title: Seven-year term for federal judges
+subject: limit the term of federal judges to seven years
+procedure: amendment
+state: closed
+author: Benjamin Tappan
+base: 1804-president-election
+labels:
+- unverified
+values:
+  congress: 27
+  resolution: S.J.Res. 1
+sources:
+- https://amendmentsproject.org/amendments/b027-s00001/
+- https://archive.org/details/proposedamendmen00amesrich
+reviews:
+- type: senate
+  date: 1843-01-16
+  votes_for: 11
+  votes_against: 24
+  source:
+    name: Voteview
+    url: https://voteview.com/rollcall/RS0270707
+  result: rejected
+  notes: The vote was on ordering its third reading.

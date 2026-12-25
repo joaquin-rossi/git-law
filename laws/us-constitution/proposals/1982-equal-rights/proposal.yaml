@@ -1,0 +1,38 @@
+title: Equal Rights Amendment
+subject: guarantee equal rights regardless of sex
+procedure: amendment
+state: closed
+author: Martha Wright Griffiths
+base: 1971-voting-age
+values:
+  congress: 92
+  resolution: H.J.Res. 208
+sources:
+- https://www.govinfo.gov/content/pkg/CDOC-110hdoc50/html/CDOC-110hdoc50.htm
+- https://www.everycrsreport.com/reports/R47959.html
+- https://www.congress.gov/crs-product/R47619
+- https://www.archives.gov/press/press-releases/2025/nr25-004
+reviews:
+- type: house
+  date: 1971-10-12
+  votes_for: 354
+  votes_against: 24
+  source:
+    name: Voteview
+    url: https://voteview.com/rollcall/RH0920197
+- type: senate
+  date: 1972-03-22
+  votes_for: 84
+  votes_against: 8
+  source:
+    name: Voteview
+    url: https://voteview.com/rollcall/RS0920533
+- type: ratification
+  date: 1982-06-30
+  ratified: 35
+  states: 50
+  result: not ratified
+  notes: The deadline passed. The count includes five States that had withdrawn their ratification.
+  source:
+    name: CRS, report R47619
+    url: https://www.congress.gov/crs-product/R47619

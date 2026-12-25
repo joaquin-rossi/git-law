@@ -1,0 +1,20 @@
+title: Two thirds to raise taxes
+subject: require two thirds to raise taxes
+procedure: amendment
+state: closed
+author: Joe Linus Barton
+base: 1992-congressional-pay
+values:
+  congress: 106
+  resolution: H.J.Res. 37
+sources:
+- https://www.govinfo.gov/content/pkg/BILLS-106hjres37ih/html/BILLS-106hjres37ih.htm
+- https://www.govinfo.gov/content/pkg/CREC-1999-04-15/html/CREC-1999-04-15-pt1-PgH2061-5.htm
+reviews:
+- type: house
+  date: 1999-04-15
+  votes_for: 229
+  votes_against: 199
+  source:
+    name: Voteview
+    url: https://voteview.com/rollcall/RH1060089

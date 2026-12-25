@@ -1,0 +1,20 @@
+title: Term limits for Congress
+subject: limit the terms of members of Congress
+procedure: amendment
+state: closed
+author: Ira William McCollum Jr.
+base: 1992-congressional-pay
+values:
+  congress: 104
+  resolution: H.J.Res. 73
+sources:
+- https://www.govinfo.gov/content/pkg/BILLS-104hjres73ih/html/BILLS-104hjres73ih.htm
+- https://www.govinfo.gov/content/pkg/CREC-1995-03-29/html/CREC-1995-03-29-pt1-PgH3915.htm
+reviews:
+- type: house
+  date: 1995-03-29
+  votes_for: 227
+  votes_against: 204
+  source:
+    name: Voteview
+    url: https://voteview.com/rollcall/RH1040269

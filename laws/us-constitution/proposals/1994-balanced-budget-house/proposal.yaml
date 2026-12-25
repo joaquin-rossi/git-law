@@ -1,0 +1,20 @@
+title: Balanced budget, as voted by the House in 1994
+subject: require a balanced budget
+procedure: amendment
+state: closed
+author: Charles Walter Stenholm
+base: 1992-congressional-pay
+values:
+  congress: 103
+  resolution: H.J.Res. 103
+sources:
+- https://amendmentsproject.org/amendments/b103-h00103/
+- https://www.govinfo.gov/content/pkg/CREC-1994-03-17/html/CREC-1994-03-17-pt1-PgH48.htm
+reviews:
+- type: house
+  date: 1994-03-17
+  votes_for: 271
+  votes_against: 153
+  source:
+    name: Voteview
+    url: https://voteview.com/rollcall/RH1030659

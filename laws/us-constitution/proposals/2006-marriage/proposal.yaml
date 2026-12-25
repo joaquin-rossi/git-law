@@ -1,0 +1,20 @@
+title: Marriage only between a man and a woman
+subject: define marriage as between a man and a woman
+procedure: amendment
+state: closed
+author: Marilyn Neoma Musgrave
+base: 1992-congressional-pay
+values:
+  congress: 109
+  resolution: H.J.Res. 88
+sources:
+- https://www.govinfo.gov/content/pkg/BILLS-109hjres88ih/html/BILLS-109hjres88ih.htm
+- https://www.govinfo.gov/content/pkg/CREC-2006-07-18/html/CREC-2006-07-18-pt1-PgH5287-5.htm
+reviews:
+- type: house
+  date: 2006-07-18
+  votes_for: 236
+  votes_against: 187
+  source:
+    name: Voteview
+    url: https://voteview.com/rollcall/RH1091046

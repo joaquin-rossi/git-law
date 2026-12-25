@@ -1,0 +1,22 @@
+title: Congress to start in January
+subject: end the terms of Congress on December 31
+procedure: amendment
+state: closed
+author: William Henry Crain
+base: 1870-suffrage-race
+values:
+  congress: 50
+  resolution: H.J.Res. 120
+sources:
+- https://amendmentsproject.org/amendments/b050-h00120/
+- https://archive.org/details/proposedamendmen00amesrich
+- https://www.govinfo.gov/content/pkg/GPO-CRECB-1888-pt3-v19/pdf/GPO-CRECB-1888-pt3-v19-18-2.pdf
+reviews:
+- type: house
+  date: 1888-04-02
+  votes_for: 80
+  votes_against: 154
+  source:
+    name: Voteview
+    url: https://voteview.com/rollcall/RH0500060
+  notes: The motion was to suspend the rules and pass it.

@@ -1,0 +1,20 @@
+title: Income tax on public securities
+subject: tax the income of public securities
+procedure: amendment
+state: closed
+author: William Raymond Green
+base: 1920-woman-suffrage
+values:
+  congress: 68
+  resolution: H.J.Res. 136
+sources:
+- https://amendmentsproject.org/amendments/b068-h00136/
+- https://www.govinfo.gov/content/pkg/GPO-CRECB-1924-pt3-v65/pdf/GPO-CRECB-1924-pt3-v65-9-2.pdf
+reviews:
+- type: house
+  date: 1924-02-18
+  votes_for: 247
+  votes_against: 133
+  source:
+    name: Voteview
+    url: https://voteview.com/rollcall/RH0680021

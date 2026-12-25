@@ -1,0 +1,21 @@
+title: No third consecutive term for the President
+subject: bar a third consecutive presidential term
+procedure: amendment
+state: closed
+author: Senate
+base: 1795-state-immunity
+labels:
+- unverified
+values:
+  congress: 8
+sources:
+- https://amendmentsproject.org/amendments/b008-s18031212na/
+- https://archive.org/details/proposedamendmen00amesrich
+reviews:
+- type: senate
+  date: 1803-12-12
+  votes_for: 4
+  votes_against: 25
+  source:
+    name: Voteview
+    url: https://voteview.com/rollcall/RS0080017

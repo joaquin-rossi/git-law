@@ -1,0 +1,29 @@
+{% set states = proposal.reviews | selectattr("type", "equalto", "ratification") | first | default(none) %}
+{% if proposal.procedure %}
+{{ proposal.procedure }}({{ proposal.id }}): {{ proposal.subject }}
+{% else %}
+original(1787): {{ proposal.subject }}
+{% endif %}
+
+{% if proposal.values.get("congress") %}
+Congress: {{ proposal.values.congress }}
+{% endif %}
+{% if proposal.values.get("resolution") %}
+Resolution: {{ proposal.values.resolution }}
+{% endif %}
+Result: {{ {"merged": "adopted", "closed": "not adopted", "open": "pending"}[proposal.state] }}
+{% if states and proposal.state == "merged" %}
+Ratified: {{ states.date }}
+{% else %}
+Decided: {{ proposal.decided }}
+{% endif %}
+{% if proposal.in_force %}
+In-force: {{ proposal.in_force }}
+{% endif %}
+Author: {{ proposal.author }}
+{% for source in proposal.sources %}
+Source: {{ source }}
+{% endfor %}
+{% for coauthor in coauthors %}
+Co-authored-by: {{ coauthor.name }} <{{ coauthor.email }}>
+{% endfor %}

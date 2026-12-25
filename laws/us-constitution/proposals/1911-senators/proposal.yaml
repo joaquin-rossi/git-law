@@ -1,0 +1,20 @@
+title: Direct election of Senators, as voted by the Senate in 1911
+subject: elect Senators by the people
+procedure: amendment
+state: closed
+author: William Edgar Borah
+base: 1870-suffrage-race
+values:
+  congress: 61
+  resolution: S.J.Res. 134
+sources:
+- https://amendmentsproject.org/amendments/b061-s00134/
+- https://www.govinfo.gov/content/pkg/GPO-CRECB-1911-pt4-v46/pdf/GPO-CRECB-1911-pt4-v46-8-1.pdf
+reviews:
+- type: senate
+  date: 1911-02-28
+  votes_for: 54
+  votes_against: 33
+  source:
+    name: Voteview
+    url: https://voteview.com/rollcall/RS0610248

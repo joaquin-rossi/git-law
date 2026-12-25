@@ -1,0 +1,44 @@
+title: Abolition of slavery
+subject: abolish slavery
+procedure: amendment
+state: merged
+author: John Brooks Henderson
+values:
+  congress: 38
+  resolution: S.J.Res. 16
+sources:
+- https://www.archives.gov/founding-docs/amendments-11-27
+- https://www.govinfo.gov/content/pkg/CDOC-110hdoc50/html/CDOC-110hdoc50.htm
+tags:
+- amendment-13
+release: Amendment XIII
+reviews:
+- type: senate
+  date: 1864-04-08
+  votes_for: 38
+  votes_against: 6
+  source:
+    name: Voteview
+    url: https://voteview.com/rollcall/RS0380134
+- type: house
+  date: 1864-06-15
+  votes_for: 95
+  votes_against: 66
+  source:
+    name: Voteview
+    url: https://voteview.com/rollcall/RH0380348
+  notes: The House reconsidered this vote the next year.
+- type: house
+  date: 1865-01-31
+  votes_for: 119
+  votes_against: 56
+  source:
+    name: Voteview
+    url: https://voteview.com/rollcall/RH0380480
+- type: ratification
+  date: 1865-12-06
+  ratified: 27
+  states: 36
+  source:
+    name: GPO, The Constitution of the United States of America (H. Doc. 110-50)
+    url: https://www.govinfo.gov/content/pkg/CDOC-110hdoc50/html/CDOC-110hdoc50.htm

@@ -1,0 +1,35 @@
+title: Inauguration at the end of April
+subject: move the start of terms to the end of April
+procedure: amendment
+state: closed
+author: George Frisbie Hoar
+base: 1870-suffrage-race
+values:
+  congress: 50
+  resolution: S.J.Res. 13
+sources:
+- https://amendmentsproject.org/amendments/b050-s00013/
+- https://archive.org/details/proposedamendmen00amesrich
+- https://www.govinfo.gov/content/pkg/GPO-CRECB-1888-pt1-v19/pdf/GPO-CRECB-1888-pt1-v19-33-1.pdf
+- https://www.govinfo.gov/content/pkg/GPO-CRECB-1888-pt2-v19/pdf/GPO-CRECB-1888-pt2-v19-10-2.pdf
+versions:
+- id: senate
+  subject: Move the start of terms to the last Tuesday of April
+  author: Senate
+reviews:
+- type: senate
+  version: senate
+  date: 1888-01-31
+  source:
+    name: Congressional Record
+    url: https://www.govinfo.gov/content/pkg/GPO-CRECB-1888-pt1-v19/pdf/GPO-CRECB-1888-pt1-v19-33-1.pdf
+  result: passed
+  notes: Voice vote.
+- type: house
+  date: 1888-02-20
+  votes_for: 129
+  votes_against: 129
+  source:
+    name: Voteview
+    url: https://voteview.com/rollcall/RH0500036
+  notes: The motion was to suspend the rules and pass it. Ames gives 129–138.

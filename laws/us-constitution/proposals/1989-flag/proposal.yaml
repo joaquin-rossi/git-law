@@ -1,0 +1,20 @@
+title: Protection of the flag
+subject: allow laws against the desecration of the flag
+procedure: amendment
+state: closed
+author: Robert Joseph Dole
+base: 1971-voting-age
+values:
+  congress: 101
+  resolution: S.J.Res. 180
+sources:
+- https://amendmentsproject.org/amendments/b101-s00180/
+- https://www.govinfo.gov/content/pkg/GPO-CRECB-1989-pt18/pdf/GPO-CRECB-1989-pt18-3-2.pdf
+reviews:
+- type: senate
+  date: 1989-10-19
+  votes_for: 51
+  votes_against: 48
+  source:
+    name: Voteview
+    url: https://voteview.com/rollcall/RS1010251

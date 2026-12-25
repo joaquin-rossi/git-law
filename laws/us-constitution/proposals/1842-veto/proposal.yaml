@@ -1,0 +1,21 @@
+title: Override of vetoes by a majority
+subject: let a majority of each House override a veto
+procedure: amendment
+state: closed
+author: John Quincy Adams
+base: 1804-president-election
+labels:
+- unverified
+values:
+  congress: 27
+sources:
+- https://amendmentsproject.org/amendments/b027-h18420816ad/
+- https://archive.org/details/proposedamendmen00amesrich
+reviews:
+- type: house
+  date: 1842-08-17
+  votes_for: 99
+  votes_against: 90
+  source:
+    name: Voteview
+    url: https://voteview.com/rollcall/RH0270741

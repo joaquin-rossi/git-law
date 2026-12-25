@@ -1,0 +1,29 @@
+title: Electors by districts and separate ballots for President and Vice President
+subject: elect the electors by districts and designate the Vice President
+procedure: amendment
+state: closed
+author: House of Representatives
+base: 1795-state-immunity
+labels:
+- unverified
+values:
+  congress: 7
+sources:
+- https://amendmentsproject.org/amendments/b007-h18020219na/
+- https://archive.org/details/proposedamendmen00amesrich
+reviews:
+- type: house
+  date: 1802-05-01
+  votes_for: 47
+  votes_against: 14
+  source:
+    name: Voteview
+    url: https://voteview.com/rollcall/RH0070092
+  notes: Voteview dates it May 2.
+- type: senate
+  date: 1802-05-03
+  votes_for: 15
+  votes_against: 8
+  source:
+    name: Voteview
+    url: https://voteview.com/rollcall/RS0070061

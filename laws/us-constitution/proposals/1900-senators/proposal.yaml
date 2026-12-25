@@ -1,0 +1,20 @@
+title: Direct election of Senators
+subject: elect Senators by the people
+procedure: amendment
+state: closed
+author: John Blaisdell Corliss
+base: 1870-suffrage-race
+values:
+  congress: 56
+  resolution: H.J.Res. 28
+sources:
+- https://amendmentsproject.org/amendments/b056-h00028/
+- https://www.govinfo.gov/content/pkg/GPO-CRECB-1900-pt5-v33/pdf/GPO-CRECB-1900-pt5-v33-6-1.pdf
+reviews:
+- type: house
+  date: 1900-04-13
+  votes_for: 242
+  votes_against: 15
+  source:
+    name: Voteview
+    url: https://voteview.com/rollcall/RH0560052

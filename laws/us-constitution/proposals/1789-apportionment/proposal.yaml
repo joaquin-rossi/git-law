@@ -1,0 +1,25 @@
+title: Size of the House of Representatives
+subject: set the size of the House by population
+procedure: amendment
+state: open
+author: James Madison
+base: 1787-constitution
+milestone: Resolution of 1789-09-25
+values:
+  congress: 1
+sources:
+- https://www.archives.gov/founding-docs/bill-of-rights-transcript
+- https://www.govinfo.gov/content/pkg/CDOC-110hdoc50/html/CDOC-110hdoc50.htm
+reviews:
+- type: house
+  date: 1789-09-24
+  votes_for: 37
+  votes_against: 14
+  source:
+    name: Voteview
+    url: https://voteview.com/rollcall/RH0010029
+  notes: The vote was on the twelve articles together.
+- type: senate
+  date: 1789-09-25
+  result: passed
+  notes: The vote was on the twelve articles together. No tally was found.

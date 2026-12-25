@@ -1,0 +1,21 @@
+title: Bank officers out of Congress
+subject: bar officers and stockholders of a national bank from Congress
+procedure: amendment
+state: closed
+author: Senate
+base: 1791-bill-of-rights
+labels:
+- unverified
+values:
+  congress: 3
+sources:
+- https://amendmentsproject.org/amendments/b003-s17931224na/
+- https://archive.org/details/proposedamendmen00amesrich
+reviews:
+- type: senate
+  date: 1794-01-16
+  votes_for: 12
+  votes_against: 13
+  source:
+    name: Voteview
+    url: https://voteview.com/rollcall/RS0030007

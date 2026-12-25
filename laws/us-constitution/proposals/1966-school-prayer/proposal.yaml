@@ -1,0 +1,22 @@
+title: Prayer in public schools
+subject: allow voluntary prayer in public schools
+procedure: amendment
+state: closed
+author: Everett McKinley Dirksen
+base: 1964-poll-tax
+labels:
+- unverified
+values:
+  congress: 89
+  resolution: S.J.Res. 144
+sources:
+- https://amendmentsproject.org/amendments/b089-s00148/
+- https://www.govinfo.gov/content/pkg/GPO-CRECB-1966-pt17/pdf/GPO-CRECB-1966-pt17-7-2.pdf
+reviews:
+- type: senate
+  date: 1966-09-21
+  votes_for: 49
+  votes_against: 37
+  source:
+    name: Voteview
+    url: https://voteview.com/rollcall/RS0890451

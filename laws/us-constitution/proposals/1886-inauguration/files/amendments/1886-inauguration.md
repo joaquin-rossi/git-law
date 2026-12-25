@@ -1,0 +1,3 @@
+# Proposed amendment: Inauguration at the end of April
+
+The term of office of the President and of the Fiftieth Congress shall continue until the last Tuesday of April in the year 1889, at noon. The Senators whose existing term would otherwise expire on the 4th day of March in the year 1889, or thereafter, shall continue in office until noon of the last Tuesday in April succeeding such expiration; and the last Tuesday of April, at noon, shall thereafter be substituted for the 4th of March as the commencement and termination of the official term of the President, Vice-President, Senators, and Representatives in Congress.

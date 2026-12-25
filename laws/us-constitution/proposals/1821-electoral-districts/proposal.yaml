@@ -1,0 +1,22 @@
+title: Representatives and electors by districts
+subject: elect Representatives and electors by districts
+procedure: amendment
+state: closed
+author: James Strudwick Smith
+base: 1804-president-election
+labels:
+- unverified
+values:
+  congress: 16
+sources:
+- https://amendmentsproject.org/amendments/b016-h18201120sm/
+- https://archive.org/details/proposedamendmen00amesrich
+reviews:
+- type: house
+  date: 1821-01-25
+  votes_for: 92
+  votes_against: 54
+  source:
+    name: Voteview
+    url: https://voteview.com/rollcall/RH0160107
+  notes: Ames gives 93–54.

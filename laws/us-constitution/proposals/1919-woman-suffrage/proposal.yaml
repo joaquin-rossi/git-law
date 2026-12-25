@@ -1,0 +1,38 @@
+title: Woman suffrage (1918 and 1919)
+subject: extend the vote to women
+procedure: amendment
+state: closed
+author: John Edward Raker
+base: 1919-prohibition
+values:
+  congress: 65
+  resolution: H.J.Res. 200
+sources:
+- https://amendmentsproject.org/amendments/b065-h00200/
+- https://www.govinfo.gov/content/pkg/GPO-CRECB-1918-pt1-v56/pdf/GPO-CRECB-1918-pt1-v56-20-2.pdf
+- https://www.govinfo.gov/content/pkg/GPO-CRECB-1918-pt11-v56/pdf/GPO-CRECB-1918-pt11-v56-9-1.pdf
+- https://www.govinfo.gov/content/pkg/GPO-CRECB-1919-pt3-v57/pdf/GPO-CRECB-1919-pt3-v57-15-1.pdf
+reviews:
+- type: house
+  date: 1918-01-10
+  votes_for: 274
+  votes_against: 136
+  source:
+    name: Voteview
+    url: https://voteview.com/rollcall/RH0650069
+  notes: Voteview has 272–136.
+- type: senate
+  date: 1918-10-01
+  votes_for: 53
+  votes_against: 31
+  source:
+    name: Voteview
+    url: https://voteview.com/rollcall/RS0650325
+  notes: Voteview dates it September 30.
+- type: senate
+  date: 1919-02-10
+  votes_for: 54
+  votes_against: 30
+  source:
+    name: Voteview
+    url: https://voteview.com/rollcall/RS0650365

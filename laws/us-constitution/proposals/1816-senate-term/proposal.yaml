@@ -1,0 +1,23 @@
+title: Three-year term for Senators
+subject: reduce the term of Senators to three years
+procedure: amendment
+state: closed
+author: William Wyatt Bibb
+base: 1804-president-election
+labels:
+- unverified
+values:
+  congress: 14
+sources:
+- https://amendmentsproject.org/amendments/b014-s18160125bi/
+- https://archive.org/details/proposedamendmen00amesrich
+reviews:
+- type: senate
+  date: 1816-02-29
+  votes_for: 7
+  votes_against: 24
+  source:
+    name: Voteview
+    url: https://voteview.com/rollcall/RS0140034
+  result: rejected
+  notes: The vote was on ordering its third reading.

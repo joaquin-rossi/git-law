@@ -1,0 +1,47 @@
+title: Presidential inability and succession
+subject: settle the inability and succession of the President
+procedure: amendment
+state: merged
+author: Birch Evans Bayh
+values:
+  congress: 89
+  resolution: S.J.Res. 1
+sources:
+- https://www.archives.gov/founding-docs/amendments-11-27
+- https://www.govinfo.gov/content/pkg/CDOC-110hdoc50/html/CDOC-110hdoc50.htm
+tags:
+- amendment-25
+release: Amendment XXV
+reviews:
+- type: senate
+  date: 1965-02-19
+  votes_for: 72
+  votes_against: 0
+  notes: Voteview has another count, 61–0, in [this roll call](https://voteview.com/rollcall/RS0890018).
+- type: house
+  date: 1965-04-13
+  votes_for: 368
+  votes_against: 29
+  source:
+    name: Voteview
+    url: https://voteview.com/rollcall/RH0890037
+- type: house
+  date: 1965-06-30
+  result: passed
+  notes: Voice vote. The House agreed to the conference report.
+- type: senate
+  date: 1965-07-06
+  votes_for: 68
+  votes_against: 5
+  source:
+    name: Voteview
+    url: https://voteview.com/rollcall/RS0890139
+  notes: The Senate agreed to the conference report.
+- type: ratification
+  date: 1967-02-10
+  ratified: 38
+  states: 50
+  notes: The GPO says "39 of 50", but it lists 38 States.
+  source:
+    name: GPO, The Constitution of the United States of America (H. Doc. 110-50)
+    url: https://www.govinfo.gov/content/pkg/CDOC-110hdoc50/html/CDOC-110hdoc50.htm

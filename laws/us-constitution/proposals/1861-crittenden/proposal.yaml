@@ -1,0 +1,23 @@
+title: Crittenden Compromise
+subject: protect slavery and extend the line of 36°30'
+procedure: amendment
+state: closed
+author: John Jordan Crittenden
+base: 1804-president-election
+milestone: Votes of 1861-03-02
+labels:
+- unverified
+values:
+  congress: 36
+  resolution: S.J.Res. 54
+sources:
+- https://amendmentsproject.org/amendments/b036-s00050-f/
+- https://archive.org/details/proposedamendmen00amesrich
+reviews:
+- type: senate
+  date: 1861-03-02
+  votes_for: 19
+  votes_against: 20
+  source:
+    name: Voteview
+    url: https://voteview.com/rollcall/RS0360602

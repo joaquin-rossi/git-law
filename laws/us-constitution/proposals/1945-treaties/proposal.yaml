@@ -1,0 +1,20 @@
+title: Treaties approved by both Houses
+subject: have a majority of both Houses approve treaties
+procedure: amendment
+state: closed
+author: Hatton William Sumners
+base: 1933-prohibition-repeal
+values:
+  congress: 79
+  resolution: H.J.Res. 60
+sources:
+- https://amendmentsproject.org/amendments/b079-h00060/
+- https://www.govinfo.gov/content/pkg/GPO-CRECB-1945-pt4/pdf/GPO-CRECB-1945-pt4-3-1.pdf
+reviews:
+- type: house
+  date: 1945-05-09
+  votes_for: 288
+  votes_against: 88
+  source:
+    name: Voteview
+    url: https://voteview.com/rollcall/RH0790034

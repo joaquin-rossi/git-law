@@ -1,0 +1,21 @@
+title: Equal rights for women
+subject: guarantee equal rights regardless of sex
+procedure: amendment
+state: closed
+author: Peter Wallace Rodino Jr.
+base: 1971-voting-age
+values:
+  congress: 98
+  resolution: H.J.Res. 1
+sources:
+- https://amendmentsproject.org/amendments/b098-h00001/
+- https://www.govinfo.gov/content/pkg/GPO-CRECB-1983-pt23/pdf/GPO-CRECB-1983-pt23-5-2.pdf
+reviews:
+- type: house
+  date: 1983-11-15
+  votes_for: 278
+  votes_against: 147
+  source:
+    name: Voteview
+    url: https://voteview.com/rollcall/RH0980469
+  notes: The motion was to suspend the rules and pass it.

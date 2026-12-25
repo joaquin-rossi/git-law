@@ -1,0 +1,34 @@
+title: Immunity of the States from suits
+subject: bar suits against States by outsiders
+procedure: amendment
+state: merged
+author: Senate
+values:
+  congress: 3
+sources:
+- https://www.archives.gov/founding-docs/amendments-11-27
+- https://www.govinfo.gov/content/pkg/CDOC-110hdoc50/html/CDOC-110hdoc50.htm
+tags:
+- amendment-11
+release: Amendment XI
+reviews:
+- type: senate
+  date: 1794-01-14
+  votes_for: 23
+  votes_against: 2
+  source:
+    name: Voteview
+    url: https://voteview.com/rollcall/RS0030005
+- type: house
+  date: 1794-03-04
+  votes_for: 81
+  votes_against: 9
+  source:
+    name: Voteview
+    url: https://voteview.com/rollcall/RH0030009
+- type: ratification
+  date: 1795-02-07
+  notes: It was only declared in force on 1798-01-08, by a message of the President to Congress.
+  source:
+    name: GPO, The Constitution of the United States of America (H. Doc. 110-50)
+    url: https://www.govinfo.gov/content/pkg/CDOC-110hdoc50/html/CDOC-110hdoc50.htm
