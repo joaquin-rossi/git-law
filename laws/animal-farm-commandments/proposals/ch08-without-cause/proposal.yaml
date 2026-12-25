@@ -1,0 +1,23 @@
+title: Allow killing with cause
+subject: allow killing with cause
+procedure: repainting
+state: merged
+author: Squealer
+committer: Napoleon
+labels: [unwitnessed]
+values:
+  chapter: 8
+tags: [v4]
+release: Killing with cause
+sources:
+  - "George Orwell, Animal Farm, London: Secker & Warburg, Collected Edition, 1962 (first published in 1945), chapter 8, p. 71"
+  - https://gutenberg.net.au/ebooks01/0100011h.html#ch8
+
+reviews:
+  - type: reading
+    by: Muriel
+    date: 1945-08-17
+    notes: >-
+      Clover asked Benjamin to read her the Sixth Commandment. He refused to meddle, as usual, so
+      she fetched Muriel. The animals did not remember the last two words, but concluded that it
+      had not been broken, since there was a good reason to kill the traitors.

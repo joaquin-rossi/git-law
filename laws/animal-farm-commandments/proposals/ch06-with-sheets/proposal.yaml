@@ -1,0 +1,31 @@
+title: Allow beds without sheets
+subject: allow beds without sheets
+procedure: repainting
+state: merged
+author: Squealer
+committer: Napoleon
+labels: [unwitnessed]
+values:
+  chapter: 6
+tags: [v3]
+release: Beds without sheets
+sources:
+  - "George Orwell, Animal Farm, London: Secker & Warburg, Collected Edition, 1962 (first published in 1945), chapter 6, p. 54"
+  - https://gutenberg.net.au/ebooks01/0100011h.html#ch6
+
+reviews:
+  - type: reading
+    by: Muriel
+    date: 1945-08-17
+    notes: >-
+      Clover thought she remembered a rule against beds, but could not read it, and fetched
+      Muriel, who spelt it out with some difficulty. Clover did not remember the sheets, but since
+      the wall mentioned them, it must always have done so.
+  - type: explanation
+    by: Squealer
+    date: 1945-08-17
+    notes: >-
+      He was passing by with two or three dogs. The rule was never against beds, he said, since a
+      pile of straw is one too, but against sheets, a human invention. The pigs had taken them off
+      and slept between blankets. They needed the rest for their brainwork, and surely nobody
+      wanted Jones back.

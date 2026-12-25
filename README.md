@@ -34,6 +34,14 @@ Turns the history of a law into a git repository.
   on the vacancy of the Apostolic See and the election of the Pope since 1996, in Latin, with
   everything else in English. Not published yet.
 
+## Other texts
+
+They are not laws, but they change like one.
+
+- [`animal-farm-commandments`](laws/animal-farm-commandments): the Seven Commandments of
+  *Animal Farm*, the novel by George Orwell, with every change that the wall of the barn hides,
+  in English. Not published yet.
+
 ## Layout
 
 ```

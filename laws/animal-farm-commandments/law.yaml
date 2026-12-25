@@ -1,0 +1,44 @@
+repository:
+  name: joaquin-rossi/git-law-animal-farm-commandments
+  description: The history of the Seven Commandments of Animal Farm in git
+  topics: [animal-farm, fiction, george-orwell, literature]
+
+email_domain: animal-farm.invalid
+utc_offset: '+01:00'
+
+order:
+  - ch02-seven-commandments
+  - ch03-four-legs-good
+  - ch06-with-sheets
+  - ch08-without-cause
+  - ch08-to-excess
+  - ch10-more-equal
+
+milestones:
+  close: []
+  open: []
+
+labels:
+  unwitnessed:
+    color: 8250df
+    description: The novel does not say who painted it
+
+numbers:
+  thousands: ','
+  decimal: .
+
+procedures:
+  # Announced to the animals.
+  inscription:
+    required: [chapter]
+    reviews: [explanation]
+  # Found on the wall by whoever reads it.
+  repainting:
+    required: [chapter]
+    reviews: [reading, explanation]
+
+reviews:
+  reading:
+    required: [notes]
+  explanation:
+    required: [notes]

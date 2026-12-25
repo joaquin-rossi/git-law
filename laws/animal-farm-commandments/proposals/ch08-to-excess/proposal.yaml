@@ -1,0 +1,22 @@
+title: Allow alcohol in moderation
+subject: allow alcohol in moderation
+procedure: repainting
+state: merged
+author: Squealer
+committer: Napoleon
+labels: [unwitnessed]
+values:
+  chapter: 8
+tags: [v5]
+release: Alcohol in moderation
+sources:
+  - "George Orwell, Animal Farm, London: Secker & Warburg, Collected Edition, 1962 (first published in 1945), chapter 8, p. 84-85"
+  - https://gutenberg.net.au/ebooks01/0100011h.html#ch8
+
+reviews:
+  - type: reading
+    by: Muriel
+    date: 1945-08-17
+    notes: >-
+      Reading the Commandments to herself, she noticed another one that the animals remembered
+      wrong: they had forgotten two words of the Fifth.
