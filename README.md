@@ -24,7 +24,8 @@ Turns the history of a law into a git repository.
   1830, in Spanish. Published as
   [joaquin-rossi/git-law-uy-constitucion](https://github.com/joaquin-rossi/git-law-uy-constitucion).
 - [`va-codex-iuris-canonici`](laws/va-codex-iuris-canonici): the Code of Canon Law of the
-  Latin Church since 1983, in Latin, with everything else in English. Not published yet.
+  Latin Church since 1983, in Latin, with everything else in English. Published as
+  [joaquin-rossi/git-law-va-codex-iuris-canonici](https://github.com/joaquin-rossi/git-law-va-codex-iuris-canonici).
 
 ## Layout
 
