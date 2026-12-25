@@ -1,0 +1,21 @@
+title: Sum up the Commandments in a maxim
+subject: sum up the Commandments in a maxim
+procedure: inscription
+state: merged
+author: Snowball
+values:
+  chapter: 3
+tags: [v2, expulsion-chapter-5]
+release: The maxim of Snowball
+sources:
+  - "George Orwell, Animal Farm, London: Secker & Warburg, Collected Edition, 1962 (first published in 1945), chapter 3, p. 28"
+  - https://gutenberg.net.au/ebooks01/0100011h.html#ch3
+
+reviews:
+  - type: explanation
+    by: Snowball
+    date: 1945-08-17
+    notes: >-
+      The birds objected, because they have two legs too. Snowball answered that a wing serves to
+      move and not to handle things, so it counts as a leg. They did not follow his long words,
+      but accepted them.

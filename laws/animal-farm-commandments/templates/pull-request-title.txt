@@ -1,0 +1,1 @@
+[Chapter {{ proposal.values.chapter }}] {{ proposal.title }}

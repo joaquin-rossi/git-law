@@ -1,0 +1,20 @@
+{% if proposal.procedure %}
+{{ proposal.procedure }}({{ proposal.id }}): {{ proposal.subject }}
+{% else %}
+original: {{ proposal.subject }}
+{% endif %}
+
+Chapter: {{ proposal.values.chapter if proposal.procedure else 2 }}
+{% if proposal.procedure %}
+Procedure: {{ proposal.procedure }}
+{% endif %}
+{% if "unwitnessed" in proposal.labels %}
+Authorship: inferred
+{% endif %}
+Novel-published: {{ proposal.decided }}
+{% for source in proposal.sources %}
+Source: {{ source }}
+{% endfor %}
+{% for coauthor in coauthors %}
+Co-authored-by: {{ coauthor.name }} <{{ coauthor.email }}>
+{% endfor %}

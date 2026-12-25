@@ -1,0 +1,22 @@
+title: Replace everything with a single Commandment
+subject: replace everything with a single Commandment
+procedure: repainting
+state: merged
+author: Squealer
+committer: Napoleon
+labels: [unwitnessed]
+values:
+  chapter: 10
+tags: [v6]
+release: A single Commandment
+sources:
+  - "George Orwell, Animal Farm, London: Secker & Warburg, Collected Edition, 1962 (first published in 1945), chapter 10, p. 104-105"
+  - https://gutenberg.net.au/ebooks01/0100011h.html#ch10
+
+reviews:
+  - type: reading
+    by: Benjamin
+    date: 1945-08-17
+    notes: >-
+      Clover, whose sight was failing, thought that the wall looked different and asked him if the
+      Commandments were still the same. For once he agreed to read, and told her what it said.
