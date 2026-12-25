@@ -65,13 +65,13 @@ order:
   - 2019-vivir-sin-miedo
   - 2024-seguridad-social
   - 2024-allanamientos
-  - 2029-reforma
-  - 2029-paridad
-  - 2029-orientales
   - 2029-receso
   - 2029-ciclo-electoral
+  - 2029-orientales
+  - 2029-reforma
   - 2026-remuneraciones
   - 2029-uruguay-para-todos
+  - 2029-paridad
 
 milestones:
   close:
