@@ -240,7 +240,7 @@ def publish(law, result, github=None, remote=""):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("law", help="for example, laws/constitucion-uy")
+    parser.add_argument("law", help="for example, laws/constitucion-uruguay")
     args = parser.parse_args()
     law = load(args.law)
     with tempfile.TemporaryDirectory() as directory:

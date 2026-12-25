@@ -188,7 +188,7 @@ def build(law, path):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("law", help="for example, laws/constitucion-uy")
+    parser.add_argument("law", help="for example, laws/constitucion-uruguay")
     parser.add_argument("output", help="an empty or new directory")
     args = parser.parse_args()
     result = build(load(args.law), args.output)
