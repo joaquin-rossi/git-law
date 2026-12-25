@@ -8,7 +8,7 @@ in_force: 1990-05-01
 yes_share: '81.8'
 author: Organizaciones de jubilados
 committer: Cuerpo Electoral
-milestone: Plebiscito del 26/11/1989
+milestone: Plebiscito del 1989-11-26
 tags:
   - v1989
 release: Constitución de 1967 con la reforma de 1989
@@ -19,7 +19,7 @@ reviews:
   - by: Cuerpo Electoral
     verdict: approved
     text: |
-      Plebiscito del 26/11/1989.
+      Plebiscito del 1989-11-26.
 
       | | Cantidad | Porcentaje |
       |---|---:|---:|
@@ -29,6 +29,6 @@ reviews:
 
       Solo había papeleta por sí. No ponerla contaba como voto en contra.
 
-      - Vigencia: 01/05/1990 (disposición V)
+      - Vigencia: 1990-05-01 (disposición V)
 
       Fuente: [sudd.ch](https://www.sudd.ch/event.php?lang=en&id=uy021989)

@@ -21,7 +21,7 @@ El senador colorado Carlos Travieso reinició el proceso en 1906. La sancionó l
 
 ## Fuentes
 
-- Texto: [Diario Oficial, 2/9/1912, pág. 1](https://www.impo.com.uy/diariooficial/1912/09/02/1), cotejado contra la imagen. Se modernizan las tildes de «á» y «ó», como hace la edición del Parlamento del texto de 1830.
+- Texto: [Diario Oficial, 1912-09-02, pág. 1](https://www.impo.com.uy/diariooficial/1912/09/02/1), cotejado contra la imagen. Se modernizan las tildes de «á» y «ó», como hace la edición del Parlamento del texto de 1830.
 - [Ficha de la Ley 4.257 en IMPO](https://www.impo.com.uy/bases/leyes/4257-1912) (sin articulado)
 - [Segunda edición del texto](https://derechodelacultura.org/wp-content/uploads/2015/02/3_1_1_uru_cn_1829.pdf?view=download)
 - [A. Garcé, *Araucaria* 42 (2019)](https://agora.edu.es/descarga/articulo/7327500.pdf), sobre el proceso de 1906 a 1912

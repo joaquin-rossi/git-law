@@ -1,6 +1,6 @@
 ## Qué cambia
 
-Agrega la disposición transitoria V'. Declara inconstitucional todo cambio en la seguridad social incluido en leyes de presupuesto o de rendición de cuentas desde el 1/10/1992.
+Agrega la disposición transitoria V'. Declara inconstitucional todo cambio en la seguridad social incluido en leyes de presupuesto o de rendición de cuentas desde el 1992-10-01.
 
 ## Contexto
 

@@ -36,6 +36,7 @@ laws/<name>/
 ```
 
 Descriptions and reviews can link to another proposal with `{pr:<id>}`.
+Dates are always `YYYY-MM-DD`, except inside quoted text.
 
 ## Use
 

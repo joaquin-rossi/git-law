@@ -14,7 +14,7 @@ Unión Nacional Reeleccionista, el sector de Pacheco Areco (Partido Colorado).
 
 ## Fechas
 
-- Presentada: 14/05/1971
+- Presentada: 1971-05-14
 
 ## Fuentes
 

@@ -13,7 +13,7 @@ Reemplaza la Constitución de 1918. Pasa de 178 a 284 artículos.
 
 ## Contexto
 
-El presidente Gabriel Terra dio un golpe de Estado el 31 de marzo de 1933 y convocó una Constituyente, elegida el 25 de junio. El plebiscito se hizo junto con las elecciones y cada lista llevaba impresa su posición.
+El presidente Gabriel Terra dio un golpe de Estado el 1933-03-31 y convocó una Constituyente, elegida el 1933-06-25. El plebiscito se hizo junto con las elecciones y cada lista llevaba impresa su posición.
 
 ## Impulsores
 

@@ -17,7 +17,7 @@ Herreristas y ruralistas.
 
 ## Fechas
 
-- Presentada: 24/05/1962
+- Presentada: 1962-05-24
 
 ## Fuentes
 

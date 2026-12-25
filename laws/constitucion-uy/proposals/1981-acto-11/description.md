@@ -1,6 +1,6 @@
 ## Qué cambia
 
-Lleva el Consejo de Estado a 35 miembros y fija el mandato presidencial del 1/9/1981 al 1/3/1985.
+Lleva el Consejo de Estado a 35 miembros y fija el mandato presidencial del 1981-09-01 al 1985-03-01.
 
 - Acto 2: quita los artículos 4 y 11.
 - Artículo 160: reescribe lo que había agregado el Acto 2.

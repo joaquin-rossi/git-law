@@ -6,7 +6,7 @@
 
 ## Contexto
 
-El presidente Alfredo Baldomir disolvió el Parlamento el 21 de febrero de 1942. Una comisión con la mayoría de los partidos aprobó el proyecto el 28 de mayo. Un decreto fijó que alcanzaba con la mayoría de los votos emitidos, en vez de la mayoría de los habilitados que pedía la Constitución de 1934.
+El presidente Alfredo Baldomir disolvió el Parlamento el 1942-02-21. Una comisión con la mayoría de los partidos aprobó el proyecto el 1942-05-28. Un decreto fijó que alcanzaba con la mayoría de los votos emitidos, en vez de la mayoría de los habilitados que pedía la Constitución de 1934.
 
 ## Impulsores
 
@@ -14,7 +14,7 @@ Alfredo Baldomir. En contra, el herrerismo.
 
 ## Fechas
 
-- Decreto-Ley: 29/05/1942
+- Decreto-Ley: 1942-05-29
 
 ## Por verificar
 

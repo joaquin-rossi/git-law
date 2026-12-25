@@ -9,7 +9,7 @@ author: Batllismo
 coauthors:
   - Partido Nacional Independiente
 base: 1942-constitucion
-milestone: Plebiscito del 24/11/1946
+milestone: Plebiscito del 1946-11-24
 labels:
   - texto-pendiente
 sources:
@@ -19,7 +19,7 @@ reviews:
   - by: Cuerpo Electoral
     verdict: rejected
     text: |
-      Plebiscito del 24/11/1946.
+      Plebiscito del 1946-11-24.
 
       | | Cantidad | Porcentaje |
       |---|---:|---:|

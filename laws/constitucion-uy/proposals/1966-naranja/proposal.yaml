@@ -11,7 +11,7 @@ coauthors:
   - Partido Colorado
   - Partido Nacional
 committer: Cuerpo Electoral
-milestone: Plebiscito del 27/11/1966
+milestone: Plebiscito del 1966-11-27
 tags:
   - v1967
   - golpe-1973
@@ -71,11 +71,11 @@ reviews:
   - by: Asamblea General
     verdict: approved
     text: |
-      24/08/1966. No se encontró el recuento de votos.
+      1966-08-24. No se encontró el recuento de votos.
   - by: Cuerpo Electoral
     verdict: approved
     text: |
-      Plebiscito del 27/11/1966.
+      Plebiscito del 1966-11-27.
 
       | | Cantidad | Porcentaje |
       |---|---:|---:|
@@ -87,6 +87,6 @@ reviews:
 
       sudd.ch imprime 64,89 %, pero sus propias cifras dan 63,9 %. O. Fuentes da 786.987 votos por sí.
 
-      - Vigencia: 15/02/1967
+      - Vigencia: 1967-02-15
 
       Fuente: [sudd.ch](https://www.sudd.ch/event.php?lang=en&id=uy011966)

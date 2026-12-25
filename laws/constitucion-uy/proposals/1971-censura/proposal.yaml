@@ -7,7 +7,7 @@ voted: 1971-11-28
 yes_share: '0.1'
 author: Dos quintos de la Asamblea General
 base: 1966-naranja
-milestone: Plebiscito del 28/11/1971
+milestone: Plebiscito del 1971-11-28
 labels:
   - texto-pendiente
   - por-verificar
@@ -18,7 +18,7 @@ reviews:
   - by: Cuerpo Electoral
     verdict: rejected
     text: |
-      Plebiscito del 28/11/1971.
+      Plebiscito del 1971-11-28.
 
       | | Cantidad | Porcentaje |
       |---|---:|---:|

@@ -11,7 +11,7 @@ coauthors:
   - Partido Colorado
   - Partido Nacional
 committer: Cuerpo Electoral
-milestone: Plebiscito del 25/11/1917
+milestone: Plebiscito del 1917-11-25
 tags:
   - v1918
 release: Constitución de 1918
@@ -23,7 +23,7 @@ reviews:
   - by: Cuerpo Electoral
     verdict: approved
     text: |
-      Plebiscito del 25/11/1917.
+      Plebiscito del 1917-11-25.
 
       Las fuentes difieren en las cifras, pero todas dan entre 95 % y 96 % de votos por sí:
 
@@ -35,8 +35,8 @@ reviews:
 
       `Votos-si: 95.3%` se calcula sobre los votos válidos.
 
-      - Plebiscito: 25/11/1917
-      - Promulgada: 03/01/1918
-      - Vigencia: 01/03/1919 (disposición transitoria A)
+      - Plebiscito: 1917-11-25
+      - Promulgada: 1918-01-03
+      - Vigencia: 1919-03-01 (disposición transitoria A)
 
       Por eso el tag es `v1918` aunque la rama lleve 1917, el año de la votación.

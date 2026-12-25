@@ -15,7 +15,7 @@ Partido Nacional (herrerismo), según O. Fuentes.
 
 ## Fechas
 
-- Presentada: 20/05/1946
+- Presentada: 1946-05-20
 
 ## Por verificar
 

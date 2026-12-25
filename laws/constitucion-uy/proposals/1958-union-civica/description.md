@@ -15,7 +15,7 @@ Unión Cívica y grupos no tradicionales.
 
 ## Fechas
 
-- Presentada: 29/05/1958
+- Presentada: 1958-05-29
 
 ## Fuentes
 

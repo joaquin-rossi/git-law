@@ -7,7 +7,7 @@ voted: 2004-10-31
 yes_share: '64.6'
 author: Comisión Nacional en Defensa del Agua y la Vida
 committer: Cuerpo Electoral
-milestone: Plebiscito del 31/10/2004
+milestone: Plebiscito del 2004-10-31
 tags:
   - v2004
 release: Constitución de 1967 con las reformas hasta 2004
@@ -18,7 +18,7 @@ reviews:
   - by: Cuerpo Electoral
     verdict: approved
     text: |
-      Plebiscito del 31/10/2004.
+      Plebiscito del 2004-10-31.
 
       | | Cantidad | Porcentaje |
       |---|---:|---:|

@@ -7,7 +7,7 @@ voted: 1938-03-27
 yes_share: '93.5'
 author: Asamblea General
 committer: Cuerpo Electoral
-milestone: Plebiscito del 27/03/1938
+milestone: Plebiscito del 1938-03-27
 sources:
   - https://web.archive.org/web/20110210121425/http://www.parlamento.gub.uy/constituciones/Const938.htm
   - https://www.sudd.ch/event.php?lang=en&id=uy011938
@@ -16,11 +16,11 @@ reviews:
   - by: Asamblea General
     verdict: approved
     text: |
-      Dos tercios de cada cámara, el 30/12/1936. No se encontró el recuento de votos.
+      Dos tercios de cada cámara, el 1936-12-30. No se encontró el recuento de votos.
   - by: Cuerpo Electoral
     verdict: approved
     text: |
-      Plebiscito del 27/03/1938.
+      Plebiscito del 1938-03-27.
 
       | | Cantidad | Porcentaje |
       |---|---:|---:|

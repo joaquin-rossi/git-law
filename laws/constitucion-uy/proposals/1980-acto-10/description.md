@@ -4,7 +4,7 @@ Fija que el proyecto de Constitución se aprueba por mayoría simple de los voto
 
 ## Contexto
 
-Regula el plebiscito del 30 de noviembre de 1980 (ver {pr:1980-proyecto}).
+Regula el plebiscito del 1980-11-30 (ver {pr:1980-proyecto}).
 
 ## Impulsores
 

@@ -19,7 +19,7 @@ Movimiento de Trabajadores y Sectores Populares, con el FIDEL.
 
 ## Fechas
 
-- Presentada: 24/05/1966
+- Presentada: 1966-05-24
 
 ## Fuentes
 

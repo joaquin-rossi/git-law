@@ -7,7 +7,7 @@ voted: 2024-10-27
 yes_share: '38.8'
 author: PIT-CNT
 base: 2004-agua
-milestone: Plebiscito del 27/10/2024
+milestone: Plebiscito del 2024-10-27
 sources:
   - https://www.sudd.ch/event.php?lang=en&id=uy022024
 
@@ -15,7 +15,7 @@ reviews:
   - by: Cuerpo Electoral
     verdict: rejected
     text: |
-      Plebiscito del 27/10/2024.
+      Plebiscito del 2024-10-27.
 
       | | Cantidad | Porcentaje |
       |---|---:|---:|

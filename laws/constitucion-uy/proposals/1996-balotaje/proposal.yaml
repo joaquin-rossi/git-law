@@ -11,7 +11,7 @@ coauthors:
   - Partido Nacional
   - Nuevo Espacio
 committer: Cuerpo Electoral
-milestone: Plebiscito del 08/12/1996
+milestone: Plebiscito del 1996-12-08
 tags:
   - v1996
 release: Constitución de 1967 con las reformas hasta 1996
@@ -22,11 +22,11 @@ reviews:
   - by: Asamblea General
     verdict: approved
     text: |
-      15/10/1996: 87 votos a favor en 130.
+      1996-10-15: 87 votos a favor en 130.
   - by: Cuerpo Electoral
     verdict: approved
     text: |
-      Plebiscito del 08/12/1996.
+      Plebiscito del 1996-12-08.
 
       | | Cantidad | Porcentaje |
       |---|---:|---:|

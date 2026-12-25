@@ -12,7 +12,7 @@ Se votó junto con las elecciones y con {pr:2024-seguridad-social}.
 
 ## Fechas
 
-- Firmada: 20/12/2023
+- Firmada: 2023-12-20
 
 ## Fuentes
 

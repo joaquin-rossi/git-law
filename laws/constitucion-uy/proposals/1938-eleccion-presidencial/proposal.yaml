@@ -7,7 +7,7 @@ voted: 1938-03-27
 yes_share: '98.0'
 author: Dos quintos de la Asamblea General
 committer: Cuerpo Electoral
-milestone: Plebiscito del 27/03/1938
+milestone: Plebiscito del 1938-03-27
 tags:
   - v1938
 release: Constitución de 1934 con las reformas de 1938
@@ -18,7 +18,7 @@ reviews:
   - by: Cuerpo Electoral
     verdict: approved
     text: |
-      Plebiscito del 27/03/1938.
+      Plebiscito del 1938-03-27.
 
       | | Cantidad | Porcentaje |
       |---|---:|---:|

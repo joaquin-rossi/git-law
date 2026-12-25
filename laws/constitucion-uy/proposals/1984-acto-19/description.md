@@ -1,6 +1,6 @@
 ## Qué cambia
 
-Convoca a elecciones para el 25 de noviembre de 1984 y dispone el regreso de la Constitución de 1967, con normas transitorias. Deroga el Acto 1.
+Convoca a elecciones para el 1984-11-25 y dispone el regreso de la Constitución de 1967, con normas transitorias. Deroga el Acto 1.
 
 ## Contexto
 

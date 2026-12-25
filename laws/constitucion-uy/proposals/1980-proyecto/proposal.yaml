@@ -7,7 +7,7 @@ voted: 1980-11-30
 yes_share: '41.9'
 author: Fuerzas Armadas
 base: 1980-acto-10
-milestone: Plebiscito del 30/11/1980
+milestone: Plebiscito del 1980-11-30
 labels:
   - por-verificar
 sources:
@@ -18,7 +18,7 @@ reviews:
   - by: Cuerpo Electoral
     verdict: rejected
     text: |
-      Plebiscito del 30/11/1980.
+      Plebiscito del 1980-11-30.
 
       | | Cantidad | Porcentaje |
       |---|---:|---:|

@@ -7,7 +7,7 @@ voted: 1994-11-27
 yes_share: '72.3'
 author: Asociación de Trabajadores de la Seguridad Social
 committer: Cuerpo Electoral
-milestone: Plebiscito del 27/11/1994
+milestone: Plebiscito del 1994-11-27
 tags:
   - v1994
 release: Constitución de 1967 con las reformas hasta 1994
@@ -18,7 +18,7 @@ reviews:
   - by: Cuerpo Electoral
     verdict: approved
     text: |
-      Plebiscito del 27/11/1994.
+      Plebiscito del 1994-11-27.
 
       | | Cantidad | Porcentaje |
       |---|---:|---:|

@@ -18,7 +18,7 @@ Partido Colorado.
 
 ## Fechas
 
-- Presentada: 24/05/1966
+- Presentada: 1966-05-24
 
 ## Fuentes
 

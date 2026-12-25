@@ -7,7 +7,7 @@ voted: 1966-11-27
 yes_share: '0.1'
 author: Partido Colorado
 base: 1951-colegiado
-milestone: Plebiscito del 27/11/1966
+milestone: Plebiscito del 1966-11-27
 labels:
   - texto-pendiente
 sources:
@@ -18,7 +18,7 @@ reviews:
   - by: Cuerpo Electoral
     verdict: rejected
     text: |
-      Plebiscito del 27/11/1966.
+      Plebiscito del 1966-11-27.
 
       | | Cantidad | Porcentaje |
       |---|---:|---:|

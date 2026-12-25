@@ -13,7 +13,7 @@ Reemplaza la Constitución de 1830. Pasa de 159 a 178 artículos y de 12 a 13 se
 
 ## Contexto
 
-Primera propuesta hecha con el procedimiento de 1912. La Convención se eligió el 30 de julio de 1916 y ganaron los contrarios al Ejecutivo colegiado que proponía Batlle y Ordóñez. El texto final salió de un pacto entre los dos partidos mayoritarios.
+Primera propuesta hecha con el procedimiento de 1912. La Convención se eligió el 1916-07-30 y ganaron los contrarios al Ejecutivo colegiado que proponía Batlle y Ordóñez. El texto final salió de un pacto entre los dos partidos mayoritarios.
 
 ## Impulsores
 

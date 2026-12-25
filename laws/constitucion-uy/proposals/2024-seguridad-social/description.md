@@ -13,7 +13,7 @@ PIT-CNT.
 
 ## Fechas
 
-- Firmas entregadas: 27/04/2024
+- Firmas entregadas: 2024-04-27
 
 ## Fuentes
 

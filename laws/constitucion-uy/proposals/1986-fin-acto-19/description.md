@@ -4,7 +4,7 @@ Borra el Acto 19. El texto queda idéntico al de 1967.
 
 ## Contexto
 
-El propio Acto 19 dice que sus normas transitorias rigen hasta el 1 de marzo de 1986. La Constituyente que preveía nunca se convocó.
+El propio Acto 19 dice que sus normas transitorias rigen hasta el 1986-03-01. La Constituyente que preveía nunca se convocó.
 
 ## Impulsores
 

@@ -7,7 +7,7 @@ voted: 1999-10-31
 yes_share: '43.2'
 author: Funcionarios del Poder Judicial
 base: 1996-balotaje
-milestone: Plebiscito del 31/10/1999
+milestone: Plebiscito del 1999-10-31
 sources:
   - https://www.sudd.ch/event.php?lang=en&id=uy021999
 
@@ -15,7 +15,7 @@ reviews:
   - by: Cuerpo Electoral
     verdict: rejected
     text: |
-      Plebiscito del 31/10/1999.
+      Plebiscito del 1999-10-31.
 
       | | Cantidad | Porcentaje |
       |---|---:|---:|

@@ -15,7 +15,7 @@ Batllismo (Partido Colorado) y Partido Nacional Independiente.
 
 ## Fechas
 
-- Presentada: 23/05/1946
+- Presentada: 1946-05-23
 
 ## Fuentes
 

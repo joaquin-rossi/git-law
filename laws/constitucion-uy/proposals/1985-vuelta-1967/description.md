@@ -5,7 +5,7 @@
 
 ## Contexto
 
-Es un efecto del Acto 19, no una reforma nueva. Hubo elecciones el 25 de noviembre de 1984 y las autoridades electas asumieron en 1985.
+Es un efecto del Acto 19, no una reforma nueva. Hubo elecciones el 1984-11-25 y las autoridades electas asumieron en 1985.
 
 ## Impulsores
 

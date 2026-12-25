@@ -7,7 +7,7 @@ voted: 1958-11-30
 yes_share: '15.3'
 author: Unión Cívica
 base: 1951-colegiado
-milestone: Plebiscito del 30/11/1958
+milestone: Plebiscito del 1958-11-30
 labels:
   - texto-pendiente
 sources:
@@ -17,7 +17,7 @@ reviews:
   - by: Cuerpo Electoral
     verdict: rejected
     text: |
-      Plebiscito del 30/11/1958.
+      Plebiscito del 1958-11-30.
 
       | | Cantidad | Porcentaje |
       |---|---:|---:|

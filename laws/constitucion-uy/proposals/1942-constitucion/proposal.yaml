@@ -8,7 +8,7 @@ in_force: 1943-02-15
 yes_share: '77.2'
 author: Alfredo Baldomir
 committer: Cuerpo Electoral
-milestone: Plebiscito del 29/11/1942
+milestone: Plebiscito del 1942-11-29
 labels:
   - por-verificar
 tags:
@@ -24,7 +24,7 @@ reviews:
   - by: Cuerpo Electoral
     verdict: approved
     text: |
-      Plebiscito del 29/11/1942.
+      Plebiscito del 1942-11-29.
 
       | | Cantidad | Porcentaje |
       |---|---:|---:|
@@ -32,6 +32,6 @@ reviews:
       | Sí | 443.414 | 77,2 % |
       | No | 131.163 | 22,8 % |
 
-      - Vigencia: 15/02/1943 (algunas partes, de inmediato)
+      - Vigencia: 1943-02-15 (algunas partes, de inmediato)
 
       Fuente: [sudd.ch](https://www.sudd.ch/event.php?lang=en&id=uy011942)

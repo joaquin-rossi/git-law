@@ -7,7 +7,7 @@ voted: 1946-11-24
 yes_share: '37.7'
 author: Herrerismo
 base: 1942-constitucion
-milestone: Plebiscito del 24/11/1946
+milestone: Plebiscito del 1946-11-24
 labels:
   - texto-pendiente
   - por-verificar
@@ -18,7 +18,7 @@ reviews:
   - by: Cuerpo Electoral
     verdict: rejected
     text: |
-      Plebiscito del 24/11/1946.
+      Plebiscito del 1946-11-24.
 
       | | Cantidad | Porcentaje |
       |---|---:|---:|

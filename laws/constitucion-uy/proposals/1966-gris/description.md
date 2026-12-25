@@ -17,7 +17,7 @@ Partido Nacional.
 
 ## Fechas
 
-- Presentada: 28/04/1966
+- Presentada: 1966-04-28
 
 ## Fuentes
 

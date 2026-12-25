@@ -11,7 +11,7 @@ coauthors:
   - Terrismo
   - Herrerismo
 committer: Cuerpo Electoral
-milestone: Plebiscito del 19/04/1934
+milestone: Plebiscito del 1934-04-19
 tags:
   - v1934
 release: Constitución de 1934
@@ -23,7 +23,7 @@ reviews:
   - by: Cuerpo Electoral
     verdict: approved
     text: |
-      Plebiscito del 19/04/1934.
+      Plebiscito del 1934-04-19.
 
       | | Cantidad | Porcentaje |
       |---|---:|---:|
@@ -31,6 +31,6 @@ reviews:
       | Sí | 222.145 | 95,6 % |
       | No | 10.124 | 4,4 % |
 
-      - Vigencia: 18/05/1934
+      - Vigencia: 1934-05-18
 
       Fuente: [sudd.ch](https://www.sudd.ch/event.php?lang=en&id=uy011934)

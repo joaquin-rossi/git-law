@@ -7,7 +7,7 @@ voted: 1994-08-28
 yes_share: '28.5'
 author: Asamblea General
 base: 1989-jubilaciones
-milestone: Plebiscito del 28/08/1994
+milestone: Plebiscito del 1994-08-28
 labels:
   - texto-pendiente
 sources:
@@ -17,15 +17,15 @@ reviews:
   - by: Cámara de Representantes
     verdict: approved
     text: |
-      11/05/1994: 62 votos a favor en 99.
+      1994-05-11: 62 votos a favor en 99.
   - by: Cámara de Senadores
     verdict: approved
     text: |
-      08/06/1994: 22 votos a favor en 30.
+      1994-06-08: 22 votos a favor en 30.
   - by: Cuerpo Electoral
     verdict: rejected
     text: |
-      Plebiscito del 28/08/1994.
+      Plebiscito del 1994-08-28.
 
       | | Cantidad | Porcentaje |
       |---|---:|---:|

@@ -15,7 +15,7 @@ Herreristas y ruralistas.
 
 ## Fechas
 
-- Presentada: 18 o 19/05/1958, según la fuente
+- Presentada: 1958-05-18 o 1958-05-19, según la fuente
 
 ## Fuentes
 

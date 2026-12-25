@@ -14,7 +14,7 @@ Sus impulsores la abandonaron, pero no se podía retirar.
 
 ## Fechas
 
-- Presentada: 30/05/1969, según la papeleta
+- Presentada: 1969-05-30, según la papeleta
 
 ## Por verificar
 

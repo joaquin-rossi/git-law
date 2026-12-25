@@ -15,7 +15,7 @@ Alianza Nacional (Partido Nacional).
 
 ## Fechas
 
-- Firmas entregadas: 25/02/2019
+- Firmas entregadas: 2019-02-25
 
 ## Fuentes
 

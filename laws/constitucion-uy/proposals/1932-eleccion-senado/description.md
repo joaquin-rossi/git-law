@@ -12,7 +12,7 @@ Asamblea General.
 
 ## Fechas
 
-- Promulgada: 27/10/1932 (Ley 8.902). El trailer `Votada` lleva esta fecha.
+- Promulgada: 1932-10-27 (Ley 8.902). El trailer `Votada` lleva esta fecha.
 
 ## Fuentes
 

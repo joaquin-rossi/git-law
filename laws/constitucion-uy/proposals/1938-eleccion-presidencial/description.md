@@ -18,7 +18,7 @@ Legisladores, por el procedimiento de dos quintos.
 
 ## Fechas
 
-- Presentada: 24/02/1938
+- Presentada: 1938-02-24
 
 ## Fuentes
 
