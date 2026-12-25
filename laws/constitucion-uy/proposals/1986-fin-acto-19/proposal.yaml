@@ -1,0 +1,24 @@
+title: Terminan las normas transitorias del Acto 19
+subject: revertir el acto 19
+via: dictadura
+outcome: imposed
+ratification: ninguna
+voted: 1986-03-01
+in_force: 1986-03-01
+author: Poder Ejecutivo
+committer: Poder Ejecutivo
+milestone: Dictadura 1973–1985
+labels:
+  - por-verificar
+sources:
+  - https://www.impo.com.uy/bases/decreto-constitucional/19-1984
+delete:
+  - constitucion/actos-institucionales/acto-19.md
+reverts:
+  - 1984-acto-19
+
+reviews:
+  - by: ''
+    verdict: unreviewed
+    text: |
+      - Fin de la vigencia: 01/03/1986

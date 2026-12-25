@@ -1,0 +1,32 @@
+title: Fin del colegiado, propuesta herrerista y ruralista
+subject: proponer volver a la Presidencia, con hojas sin lema
+via: iniciativa-popular
+outcome: rejected
+ratification: plebiscito
+voted: 1958-11-30
+yes_share: '23.5'
+author: Herrerismo
+coauthors:
+  - Ruralismo
+base: 1951-colegiado
+milestone: Plebiscito del 30/11/1958
+labels:
+  - texto-pendiente
+sources:
+  - https://www.sudd.ch/event.php?lang=en&id=uy011958
+
+reviews:
+  - by: Cuerpo Electoral
+    verdict: rejected
+    text: |
+      Plebiscito del 30/11/1958.
+
+      | | Cantidad | Porcentaje |
+      |---|---:|---:|
+      | Habilitados | 1.410.105 |  |
+      | Votantes | 1.005.362 | 71,3 % |
+      | Sí | 235.941 | 23,5 % |
+
+      Solo había papeleta por sí. No ponerla contaba como voto en contra.
+
+      Fuente: [sudd.ch](https://www.sudd.ch/event.php?lang=en&id=uy011958)

@@ -1,11 +1,12 @@
 """Load and validate a law: its settings and its proposals, in order."""
 
 import re
-import tomllib
 import unicodedata
 from dataclasses import dataclass, field
 from datetime import date
 from pathlib import Path
+
+import yaml
 
 OUTCOMES = {"approved", "rejected", "imposed", "pending"}
 VERDICTS = {"approved", "rejected", "imposed", "unreviewed"}
@@ -115,11 +116,11 @@ class Law:
 
 def load(path):
     path = Path(path)
-    settings = tomllib.loads((path / "law.toml").read_text(encoding="utf-8"))
+    settings = yaml.safe_load((path / "law.yaml").read_text(encoding="utf-8"))
     proposals = {}
     for number, id in enumerate(settings["order"]):
         directory = path / "proposals" / id
-        data = tomllib.loads((directory / "proposal.toml").read_text(encoding="utf-8"))
+        data = yaml.safe_load((directory / "proposal.yaml").read_text(encoding="utf-8"))
         reviews = [Review(**review) for review in data.pop("reviews", [])]
         root = directory / "files"
         files = {

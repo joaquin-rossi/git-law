@@ -1,0 +1,32 @@
+title: Proyecto de Constitución de la dictadura
+subject: crear un Tribunal de Control Político y dar poder a los militares
+via: dictadura
+outcome: rejected
+ratification: plebiscito
+voted: 1980-11-30
+yes_share: '41.9'
+author: Fuerzas Armadas
+base: 1980-acto-10
+milestone: Plebiscito del 30/11/1980
+labels:
+  - por-verificar
+sources:
+  - https://bibliotecaatom.parlamento.gub.uy/index.php/proyecto-aprobado-de-la-constitucion-de-la-republica-del-ano-1980
+tree: replace
+
+reviews:
+  - by: Cuerpo Electoral
+    verdict: rejected
+    text: |
+      Plebiscito del 30/11/1980.
+
+      | | Cantidad | Porcentaje |
+      |---|---:|---:|
+      | Habilitados | 1.944.951 |  |
+      | Votantes | 1.689.424 | 86,9 % |
+      | Sí | 707.118 | 41,9 % |
+      | No | 945.176 | 55,9 % |
+
+      El porcentaje es sobre votos emitidos. Hubo además 10.980 votos en blanco y 26.150 anulados.
+
+      Fuente: [sudd.ch](https://www.sudd.ch/event.php?lang=en&id=uy011980)

@@ -1,0 +1,42 @@
+title: Constitución de 1918
+subject: dividir el Ejecutivo y separar Iglesia y Estado
+via: convencion
+outcome: approved
+ratification: plebiscito
+voted: 1917-11-25
+in_force: 1919-03-01
+yes_share: '95.3'
+author: Convención Nacional Constituyente
+coauthors:
+  - Partido Colorado
+  - Partido Nacional
+committer: Cuerpo Electoral
+milestone: Plebiscito del 25/11/1917
+tags:
+  - v1918
+release: Constitución de 1918
+sources:
+  - https://web.archive.org/web/20110210121413/http://www.parlamento.gub.uy/constituciones/Const918.htm
+tree: replace
+
+reviews:
+  - by: Cuerpo Electoral
+    verdict: approved
+    text: |
+      Plebiscito del 25/11/1917.
+
+      Las fuentes difieren en las cifras, pero todas dan entre 95 % y 96 % de votos por sí:
+
+      | Fuente | Sí | No |
+      |---|---|---|
+      | Bottinelli, citado por sudd.ch | 86.610 | 4.264 |
+      | Lissidini | 84.992 | 4.149 |
+      | Correa Freitas | 84.992 | 4.030 |
+
+      `Votos-si: 95.3%` se calcula sobre los votos válidos.
+
+      - Plebiscito: 25/11/1917
+      - Promulgada: 03/01/1918
+      - Vigencia: 01/03/1919 (disposición transitoria A)
+
+      Por eso el tag es `v1918` aunque la rama lleve 1917, el año de la votación.

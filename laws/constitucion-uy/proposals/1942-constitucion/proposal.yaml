@@ -1,0 +1,37 @@
+title: Constitución de 1942
+subject: elegir el Senado por representación proporcional
+via: dictadura
+outcome: approved
+ratification: plebiscito
+voted: 1942-11-29
+in_force: 1943-02-15
+yes_share: '77.2'
+author: Alfredo Baldomir
+committer: Cuerpo Electoral
+milestone: Plebiscito del 29/11/1942
+labels:
+  - por-verificar
+tags:
+  - v1942
+release: Constitución de 1942
+sources:
+  - https://www.impo.com.uy/bases/decretos-ley/10166-1942
+  - https://web.archive.org/web/20101123001840/http://www.parlamento.gub.uy/Constituciones/Const942.htm
+  - https://www.impo.com.uy/bases/decretos-ley/10167-1942
+tree: replace
+
+reviews:
+  - by: Cuerpo Electoral
+    verdict: approved
+    text: |
+      Plebiscito del 29/11/1942.
+
+      | | Cantidad | Porcentaje |
+      |---|---:|---:|
+      | Habilitados | 858.713 |  |
+      | Sí | 443.414 | 77,2 % |
+      | No | 131.163 | 22,8 % |
+
+      - Vigencia: 15/02/1943 (algunas partes, de inmediato)
+
+      Fuente: [sudd.ch](https://www.sudd.ch/event.php?lang=en&id=uy011942)

@@ -1,0 +1,33 @@
+title: Reforma amarilla
+subject: proponer nacionalizar la banca y prohibir el latifundio
+via: iniciativa-popular
+outcome: rejected
+ratification: plebiscito
+voted: 1966-11-27
+yes_share: '7.0'
+author: Movimiento de Trabajadores y Sectores Populares
+coauthors:
+  - FIDEL
+base: 1951-colegiado
+milestone: Plebiscito del 27/11/1966
+labels:
+  - texto-pendiente
+sources:
+  - https://www.sudd.ch/event.php?lang=en&id=uy011966
+superseded_by: 1966-naranja
+
+reviews:
+  - by: Cuerpo Electoral
+    verdict: rejected
+    text: |
+      Plebiscito del 27/11/1966.
+
+      | | Cantidad | Porcentaje |
+      |---|---:|---:|
+      | Habilitados | 1.658.368 |  |
+      | Votantes | 1.231.762 | 74,3 % |
+      | Sí | 86.315 | 7,0 % |
+
+      Solo había papeleta por sí. No ponerla contaba como voto en contra.
+
+      Fuente: [sudd.ch](https://www.sudd.ch/event.php?lang=en&id=uy011966)

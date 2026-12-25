@@ -1,0 +1,31 @@
+title: Elección presidencial en hoja aparte
+subject: proponer la elección presidencial sin lemas
+via: legisladores
+outcome: rejected
+ratification: plebiscito
+voted: 1950-11-26
+yes_share: '0.3'
+author: Dos quintos de la Asamblea General
+base: 1942-constitucion
+milestone: Plebiscito del 26/11/1950
+labels:
+  - texto-pendiente
+  - por-verificar
+sources:
+  - https://www.sudd.ch/event.php?lang=en&id=uy011950
+
+reviews:
+  - by: Cuerpo Electoral
+    verdict: rejected
+    text: |
+      Plebiscito del 26/11/1950.
+
+      | | Cantidad | Porcentaje |
+      |---|---:|---:|
+      | Habilitados | 1.168.206 |  |
+      | Votantes | 828.403 | 70,9 % |
+      | Sí | 2.128 | 0,3 % |
+
+      Solo había papeleta por sí. No ponerla contaba como voto en contra.
+
+      Fuente: [sudd.ch](https://www.sudd.ch/event.php?lang=en&id=uy011950)
