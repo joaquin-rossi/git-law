@@ -14,6 +14,7 @@ from .dates import Date
 STATES = {"merged", "closed", "open", "draft"}
 TREES = {"patch", "replace", "restore"}
 TEMPLATES = {"commit", "pull-request-title", "pull-request", "superseded", "release"}
+WORDING = {"approximate": 1, "uncertain": 1, "between": 2, "bc": 1}  # Blanks in each.
 RESERVED = {"type", "version", "law", "proposal"}  # Names that reviews cannot declare.
 REFERENCE = re.compile(r"\{pr:([\w-]+)\}")
 
@@ -140,6 +141,7 @@ class Law:
     readme: str
     proposals: dict
     templates: jinja2.Environment
+    dates: dict = field(default_factory=dict)  # How to word incomplete dates.
 
     @property
     def history(self):
@@ -191,10 +193,14 @@ class Law:
         return REFERENCE.sub(lambda m: f"#{self.proposals[m[1]].number}", text).strip()
 
 
-def environment(path, numbers):
+def environment(path, numbers, wording):
+    def finalize(value):
+        return value.describe(wording) if wording and isinstance(value, Date) else value
+
     templates = jinja2.Environment(
         loader=jinja2.FileSystemLoader(path / "templates"),
         undefined=jinja2.StrictUndefined,
+        finalize=finalize,
         trim_blocks=True,
         lstrip_blocks=True,
     )
@@ -289,11 +295,16 @@ def load(path):
     path = Path(path)
     settings = read(path / "law.yaml")
     types = {name: ReviewType(**kind) for name, kind in settings.pop("reviews").items()}
+    wording = settings.get("dates", {})
+    if wording:
+        fill(wording, WORDING, [], "dates")
+        for name, blanks in WORDING.items():
+            require(wording[name].count("{}") == blanks, f"dates: {name} needs {blanks} {{}}")
     law = Law(
         path=path,
         reviews=types,
         readme=(path / "README.md").read_text(encoding="utf-8"),
-        templates=environment(path, settings["numbers"]),
+        templates=environment(path, settings["numbers"], wording),
         proposals={
             id: load_proposal(path / "proposals" / id, number, settings["procedures"], types)
             for number, id in enumerate(settings["order"])

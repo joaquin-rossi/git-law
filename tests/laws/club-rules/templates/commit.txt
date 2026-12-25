@@ -4,7 +4,7 @@
 Room: {{ proposal.values.room }}
 {% endif %}
 {% if proposal.decided and not proposal.decided.exact %}
-Decided: {{ "around " if proposal.decided.approximate }}{{ proposal.decided.year }}
+Decided: {{ proposal.decided }}
 {% endif %}
 {% for coauthor in coauthors %}
 Co-authored-by: {{ coauthor.name }} <{{ coauthor.email }}>

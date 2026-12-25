@@ -113,6 +113,13 @@ class LawTest(unittest.TestCase):
         for value in ["2004-13", "2003-02-29", "31/10/2004", "0451/0449", "140", "circa 1140"]:
             with self.subTest(value), self.assertRaises(ValueError):
                 parse(value)
+        law = load(EXAMPLE)
+        self.assertIn("Decided: around 1950\n", law.render("commit.txt", proposal=law.root, coauthors=[], commits={}) + "\n")
+        for value, text in [
+            ("2004-10-31", "2004-10-31"), ("1140-05~", "around 1140-05"), ("0533", "533"), ("-0450", "451 BC"),
+            ("1140%", "around 1140, uncertain"), ("0449/0451", "between 449 and 451"),
+        ]:
+            self.assertEqual(parse(value).describe(law.dates), text)
         self.assertEqual(yaml.load("0533", Loader), "0533")
 
     def test_publish(self):

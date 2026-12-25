@@ -26,6 +26,22 @@ class Date:
     def year(self):
         return self.first[0]
 
+    def describe(self, wording):
+        """The date in words, for people to read."""
+        parts = []
+        for part in self.text.split("/"):
+            part = part.rstrip("~?%")
+            if re.fullmatch(r"-?\d{4}", part):
+                year = int(part)
+                part = str(year) if year > 0 else wording["bc"].format(1 - year)
+            parts.append(part)
+        text = wording["between"].format(*parts) if len(parts) == 2 else parts[0]
+        if self.approximate:
+            text = wording["approximate"].format(text)
+        if self.uncertain:
+            text = wording["uncertain"].format(text)
+        return text
+
 
 def parse(value):
     """Read a date as YAML gives it. Raises ValueError."""

@@ -19,6 +19,12 @@ labels: {}
 numbers:
   thousands: ','
   decimal: .
+# What {{ date }} prints for incomplete dates.
+dates:
+  approximate: around {}
+  uncertain: '{}, uncertain'
+  between: between {} and {}
+  bc: '{} BC'
 
 procedures:
   motion:

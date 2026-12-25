@@ -104,8 +104,20 @@ pull request says so with `merge_after: <id>`: it keeps its number, but reaches
 
 Dates are `YYYY-MM-DD`, except inside quoted text. Old ones can be incomplete, as
 in ISO 8601-2: `1140-05`, `1140`, `1140~` (approximate), `1140?` (uncertain),
-`1140%` (both) or `0449/0451` (some time between the two). Templates can use
-`exact`, `year`, `approximate` and `uncertain`.
+`1140%` (both) or `0449/0451` (some time between the two). Negative
+years count from zero, so `-0450` is 451 BC.
+
+`law.yaml` says how to word them, and templates just print `{{ date }}`:
+
+```yaml
+dates:
+  approximate: around {}
+  uncertain: '{}, uncertain'
+  between: between {} and {}
+  bc: '{} BC'
+```
+
+Without this section they are printed as written.
 
 ## Use
 
