@@ -1,0 +1,40 @@
+title: Security Council of 15 members
+subject: enlarge the Security Council to 15 members
+procedure: amendment
+state: merged
+proposed: 1963-12-10
+in_force: 1965-08-31
+author: 21 Latin American States
+coauthors: [56 African and Asian States]
+milestone: General Assembly vote of 1963-12-17
+sources:
+  - https://docs.un.org/en/A/RES/1991(XVIII)
+  - https://docs.un.org/en/A/5675
+  - https://treaties.un.org/doc/Publication/UNTS/Volume%20557/v557.pdf
+versions:
+  - id: twenty-one-powers
+    subject: Enlarge the Security Council to 13 members
+    author: 21 Latin American States
+    date: 1963-12-11
+reviews:
+  - type: committee
+    by: Special Political Committee
+    date: 1963-12-16
+    result: approved
+    votes_for: 96
+    votes_against: 11
+    abstentions: 4
+    notes: At its 429th meeting.
+  - type: assembly
+    date: 1963-12-17
+    resolution: 1991 A (XVIII)
+    votes_for: 97
+    votes_against: 11
+    abstentions: 4
+    notes: At its 1285th plenary meeting.
+  - type: ratification
+    date: 1965-08-31
+    deposited: 95
+    members: 114
+    required: 76
+    notes: The permanent members ratified it on 1965-02-10 (Soviet Union), 1965-06-04 (United Kingdom), 1965-08-02 (Republic of China), 1965-08-24 (France) and 1965-08-31 (United States).

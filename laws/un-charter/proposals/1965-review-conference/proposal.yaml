@@ -1,0 +1,36 @@
+title: Nine votes to call a review conference
+subject: require nine votes of the Security Council to call a review conference
+procedure: amendment
+state: merged
+proposed: 1965-09-16
+in_force: 1968-06-12
+author: Secretary-General
+coauthors: [Greece]
+tags:
+  - v1968-06-12
+release: Charter of the United Nations with the amendment of 1965
+sources:
+  - https://docs.un.org/en/A/RES/2101(XX)
+  - https://docs.un.org/en/A/6180
+  - https://treaties.un.org/doc/Publication/UNTS/Volume%20638/v638.pdf
+versions:
+  - id: secretary-general
+    subject: Require nine votes and delete paragraph 3
+    author: Secretary-General
+    date: 1965-09-16
+reviews:
+  - type: committee
+    by: Sixth Committee
+    date: 1965-12-14
+    result: approved
+    notes: Unanimously, at its 897th meeting.
+  - type: assembly
+    date: 1965-12-20
+    resolution: 2101 (XX)
+    notes: Without objection, at its 1404th plenary meeting.
+  - type: ratification
+    date: 1968-06-12
+    deposited: 83
+    members: 124
+    required: 83
+    notes: The permanent members ratified it on 1966-07-08 (Republic of China), 1966-09-22 (Soviet Union), 1966-10-19 (United Kingdom), 1967-05-31 (United States) and 1967-10-18 (France).

@@ -1,0 +1,20 @@
+title: Security Council of 13 members
+subject: enlarge the Security Council to 13 members
+procedure: amendment
+state: closed
+proposed: 1960-11-03
+base: 1945-charter
+author: 39 Member States
+labels: [unconfirmed]
+sources:
+  - https://docs.un.org/en/A/4626
+  - https://legal.un.org/repertory/art23/english/rep_supp3_vol2_art23.pdf
+reviews:
+  - type: committee
+    by: Special Political Committee
+    date: 1960-12-06
+    result: rejected
+    votes_for: 36
+    votes_against: 42
+    abstentions: 17
+    notes: At its 218th meeting.

@@ -1,0 +1,62 @@
+repository:
+  name: joaquin-rossi/git-law-un-charter
+  description: The history of the Charter of the United Nations in git
+  topics: [international-law, law, united-nations]
+
+email_domain: un-charter.invalid
+utc_offset: '+00:00'
+
+order:
+  - 1945-charter
+  - 1960-economic-and-social-council
+  - 1960-security-council
+  - 1963-security-council
+  - 1963-economic-and-social-council
+  - 1965-review-conference
+  - 1971-economic-and-social-council
+  - 1995-enemy-state-clauses
+  - 2023-l69-model
+  - 2023-g4-model
+  - 2024-uniting-for-consensus-model
+  - 2024-second-charter
+  - 2024-intermediate-model
+  - 2024-caricom-model
+  - 2026-african-model
+
+milestones:
+  close:
+    - General Assembly vote of 1963-12-17
+  open: []
+
+labels:
+  missing-text:
+    color: d4a72c
+    description: The official text is missing
+  unconfirmed:
+    color: 8250df
+    description: Some data is not confirmed
+
+numbers:
+  thousands: ','
+  decimal: .
+
+procedures:
+  # Article 108.
+  amendment:
+    reviews: [committee, assembly, ratification]
+  # Article 109.
+  review-conference:
+    reviews: []
+
+reviews:
+  committee:
+    required: [result]
+    optional: [votes_for, votes_against, abstentions, notes]
+  assembly:
+    by: General Assembly
+    required: [resolution]
+    optional: [votes_for, votes_against, abstentions, notes]
+  ratification:
+    by: Members of the United Nations
+    required: [deposited, members, required]
+    optional: [notes]
