@@ -1,0 +1,29 @@
+{% if proposal.procedure %}
+{{ proposal.procedure }}({{ proposal.id }}): {{ proposal.subject }}
+{% else %}
+original(1945): {{ proposal.subject }}
+{% endif %}
+
+{% if proposal.procedure %}
+Procedure: {{ proposal.procedure }}
+{% endif %}
+{% for review in proposal.reviews %}
+{% if review.type == "assembly" %}
+Resolution: {{ review.resolution }}
+Adopted: {{ review.date }}
+{% elif review.type == "committee" and review.result == "rejected" %}
+Rejected: {{ review.date }}
+{% endif %}
+{% endfor %}
+{% if not proposal.procedure %}
+Signed: {{ proposal.decided }}
+{% endif %}
+{% if proposal.in_force %}
+In-force: {{ proposal.in_force }}
+{% endif %}
+{% for source in proposal.sources %}
+Source: {{ source }}
+{% endfor %}
+{% for coauthor in coauthors %}
+Co-authored-by: {{ coauthor.name }} <{{ coauthor.email }}>
+{% endfor %}

@@ -1,0 +1,20 @@
+title: Economic and Social Council of 24 members
+subject: enlarge the Economic and Social Council to 24 members
+procedure: amendment
+state: closed
+proposed: 1960-11-03
+base: 1945-charter
+author: 45 Member States
+labels: [missing-text]
+sources:
+  - https://docs.un.org/en/A/4626
+  - https://legal.un.org/repertory/art61/english/rep_supp3_vol2_art61.pdf
+reviews:
+  - type: committee
+    by: Special Political Committee
+    date: 1960-12-05
+    result: rejected
+    votes_for: 38
+    votes_against: 41
+    abstentions: 17
+    notes: At its 217th meeting.

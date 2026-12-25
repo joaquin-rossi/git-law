@@ -26,6 +26,8 @@ Turns the history of a law into a git repository.
 - [`va-codex-iuris-canonici`](laws/va-codex-iuris-canonici): the Code of Canon Law of the
   Latin Church since 1983, in Latin, with everything else in English. Published as
   [joaquin-rossi/git-law-va-codex-iuris-canonici](https://github.com/joaquin-rossi/git-law-va-codex-iuris-canonici).
+- [`un-charter`](laws/un-charter): the Charter of the United Nations since 1945, with the
+  Statute of the International Court of Justice, in English. Not published yet.
 
 ## Layout
 
