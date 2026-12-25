@@ -1,0 +1,17 @@
+title = "Acto 1: suspende las elecciones"
+subject = "suspender las elecciones"
+via = "dictadura"
+outcome = "imposed"
+ratification = "ninguna"
+voted = 1976-06-12
+author = "Poder Ejecutivo"
+committer = "Poder Ejecutivo"
+milestone = "Dictadura 1973–1985"
+sources = ["https://www.impo.com.uy/bases/decretos-constitucionales-originales/332-1976"]
+
+[[reviews]]
+by = ""
+verdict = "unreviewed"
+text = '''
+- Dictado: 12/06/1976
+'''

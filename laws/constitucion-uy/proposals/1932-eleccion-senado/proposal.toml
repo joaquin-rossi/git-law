@@ -1,0 +1,17 @@
+title = "Elección directa del Senado"
+subject = "elegir el Senado directamente por el pueblo"
+via = "ley"
+outcome = "approved"
+ratification = "ninguna"
+voted = 1932-10-27
+author = "Asamblea General"
+committer = "Asamblea General"
+tags = ["golpe-1933"]
+sources = ["https://www.impo.com.uy/bases/leyes/8902-1932"]
+
+[[reviews]]
+by = "Asamblea General"
+verdict = "approved"
+text = '''
+Sancionada por la Asamblea General, sin plebiscito. No se encontró el recuento de votos.
+'''

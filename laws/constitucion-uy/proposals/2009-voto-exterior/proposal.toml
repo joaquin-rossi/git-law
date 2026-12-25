@@ -1,0 +1,28 @@
+title = "Voto desde el exterior"
+subject = "permitir el voto por correo desde el exterior"
+via = "legisladores"
+outcome = "rejected"
+ratification = "plebiscito"
+voted = 2009-10-25
+yes_share = "37.4"
+author = "Frente Amplio"
+base = "2004-agua"
+milestone = "Plebiscito del 25/10/2009"
+sources = ["https://www.sudd.ch/event.php?lang=en&id=uy012009"]
+
+[[reviews]]
+by = "Cuerpo Electoral"
+verdict = "rejected"
+text = '''
+Plebiscito del 25/10/2009.
+
+| | Cantidad | Porcentaje |
+|---|---:|---:|
+| Habilitados | 2.563.250 |  |
+| Votantes | 2.304.686 | 89,9 % |
+| Sí | 862.454 | 37,4 % |
+
+Solo había papeleta por sí. No ponerla contaba como voto en contra.
+
+Fuente: [sudd.ch](https://www.sudd.ch/event.php?lang=en&id=uy012009)
+'''

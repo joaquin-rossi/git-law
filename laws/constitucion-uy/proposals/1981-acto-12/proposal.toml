@@ -1,0 +1,48 @@
+title = "Acto 12: nueva Sección XV"
+subject = "reemplazar la sección del Poder Judicial"
+via = "dictadura"
+outcome = "imposed"
+ratification = "ninguna"
+voted = 1981-11-10
+author = "Poder Ejecutivo"
+committer = "Poder Ejecutivo"
+milestone = "Dictadura 1973–1985"
+sources = ["https://www.impo.com.uy/bases/decretos-constitucionales-originales/12-1981"]
+delete = [
+  "constitucion/seccion-15/capitulo-01/art-233.md",
+  "constitucion/seccion-15/capitulo-02/art-234.md",
+  "constitucion/seccion-15/capitulo-02/art-235.md",
+  "constitucion/seccion-15/capitulo-02/art-236.md",
+  "constitucion/seccion-15/capitulo-02/art-237.md",
+  "constitucion/seccion-15/capitulo-02/art-238.md",
+  "constitucion/seccion-15/capitulo-03/art-239.md",
+  "constitucion/seccion-15/capitulo-03/art-240.md",
+  "constitucion/seccion-15/capitulo-04/art-241.md",
+  "constitucion/seccion-15/capitulo-04/art-242.md",
+  "constitucion/seccion-15/capitulo-04/art-243.md",
+  "constitucion/seccion-15/capitulo-05/art-244.md",
+  "constitucion/seccion-15/capitulo-05/art-245.md",
+  "constitucion/seccion-15/capitulo-05/art-246.md",
+  "constitucion/seccion-15/capitulo-06/art-247.md",
+  "constitucion/seccion-15/capitulo-06/art-248.md",
+  "constitucion/seccion-15/capitulo-06/art-249.md",
+  "constitucion/seccion-15/capitulo-07/art-250.md",
+  "constitucion/seccion-15/capitulo-07/art-251.md",
+  "constitucion/seccion-15/capitulo-07/art-252.md",
+  "constitucion/seccion-15/capitulo-08/art-253.md",
+  "constitucion/seccion-15/capitulo-08/art-254.md",
+  "constitucion/seccion-15/capitulo-08/art-255.md",
+  "constitucion/seccion-15/capitulo-09/art-256.md",
+  "constitucion/seccion-15/capitulo-09/art-257.md",
+  "constitucion/seccion-15/capitulo-09/art-258.md",
+  "constitucion/seccion-15/capitulo-09/art-259.md",
+  "constitucion/seccion-15/capitulo-09/art-260.md",
+  "constitucion/seccion-15/capitulo-09/art-261.md",
+]
+
+[[reviews]]
+by = ""
+verdict = "unreviewed"
+text = '''
+- Dictado: 10/11/1981
+'''

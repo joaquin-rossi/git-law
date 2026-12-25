@@ -1,0 +1,43 @@
+title = "Vuelve la Constitución de 1967"
+subject = "revertir los actos y volver a la Constitución de 1967"
+via = "dictadura"
+outcome = "imposed"
+ratification = "ninguna"
+voted = 1985-03-01
+in_force = 1985-03-01
+author = "Poder Ejecutivo"
+committer = "Poder Ejecutivo"
+milestone = "Dictadura 1973–1985"
+labels = ["por-verificar"]
+sources = [
+  "https://www.impo.com.uy/bases/decreto-constitucional/19-1984",
+  "https://web.archive.org/web/20110210121444/http://www.parlamento.gub.uy/constituciones/Const967.htm",
+]
+tree = "restore"
+restore_from = "1966-naranja"
+keep = ["constitucion/actos-institucionales/acto-19.md"]
+reverts = [
+  "1976-acto-02",
+  "1976-acto-03",
+  "1976-acto-04",
+  "1976-acto-05",
+  "1977-acto-06",
+  "1977-acto-08",
+  "1979-acto-09",
+  "1980-acto-10",
+  "1981-acto-11",
+  "1981-acto-12",
+  "1982-acto-13",
+  "1984-acto-15",
+  "1984-acto-16",
+  "1984-acto-17",
+  "1984-acto-18",
+]
+
+[[reviews]]
+by = ""
+verdict = "unreviewed"
+text = '''
+- Parlamento electo: 15/02/1985
+- Vigencia: 01/03/1985
+'''

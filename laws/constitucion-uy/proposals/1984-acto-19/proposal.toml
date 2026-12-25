@@ -1,0 +1,20 @@
+title = "Acto 19: Pacto del Club Naval"
+subject = "convocar elecciones y revertir el acto 1"
+via = "dictadura"
+outcome = "imposed"
+ratification = "ninguna"
+voted = 1984-08-15
+author = "Poder Ejecutivo"
+committer = "Poder Ejecutivo"
+milestone = "Dictadura 1973–1985"
+labels = ["por-verificar"]
+sources = ["https://www.impo.com.uy/bases/decreto-constitucional/19-1984"]
+delete = ["constitucion/actos-institucionales/acto-01.md"]
+reverts = ["1976-acto-01"]
+
+[[reviews]]
+by = ""
+verdict = "unreviewed"
+text = '''
+- Dictado: 15/08/1984
+'''

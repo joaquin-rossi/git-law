@@ -1,0 +1,17 @@
+title = "Acto 4: proscripciones"
+subject = "proscribir a dirigentes políticos por quince años"
+via = "dictadura"
+outcome = "imposed"
+ratification = "ninguna"
+voted = 1976-09-01
+author = "Poder Ejecutivo"
+committer = "Poder Ejecutivo"
+milestone = "Dictadura 1973–1985"
+sources = ["https://www.impo.com.uy/bases/decreto-constitucional/4-1976"]
+
+[[reviews]]
+by = ""
+verdict = "unreviewed"
+text = '''
+- Dictado: 01/09/1976
+'''

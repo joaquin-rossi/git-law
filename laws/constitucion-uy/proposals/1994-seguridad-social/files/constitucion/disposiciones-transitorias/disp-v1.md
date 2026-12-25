@@ -1,0 +1,3 @@
+# Disposición V'
+
+Sin perjuicio de lo establecido en los artículos 216 y 256 y siguientes de la Constitución de la República, declárase la inconstitucionalidad de toda modificación de seguridad social, seguros sociales, o previsión social (artículo 67) que se contenga en leyes presupuestales o de rendición de cuentas, a partir del 1º de octubre de 1992. La Suprema Corte de Justicia, de oficio, o a petición de cualquier habitante de la República, emitirá pronunciamiento sin más trámite, indicando las normas a las que debe aplicarse esta declaración, lo que comunicará al Poder Ejecutivo y al Poder Legislativo. Dichas normas dejarán de producir efecto para todos los casos, y con retroactividad a su vigencia.

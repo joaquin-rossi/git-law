@@ -1,0 +1,29 @@
+title = "Anulación de la Ley de Caducidad"
+subject = "anular la Ley de Caducidad"
+via = "iniciativa-popular"
+outcome = "rejected"
+ratification = "plebiscito"
+voted = 2009-10-25
+yes_share = "48.0"
+author = "Coordinadora Nacional por la Nulidad de la Ley de Caducidad"
+coauthors = ["PIT-CNT"]
+base = "2004-agua"
+milestone = "Plebiscito del 25/10/2009"
+sources = ["https://www.sudd.ch/event.php?lang=en&id=uy022009"]
+
+[[reviews]]
+by = "Cuerpo Electoral"
+verdict = "rejected"
+text = '''
+Plebiscito del 25/10/2009.
+
+| | Cantidad | Porcentaje |
+|---|---:|---:|
+| Habilitados | 2.563.250 |  |
+| Votantes | 2.304.686 | 89,9 % |
+| Sí | 1.105.768 | 48,0 % |
+
+Solo había papeleta por sí. No ponerla contaba como voto en contra.
+
+Fuente: [sudd.ch](https://www.sudd.ch/event.php?lang=en&id=uy022009)
+'''

@@ -1,0 +1,21 @@
+title = "Nuevo procedimiento de reforma"
+subject = "reformar por Convención Constituyente y plebiscito"
+via = "ley"
+outcome = "approved"
+ratification = "ninguna"
+voted = 1912-08-26
+author = "Asamblea General"
+committer = "Asamblea General"
+sources = ["https://www.impo.com.uy/diariooficial/1912/09/02/1"]
+
+[[reviews]]
+by = "Asamblea General"
+verdict = "approved"
+text = '''
+Sancionada por la Asamblea General, sin plebiscito. No se encontró el recuento de votos.
+
+- Sancionada: 26/08/1912
+- Promulgada: 28/08/1912 (Ley 4.257)
+- Publicada: 02/09/1912
+- No se encontró la fecha exacta de vigencia.
+'''
