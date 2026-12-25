@@ -1,0 +1,1 @@
+The board {{ advice }} it.

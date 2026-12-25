@@ -1,16 +1,12 @@
 title: Balotaje y candidato único
 subject: crear el balotaje y el candidato único por partido
-via: ley-constitucional
-outcome: approved
-ratification: plebiscito
-voted: 1996-12-08
-yes_share: '50.5'
+procedure: ley-constitucional
+state: merged
 author: Asamblea General
 coauthors:
   - Partido Colorado
   - Partido Nacional
   - Nuevo Espacio
-committer: Cuerpo Electoral
 milestone: Plebiscito del 1996-12-08
 tags:
   - v1996
@@ -19,22 +15,20 @@ sources:
   - https://web.archive.org/web/20110210121509/http://www.parlamento.gub.uy/constituciones/Const997.htm
 
 reviews:
-  - by: Asamblea General
-    verdict: approved
-    text: |
-      1996-10-15: 87 votos a favor en 130.
-  - by: Cuerpo Electoral
-    verdict: approved
-    text: |
-      Plebiscito del 1996-12-08.
-
-      | | Cantidad | Porcentaje |
-      |---|---:|---:|
-      | Habilitados | 2.343.920 |  |
-      | Votantes | 2.013.451 | 85,9 % |
-      | Sí | 1.015.828 | 50,5 % |
-      | No | 930.288 | 46,2 % |
-
-      - No se pudo confirmar la fecha exacta de vigencia.
-
-      Fuente: [sudd.ch](https://www.sudd.ch/event.php?lang=en&id=uy011996)
+  - type: votacion
+    organo: Asamblea General
+    fecha: 1996-10-15
+    miembros: 130
+    votos_si: 87
+  - type: plebiscito
+    fecha: 1996-12-08
+    habilitados: 2343920
+    votantes: 2013451
+    votos_si: 1015828
+    votos_no: 930288
+    en_blanco: 39014
+    anulados: 28321
+    fuente:
+      nombre: sudd.ch
+      url: https://www.sudd.ch/event.php?lang=en&id=uy011996
+    notas: '- No se pudo confirmar la fecha exacta de vigencia.'

@@ -1,15 +1,11 @@
 title: Constitución de 1952
 subject: reemplazar la Presidencia por un Consejo de nueve
-via: ley-constitucional
-outcome: approved
-ratification: plebiscito
-voted: 1951-12-16
-yes_share: '54.0'
+procedure: ley-constitucional
+state: merged
 author: Asamblea General
 coauthors:
   - Partido Colorado
   - Partido Nacional
-committer: Cuerpo Electoral
 milestone: Plebiscito del 1951-12-16
 tags:
   - v1952
@@ -20,26 +16,24 @@ sources:
 tree: replace
 
 reviews:
-  - by: Cámara de Representantes
-    verdict: approved
-    text: |
-      1951-10-10: 85 votos a favor y 14 en contra.
-  - by: Cámara de Senadores
-    verdict: approved
-    text: |
-      1951-10-26: 26 votos a favor y 4 en contra.
-  - by: Cuerpo Electoral
-    verdict: approved
-    text: |
-      Plebiscito del 1951-12-16.
-
-      | | Cantidad | Porcentaje |
-      |---|---:|---:|
-      | Habilitados | 1.158.939 |  |
-      | Sí | 232.076 | 54,0 % |
-      | No | 197.684 | 46,0 % |
-
+  - type: votacion
+    organo: Cámara de Representantes
+    fecha: 1951-10-10
+    votos_si: 85
+    votos_no: 14
+  - type: votacion
+    organo: Cámara de Senadores
+    fecha: 1951-10-26
+    votos_si: 26
+    votos_no: 4
+  - type: plebiscito
+    fecha: 1951-12-16
+    habilitados: 1158939
+    votos_si: 232076
+    votos_no: 197684
+    fuente:
+      nombre: sudd.ch
+      url: https://www.sudd.ch/event.php?lang=en&id=uy011951
+    notas: |
       - Proclamación: 1952-01-16
       - No se encontró la fecha exacta de vigencia.
-
-      Fuente: [sudd.ch](https://www.sudd.ch/event.php?lang=en&id=uy011951)

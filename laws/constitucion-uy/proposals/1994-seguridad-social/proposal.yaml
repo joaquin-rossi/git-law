@@ -1,12 +1,8 @@
 title: Seguridad social fuera de las leyes de presupuesto
 subject: prohibir cambios jubilatorios en leyes de presupuesto
-via: iniciativa-popular
-outcome: approved
-ratification: plebiscito
-voted: 1994-11-27
-yes_share: '72.3'
+procedure: iniciativa-popular
+state: merged
 author: Asociación de Trabajadores de la Seguridad Social
-committer: Cuerpo Electoral
 milestone: Plebiscito del 1994-11-27
 tags:
   - v1994
@@ -15,19 +11,13 @@ sources:
   - https://web.archive.org/web/20010211111710/http://www.parlamento.gub.uy/Constituciones/Const994.htm
 
 reviews:
-  - by: Cuerpo Electoral
-    verdict: approved
-    text: |
-      Plebiscito del 1994-11-27.
-
-      | | Cantidad | Porcentaje |
-      |---|---:|---:|
-      | Habilitados | 2.328.478 |  |
-      | Votantes | 2.130.618 | 91,5 % |
-      | Sí | 1.540.462 | 72,3 % |
-
-      Solo había papeleta por sí. No ponerla contaba como voto en contra.
-
-      - No se encontró la fecha exacta de vigencia.
-
-      Fuente: [sudd.ch](https://www.sudd.ch/event.php?lang=en&id=uy021994)
+  - type: plebiscito
+    fecha: 1994-11-27
+    habilitados: 2328478
+    votantes: 2130618
+    votos_si: 1540462
+    solo_papeleta_si: true
+    fuente:
+      nombre: sudd.ch
+      url: https://www.sudd.ch/event.php?lang=en&id=uy021994
+    notas: '- No se encontró la fecha exacta de vigencia.'

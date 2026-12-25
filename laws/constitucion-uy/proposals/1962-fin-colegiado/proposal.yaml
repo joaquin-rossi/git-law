@@ -1,10 +1,7 @@
 title: Fin del colegiado
 subject: proponer volver a la Presidencia, con mandatos de cinco años
-via: iniciativa-popular
-outcome: rejected
-ratification: plebiscito
-voted: 1962-11-25
-yes_share: '16.7'
+procedure: iniciativa-popular
+state: closed
 author: Herrerismo
 coauthors:
   - Ruralismo
@@ -16,17 +13,12 @@ sources:
   - https://www.sudd.ch/event.php?lang=en&id=uy011962
 
 reviews:
-  - by: Cuerpo Electoral
-    verdict: rejected
-    text: |
-      Plebiscito del 1962-11-25.
-
-      | | Cantidad | Porcentaje |
-      |---|---:|---:|
-      | Habilitados | 1.526.888 |  |
-      | Votantes | 1.171.020 | 76,7 % |
-      | Sí | 195.623 | 16,7 % |
-
-      Solo había papeleta por sí. No ponerla contaba como voto en contra.
-
-      Fuente: [sudd.ch](https://www.sudd.ch/event.php?lang=en&id=uy011962)
+  - type: plebiscito
+    fecha: 1962-11-25
+    habilitados: 1526888
+    votantes: 1171020
+    votos_si: 195623
+    solo_papeleta_si: true
+    fuente:
+      nombre: sudd.ch
+      url: https://www.sudd.ch/event.php?lang=en&id=uy011962

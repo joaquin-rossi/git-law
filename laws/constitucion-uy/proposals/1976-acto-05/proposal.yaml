@@ -1,17 +1,12 @@
 title: 'Acto 5: derechos humanos'
 subject: subordinar los derechos humanos a la seguridad interna
-via: dictadura
-outcome: imposed
-ratification: ninguna
-voted: 1976-10-20
+procedure: dictadura
+state: merged
 author: Poder Ejecutivo
-committer: Poder Ejecutivo
 milestone: Dictadura 1973–1985
 sources:
   - https://www.impo.com.uy/bases/decreto-constitucional/5-1976
 
 reviews:
-  - by: ''
-    verdict: unreviewed
-    text: |
-      - Dictado: 1976-10-20
+  - type: decreto
+    fecha: 1976-10-20

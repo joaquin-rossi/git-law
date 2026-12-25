@@ -1,0 +1,9 @@
+title: Join another club
+subject: join another club
+procedure: motion
+state: draft
+proposed: 2005-01-01
+author: Grace
+base: 2003-fees
+values:
+  room: Garden

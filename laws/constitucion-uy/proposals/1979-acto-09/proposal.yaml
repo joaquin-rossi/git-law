@@ -1,11 +1,8 @@
 title: 'Acto 9: seguridad social'
 subject: reorganizar la seguridad social
-via: dictadura
-outcome: imposed
-ratification: ninguna
-voted: 1979-10-23
+procedure: dictadura
+state: merged
 author: Poder Ejecutivo
-committer: Poder Ejecutivo
 milestone: Dictadura 1973–1985
 labels:
   - por-verificar
@@ -13,7 +10,5 @@ sources:
   - https://www.impo.com.uy/bases/actos-institucionales-originales/9-1979
 
 reviews:
-  - by: ''
-    verdict: unreviewed
-    text: |
-      - Dictado: 1979-10-23
+  - type: decreto
+    fecha: 1979-10-23

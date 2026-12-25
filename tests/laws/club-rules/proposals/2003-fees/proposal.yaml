@@ -1,0 +1,19 @@
+title: Charge fees
+subject: charge fees
+procedure: motion
+state: merged
+author: Ada
+coauthors: [Grace]
+milestone: Meeting of 2003
+values:
+  room: Library
+
+reviews:
+  - type: board
+    date: 2003-04-01
+    advice: recommended
+  - type: assembly
+    date: 2003-05-06
+    members: 1200
+    votes_for: 600
+    votes_against: 300

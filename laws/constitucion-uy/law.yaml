@@ -103,27 +103,50 @@ labels:
     color: 8250df
     description: Hay datos sin confirmar
 
-# Words that end up in the generated repository.
-text:
-  root_via: inicial
-  trailer_via: Via
-  trailer_ratification: Ratificacion
-  trailer_outcome: Resultado
-  trailer_voted: Votada
-  trailer_in_force: Vigencia
-  trailer_yes_share: Votos-si
-  trailer_author: Impulsor
-  trailer_source: Fuente
-  approved: aprobada
-  rejected: rechazada
-  imposed: impuesta
-  pending: pendiente
-  unreviewed: 'Integrado sin revisión: nadie lo votó.'
-  reverts: Revierte el commit {sha}.
-  partially_reverts: Revierte en parte el commit {sha}.
-  superseded: Reemplazada por {pr}.
-  reverts_heading: Reversión
-  reverts_pr: Revierte {prs}.
-  partially_reverts_pr: Revierte en parte {prs}.
-  release_changes: Reformas
-  release_compare: Comparar con {tag}
+numbers:
+  thousands: .
+  decimal: ','
+
+# How the law can change, and the reviews each way takes. Branches are
+# procedure/id. A procedure can also declare "required" and "optional" values.
+procedures:
+  ley:
+    reviews: [votacion]
+  convencion:
+    reviews: [plebiscito]
+  iniciativa-popular:
+    reviews: [plebiscito]
+  legisladores:
+    reviews: [plebiscito]
+  asamblea:
+    reviews: [votacion, plebiscito]
+  ley-constitucional:
+    reviews: [votacion, plebiscito]
+  corte-electoral:
+    reviews: [resolucion]
+  dictadura:
+    reviews: [decreto, plebiscito]
+
+# Kinds of review: who decides, and the fields each proposal fills in. Each kind
+# has a template in templates/reviews/.
+reviews:
+  plebiscito:
+    by: Cuerpo Electoral
+    date_field: fecha
+    required: [fecha, votos_si]
+    optional: [habilitados, votantes, votos_no, en_blanco, anulados, observados, solo_papeleta_si, notas, fuente]
+  votacion:
+    by_field: organo
+    date_field: fecha
+    required: [organo, fecha]
+    optional: [miembros, votos_si, votos_no, notas]
+  resolucion:
+    by: Corte Electoral
+    date_field: fecha
+    required: [fecha, votos_si, votos_no]
+    optional: [notas]
+  decreto:
+    by: Poder Ejecutivo
+    date_field: fecha
+    required: [fecha]
+    optional: [notas]

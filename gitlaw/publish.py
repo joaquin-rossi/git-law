@@ -25,57 +25,38 @@ SETTINGS = {
 }
 
 
-def render_reviews(law, proposal):
-    """One comment for each review, plus one if another proposal won."""
-    text = law.text
-    comments = []
-    for review in proposal.reviews:
-        if review.verdict == "unreviewed":
-            heading = f"**{text['unreviewed']}**"
-        else:
-            heading = f"**{review.by}: {text[review.verdict]}**"
-        comments.append(law.references(f"{heading}\n\n{review.text.strip()}").strip())
-    if proposal.superseded_by:
-        comments.append(text["superseded"].format(pr=f"#{law.proposals[proposal.superseded_by].number}"))
-    return comments
+def render_title(law, proposal):
+    return law.render("pull-request-title.txt", proposal=proposal)
 
 
 def render_body(law, proposal):
-    text = law.text
-    lines = []
-    for ids, template in ((proposal.reverts, "reverts_pr"), (proposal.partially_reverts, "partially_reverts_pr")):
-        if ids:
-            prs = ", ".join(f"#{law.proposals[id].number}" for id in ids)
-            lines.append(text[template].format(prs=prs))
-    body = law.references(proposal.description).strip()
-    if lines:
-        body += f"\n\n## {text['reverts_heading']}\n\n" + "\n\n".join(lines)
-    return body
+    return law.render("pull-request.md", proposal=proposal)
+
+
+def render_reviews(law, proposal):
+    """One comment for each review, plus one if another proposal won."""
+    comments = [
+        law.render(f"reviews/{review['type']}.md", proposal=proposal, **review) for review in proposal.reviews
+    ]
+    if proposal.superseded_by:
+        comments.append(law.render("superseded.md", proposal=proposal))
+    return comments
 
 
 def render_releases(law):
-    """Release name, tag and notes for each version, oldest first."""
-    releases, changes, last = [], [], None
+    """Name, tag and notes of each release, oldest first."""
+    releases, changes, previous = [], [], None
     for id in law.order:
         proposal = law.proposals[id]
-        if not proposal.integrated:
+        if proposal.state != "merged":
             continue
         if proposal is not law.root:
-            changes.append(f"- {proposal.title} (#{proposal.number})")
-        if not proposal.release:
-            continue
-        tag = proposal.tags[0]
-        if last:
-            compare = law.text["release_compare"].format(tag=last)
-            notes = (
-                f"## {law.text['release_changes']}\n\n"
-                + "\n".join(changes)
-                + f"\n\n[{compare}](https://github.com/{law.repo}/compare/{last}...{tag})"
-            )
-        else:
-            notes = law.references(proposal.description).strip()
-        releases.append((proposal.release, tag, notes))
-        changes, last = [], tag
+            changes.append(proposal)
+        if proposal.release:
+            tag = proposal.tags[0]
+            notes = law.render("release.md", proposal=proposal, changes=changes, previous=previous, tag=tag)
+            releases.append((proposal.release, tag, notes))
+            changes, previous = [], tag
     return releases
 
 
@@ -164,10 +145,10 @@ def publish(law, result):
             done = github.repository("GET", f"issues/{proposal.number}/comments?per_page=100")
             for comment in render_reviews(law, proposal)[len(done):]:
                 change("POST", f"issues/{proposal.number}/comments", {"body": comment})
-            if proposal.integrated and not pull.get("merged_at"):
+            if proposal.state == "merged" and not pull.get("merged_at"):
                 # Moving main to the same commit marks the pull request as merged.
                 push(f"{result.commits[proposal.id]}:refs/heads/main")
-            elif proposal.outcome == "rejected" and pull["state"] == "open":
+            elif proposal.state == "closed" and pull["state"] == "open":
                 github.repository("PATCH", f"pulls/{proposal.number}", {"state": "closed"})
         waiting.clear()
 
@@ -181,16 +162,17 @@ def publish(law, result):
             resolve()
         if proposal.number not in pulls:
             push(f"{result.commits[proposal.id]}:refs/heads/{proposal.branch}")
+            title = render_title(law, proposal)
             pull = change("POST", "pulls", {
-                "title": proposal.pr_title,
+                "title": title,
                 "head": proposal.branch,
                 "base": "main",
                 "body": render_body(law, proposal),
-                "draft": proposal.outcome == "pending",
+                "draft": proposal.state == "draft",
             })
             require(pull["number"] == proposal.number, f"{proposal.id} got number {pull['number']}")
             pulls[proposal.number] = pull
-            print(f"#{proposal.number} {proposal.pr_title}", flush=True)
+            print(f"#{proposal.number} {title}", flush=True)
         details = {"labels": proposal.labels}
         if proposal.milestone:
             details["milestone"] = milestones[proposal.milestone]

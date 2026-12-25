@@ -1,11 +1,8 @@
 title: 'Acto 15: deroga el artículo 331'
 subject: derogar los procedimientos de reforma constitucional
-via: dictadura
-outcome: imposed
-ratification: ninguna
-voted: 1984-05-23
+procedure: dictadura
+state: merged
 author: Poder Ejecutivo
-committer: Poder Ejecutivo
 milestone: Dictadura 1973–1985
 sources:
   - https://www.impo.com.uy/bases/decreto-constitucional/15-1984
@@ -14,7 +11,5 @@ delete:
   - CONTRIBUTING.md
 
 reviews:
-  - by: ''
-    verdict: unreviewed
-    text: |
-      - Dictado: 1984-05-23
+  - type: decreto
+    fecha: 1984-05-23

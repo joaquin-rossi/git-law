@@ -7,7 +7,7 @@ import tempfile
 from dataclasses import dataclass
 from pathlib import Path
 
-from .law import load, require, slug
+from .law import load, require
 
 EPOCH_YEAR = 1970  # Git hosts reject earlier dates.
 
@@ -69,27 +69,12 @@ def check_revert(proposal, tree, trees, parents):
 
 
 def message(law, proposal, commits):
-    text = law.text
-    via = proposal.via or text["root_via"]
-    scope = proposal.id if proposal.via else proposal.id[:4]
-    parts = [f"{via}({scope}): {proposal.subject}"]
-    reverted = [text["reverts"].format(sha=commits[id]) for id in proposal.reverts]
-    reverted += [text["partially_reverts"].format(sha=commits[id]) for id in proposal.partially_reverts]
-    if reverted:
-        parts.append("\n".join(reverted))
-    trailers = [
-        (text["trailer_via"], proposal.via),
-        (text["trailer_ratification"], proposal.ratification),
-        (text["trailer_outcome"], text[proposal.outcome]),
-        (text["trailer_voted"], proposal.voted),
-        (text["trailer_in_force"], proposal.in_force),
-        (text["trailer_yes_share"], proposal.yes_share and f"{proposal.yes_share}%"),
-        (text["trailer_author"], proposal.author),
-        *((text["trailer_source"], source) for source in proposal.sources),
-        *(("Co-authored-by", f"{name} <{slug(name)}@{law.email_domain}>") for name in proposal.coauthors),
-    ]
-    parts.append("\n".join(f"{key}: {value}" for key, value in trailers if value))
-    return "\n\n".join(parts) + "\n"
+    return law.render(
+        "commit.txt",
+        proposal=proposal,
+        coauthors=[{"name": name, "email": law.email(name)} for name in proposal.coauthors],
+        commits=commits,
+    ) + "\n"
 
 
 def signature(law, proposal, tick):
@@ -102,10 +87,10 @@ def signature(law, proposal, tick):
         committed = f"{proposal.in_force or proposal.date}T12:00:00{law.utc_offset}"
     return {
         "GIT_AUTHOR_NAME": author,
-        "GIT_AUTHOR_EMAIL": f"{slug(author)}@{law.email_domain}",
+        "GIT_AUTHOR_EMAIL": law.email(author),
         "GIT_AUTHOR_DATE": authored,
         "GIT_COMMITTER_NAME": committer,
-        "GIT_COMMITTER_EMAIL": f"{slug(committer)}@{law.email_domain}",
+        "GIT_COMMITTER_EMAIL": law.email(committer),
         "GIT_COMMITTER_DATE": committed,
     }
 
@@ -161,7 +146,7 @@ def build(law, path):
             git("update-ref", f"refs/heads/{proposal.branch}", commits[id])
         for tag in proposal.tags:
             git("tag", tag, commits[id])
-        if proposal.integrated:
+        if proposal.state == "merged":
             previous = id
 
     git("update-ref", "refs/heads/main", commits[previous])

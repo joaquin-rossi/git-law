@@ -1,16 +1,12 @@
 title: Reforma naranja
 subject: volver a la Presidencia y crear las leyes de urgencia
-via: asamblea
-outcome: approved
-ratification: plebiscito
-voted: 1966-11-27
+procedure: asamblea
+state: merged
 in_force: 1967-02-15
-yes_share: '63.9'
 author: Asamblea General
 coauthors:
   - Partido Colorado
   - Partido Nacional
-committer: Cuerpo Electoral
 milestone: Plebiscito del 1966-11-27
 tags:
   - v1967
@@ -68,25 +64,20 @@ delete:
   - constitucion/disposiciones-transitorias/disp-nn.md
 
 reviews:
-  - by: Asamblea General
-    verdict: approved
-    text: |
-      1966-08-24. No se encontró el recuento de votos.
-  - by: Cuerpo Electoral
-    verdict: approved
-    text: |
-      Plebiscito del 1966-11-27.
-
-      | | Cantidad | Porcentaje |
-      |---|---:|---:|
-      | Habilitados | 1.658.368 |  |
-      | Votantes | 1.231.762 | 74,3 % |
-      | Sí | 786.887 | 63,9 % |
-
-      Solo había papeleta por sí. No ponerla contaba como voto en contra.
-
+  - type: votacion
+    organo: Asamblea General
+    fecha: 1966-08-24
+    notas: No se encontró el recuento de votos.
+  - type: plebiscito
+    fecha: 1966-11-27
+    habilitados: 1658368
+    votantes: 1231762
+    votos_si: 786887
+    solo_papeleta_si: true
+    fuente:
+      nombre: sudd.ch
+      url: https://www.sudd.ch/event.php?lang=en&id=uy011966
+    notas: |
       sudd.ch imprime 64,89 %, pero sus propias cifras dan 63,9 %. O. Fuentes da 786.987 votos por sí.
 
       - Vigencia: 1967-02-15
-
-      Fuente: [sudd.ch](https://www.sudd.ch/event.php?lang=en&id=uy011966)

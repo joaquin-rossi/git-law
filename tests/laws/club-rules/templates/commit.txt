@@ -1,0 +1,8 @@
+{{ proposal.title }}
+
+{% if "room" in proposal.values %}
+Room: {{ proposal.values.room }}
+{% endif %}
+{% for coauthor in coauthors %}
+Co-authored-by: {{ coauthor.name }} <{{ coauthor.email }}>
+{% endfor %}

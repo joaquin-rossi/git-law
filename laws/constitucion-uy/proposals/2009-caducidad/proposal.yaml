@@ -1,10 +1,7 @@
 title: Anulación de la Ley de Caducidad
 subject: anular la Ley de Caducidad
-via: iniciativa-popular
-outcome: rejected
-ratification: plebiscito
-voted: 2009-10-25
-yes_share: '48.0'
+procedure: iniciativa-popular
+state: closed
 author: Coordinadora Nacional por la Nulidad de la Ley de Caducidad
 coauthors:
   - PIT-CNT
@@ -14,17 +11,12 @@ sources:
   - https://www.sudd.ch/event.php?lang=en&id=uy022009
 
 reviews:
-  - by: Cuerpo Electoral
-    verdict: rejected
-    text: |
-      Plebiscito del 2009-10-25.
-
-      | | Cantidad | Porcentaje |
-      |---|---:|---:|
-      | Habilitados | 2.563.250 |  |
-      | Votantes | 2.304.686 | 89,9 % |
-      | Sí | 1.105.768 | 48,0 % |
-
-      Solo había papeleta por sí. No ponerla contaba como voto en contra.
-
-      Fuente: [sudd.ch](https://www.sudd.ch/event.php?lang=en&id=uy022009)
+  - type: plebiscito
+    fecha: 2009-10-25
+    habilitados: 2563250
+    votantes: 2304686
+    votos_si: 1105768
+    solo_papeleta_si: true
+    fuente:
+      nombre: sudd.ch
+      url: https://www.sudd.ch/event.php?lang=en&id=uy022009

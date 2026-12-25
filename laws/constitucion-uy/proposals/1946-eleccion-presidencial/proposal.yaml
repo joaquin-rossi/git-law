@@ -1,10 +1,7 @@
 title: Elección presidencial separada
 subject: proponer la elección presidencial en hoja separada
-via: legisladores
-outcome: rejected
-ratification: plebiscito
-voted: 1946-11-24
-yes_share: '37.7'
+procedure: legisladores
+state: closed
 author: Herrerismo
 base: 1942-constitucion
 milestone: Plebiscito del 1946-11-24
@@ -15,17 +12,12 @@ sources:
   - https://www.sudd.ch/event.php?lang=en&id=uy011946
 
 reviews:
-  - by: Cuerpo Electoral
-    verdict: rejected
-    text: |
-      Plebiscito del 1946-11-24.
-
-      | | Cantidad | Porcentaje |
-      |---|---:|---:|
-      | Habilitados | 993.892 |  |
-      | Votantes | 670.229 | 67,4 % |
-      | Sí | 252.353 | 37,7 % |
-
-      Solo había papeleta por sí. No ponerla contaba como voto en contra.
-
-      Fuente: [sudd.ch](https://www.sudd.ch/event.php?lang=en&id=uy011946)
+  - type: plebiscito
+    fecha: 1946-11-24
+    habilitados: 993892
+    votantes: 670229
+    votos_si: 252353
+    solo_papeleta_si: true
+    fuente:
+      nombre: sudd.ch
+      url: https://www.sudd.ch/event.php?lang=en&id=uy011946

@@ -27,20 +27,53 @@ Turns the history of a law into a git repository.
 ```
 gitlaw/                  the engine, which knows nothing about any country
 laws/<name>/
-  law.yaml               order of the proposals, milestones, labels, wording
+  law.yaml               procedures, kinds of review, order, milestones, labels
+  templates/             commit messages, pull requests, reviews and releases
   README.md              README of the generated repository
   proposals/<id>/
-    proposal.yaml        authors, dates, votes, sources
+    proposal.yaml        authors, dates, reviews, sources
     description.md       body of the pull request
     files/               the files the proposal adds or changes
 ```
 
-Descriptions and reviews can link to another proposal with `{pr:<id>}`.
+Each law declares its own rules in `law.yaml`: how it can change, who votes, and
+the values that each vote has. A proposal only fills in those values:
+
+```yaml
+# law.yaml
+procedures:
+  motion:
+    required: [room]
+    reviews: [assembly]
+reviews:
+  assembly:
+    by: Assembly
+    date_field: date
+    required: [date, votes_for, votes_against]
+```
+
+```yaml
+# proposals/2003-fees/proposal.yaml
+procedure: motion
+values:
+  room: Library
+reviews:
+  - type: assembly
+    date: 2003-05-06
+    votes_for: 600
+    votes_against: 300
+```
+
+The [Jinja](https://jinja.palletsprojects.com) templates turn the values into
+text, in any language. [`tests/laws/club-rules`](tests/laws/club-rules) is a
+small complete example.
+
+Descriptions and templates can link to another proposal with `{pr:<id>}`.
 Dates are always `YYYY-MM-DD`, except inside quoted text.
 
 ## Use
 
-Needs Python 3.11, git and PyYAML. Publishing also needs the
+Needs Python 3.11 and git. Publishing also needs the
 [GitHub CLI](https://cli.github.com).
 
 ```sh

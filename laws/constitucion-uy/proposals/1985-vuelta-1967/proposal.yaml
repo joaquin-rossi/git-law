@@ -1,12 +1,9 @@
 title: Vuelve la Constitución de 1967
 subject: revertir los actos y volver a la Constitución de 1967
-via: dictadura
-outcome: imposed
-ratification: ninguna
-voted: 1985-03-01
+procedure: dictadura
+state: merged
 in_force: 1985-03-01
 author: Poder Ejecutivo
-committer: Poder Ejecutivo
 milestone: Dictadura 1973–1985
 labels:
   - por-verificar
@@ -35,8 +32,8 @@ reverts:
   - 1984-acto-18
 
 reviews:
-  - by: ''
-    verdict: unreviewed
-    text: |
+  - type: decreto
+    fecha: 1985-03-01
+    notas: |
       - Parlamento electo: 1985-02-15
       - Vigencia: 1985-03-01

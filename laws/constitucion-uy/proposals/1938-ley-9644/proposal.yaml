@@ -1,33 +1,24 @@
 title: Ley 9.644
 subject: permitir varios candidatos a Presidente por lema
-via: ley-constitucional
-outcome: approved
-ratification: plebiscito
-voted: 1938-03-27
-yes_share: '93.5'
+procedure: ley-constitucional
+state: merged
 author: Asamblea General
-committer: Cuerpo Electoral
 milestone: Plebiscito del 1938-03-27
 sources:
   - https://web.archive.org/web/20110210121425/http://www.parlamento.gub.uy/constituciones/Const938.htm
   - https://www.sudd.ch/event.php?lang=en&id=uy011938
 
 reviews:
-  - by: Asamblea General
-    verdict: approved
-    text: |
-      Dos tercios de cada cámara, el 1936-12-30. No se encontró el recuento de votos.
-  - by: Cuerpo Electoral
-    verdict: approved
-    text: |
-      Plebiscito del 1938-03-27.
-
-      | | Cantidad | Porcentaje |
-      |---|---:|---:|
-      | Habilitados | 636.171 |  |
-      | Sí | 333.802 | 93,5 % |
-      | No | 23.385 | 6,5 % |
-
-      - No se encontró la fecha exacta de vigencia.
-
-      Fuente: [sudd.ch](https://www.sudd.ch/event.php?lang=en&id=uy011938)
+  - type: votacion
+    organo: Asamblea General
+    fecha: 1936-12-30
+    notas: Dos tercios de cada cámara. No se encontró el recuento de votos.
+  - type: plebiscito
+    fecha: 1938-03-27
+    habilitados: 636171
+    votos_si: 333802
+    votos_no: 23385
+    fuente:
+      nombre: sudd.ch
+      url: https://www.sudd.ch/event.php?lang=en&id=uy011938
+    notas: '- No se encontró la fecha exacta de vigencia.'

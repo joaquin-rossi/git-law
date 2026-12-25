@@ -1,10 +1,7 @@
 title: Reforma de agosto de 1994
 subject: proponer el voto cruzado nacional y departamental
-via: ley-constitucional
-outcome: rejected
-ratification: plebiscito
-voted: 1994-08-28
-yes_share: '28.5'
+procedure: ley-constitucional
+state: closed
 author: Asamblea General
 base: 1989-jubilaciones
 milestone: Plebiscito del 1994-08-28
@@ -14,26 +11,25 @@ sources:
   - https://www.sudd.ch/event.php?lang=en&id=uy011994
 
 reviews:
-  - by: Cámara de Representantes
-    verdict: approved
-    text: |
-      1994-05-11: 62 votos a favor en 99.
-  - by: Cámara de Senadores
-    verdict: approved
-    text: |
-      1994-06-08: 22 votos a favor en 30.
-  - by: Cuerpo Electoral
-    verdict: rejected
-    text: |
-      Plebiscito del 1994-08-28.
-
-      | | Cantidad | Porcentaje |
-      |---|---:|---:|
-      | Habilitados | 2.278.375 |  |
-      | Votantes | 1.964.771 | 86,2 % |
-      | Sí | 559.321 | 28,5 % |
-      | No | 1.240.059 | 63,1 % |
-
-      El porcentaje es sobre votos emitidos.
-
-      Fuente: [sudd.ch](https://www.sudd.ch/event.php?lang=en&id=uy011994)
+  - type: votacion
+    organo: Cámara de Representantes
+    fecha: 1994-05-11
+    miembros: 99
+    votos_si: 62
+  - type: votacion
+    organo: Cámara de Senadores
+    fecha: 1994-06-08
+    miembros: 30
+    votos_si: 22
+  - type: plebiscito
+    fecha: 1994-08-28
+    habilitados: 2278375
+    votantes: 1964771
+    votos_si: 559321
+    votos_no: 1240059
+    en_blanco: 29530
+    anulados: 25150
+    observados: 110711
+    fuente:
+      nombre: sudd.ch
+      url: https://www.sudd.ch/event.php?lang=en&id=uy011994

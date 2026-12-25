@@ -1,10 +1,7 @@
 title: Vivir sin miedo
 subject: habilitar reclusión permanente y Guardia Nacional
-via: iniciativa-popular
-outcome: rejected
-ratification: plebiscito
-voted: 2019-10-27
-yes_share: '46.8'
+procedure: iniciativa-popular
+state: closed
 author: Alianza Nacional
 base: 2004-agua
 milestone: Plebiscito del 2019-10-27
@@ -12,17 +9,12 @@ sources:
   - https://www.sudd.ch/event.php?lang=en&id=uy012019
 
 reviews:
-  - by: Cuerpo Electoral
-    verdict: rejected
-    text: |
-      Plebiscito del 2019-10-27.
-
-      | | Cantidad | Porcentaje |
-      |---|---:|---:|
-      | Habilitados | 2.699.463 |  |
-      | Votantes | 2.433.364 | 90,1 % |
-      | Sí | 1.139.433 | 46,8 % |
-
-      Solo había papeleta por sí. No ponerla contaba como voto en contra.
-
-      Fuente: [sudd.ch](https://www.sudd.ch/event.php?lang=en&id=uy012019)
+  - type: plebiscito
+    fecha: 2019-10-27
+    habilitados: 2699463
+    votantes: 2433364
+    votos_si: 1139433
+    solo_papeleta_si: true
+    fuente:
+      nombre: sudd.ch
+      url: https://www.sudd.ch/event.php?lang=en&id=uy012019

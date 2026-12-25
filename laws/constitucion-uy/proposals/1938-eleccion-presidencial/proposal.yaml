@@ -1,12 +1,8 @@
 title: Candidato único por lema
 subject: limitar a un candidato a Presidente por lema
-via: legisladores
-outcome: approved
-ratification: plebiscito
-voted: 1938-03-27
-yes_share: '98.0'
+procedure: legisladores
+state: merged
 author: Dos quintos de la Asamblea General
-committer: Cuerpo Electoral
 milestone: Plebiscito del 1938-03-27
 tags:
   - v1938
@@ -15,17 +11,12 @@ sources:
   - https://web.archive.org/web/20110210121425/http://www.parlamento.gub.uy/constituciones/Const938.htm
 
 reviews:
-  - by: Cuerpo Electoral
-    verdict: approved
-    text: |
-      Plebiscito del 1938-03-27.
-
-      | | Cantidad | Porcentaje |
-      |---|---:|---:|
-      | Habilitados | 636.171 |  |
-      | Sí | 333.802 | 98,0 % |
-      | No | 6.847 | 2,0 % |
-
-      Necesitaba la mayoría de los habilitados y llegó al 52,5 %. El trailer `Votos-si` se calcula sobre votos por sí y por no. En 1941 la Corte Electoral anuló las reglas de elección presidencial de las dos reformas de 1938.
-
-      Fuente: [sudd.ch](https://www.sudd.ch/event.php?lang=en&id=uy021938)
+  - type: plebiscito
+    fecha: 1938-03-27
+    habilitados: 636171
+    votos_si: 333802
+    votos_no: 6847
+    fuente:
+      nombre: sudd.ch
+      url: https://www.sudd.ch/event.php?lang=en&id=uy021938
+    notas: Necesitaba la mayoría de los habilitados y llegó al 52,5 %. El trailer `Votos-si` se calcula sobre votos por sí y por no. En 1941 la Corte Electoral anuló las reglas de elección presidencial de las dos reformas de 1938.

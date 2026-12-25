@@ -1,17 +1,12 @@
 title: 'Acto 6: interviene la Corte Electoral'
 subject: intervenir la Corte Electoral
-via: dictadura
-outcome: imposed
-ratification: ninguna
-voted: 1977-01-19
+procedure: dictadura
+state: merged
 author: Poder Ejecutivo
-committer: Poder Ejecutivo
 milestone: Dictadura 1973–1985
 sources:
   - https://www.impo.com.uy/bases/decreto-constitucional/6-1977
 
 reviews:
-  - by: ''
-    verdict: unreviewed
-    text: |
-      - Dictado: 1977-01-19
+  - type: decreto
+    fecha: 1977-01-19

@@ -1,10 +1,7 @@
 title: Reforma rosada
 subject: proponer volver a la Presidencia, con leyes de urgencia
-via: iniciativa-popular
-outcome: rejected
-ratification: plebiscito
-voted: 1966-11-27
-yes_share: '0.1'
+procedure: iniciativa-popular
+state: closed
 author: Partido Colorado
 base: 1951-colegiado
 milestone: Plebiscito del 1966-11-27
@@ -15,17 +12,12 @@ sources:
 superseded_by: 1966-naranja
 
 reviews:
-  - by: Cuerpo Electoral
-    verdict: rejected
-    text: |
-      Plebiscito del 1966-11-27.
-
-      | | Cantidad | Porcentaje |
-      |---|---:|---:|
-      | Habilitados | 1.658.368 |  |
-      | Votantes | 1.231.762 | 74,3 % |
-      | Sí | 1.120 | 0,1 % |
-
-      Solo había papeleta por sí. No ponerla contaba como voto en contra.
-
-      Fuente: [sudd.ch](https://www.sudd.ch/event.php?lang=en&id=uy011966)
+  - type: plebiscito
+    fecha: 1966-11-27
+    habilitados: 1658368
+    votantes: 1231762
+    votos_si: 1120
+    solo_papeleta_si: true
+    fuente:
+      nombre: sudd.ch
+      url: https://www.sudd.ch/event.php?lang=en&id=uy011966

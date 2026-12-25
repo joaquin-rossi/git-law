@@ -1,10 +1,7 @@
 title: Baja de la edad de imputabilidad
 subject: bajar la edad de imputabilidad a dieciséis años
-via: iniciativa-popular
-outcome: rejected
-ratification: plebiscito
-voted: 2014-10-26
-yes_share: '46.8'
+procedure: iniciativa-popular
+state: closed
 author: Pedro Bordaberry
 base: 2004-agua
 milestone: Plebiscito del 2014-10-26
@@ -13,17 +10,12 @@ sources:
   - https://web.archive.org/web/2015id_/http://www.corteelectoral.gub.uy/nacionales2014/proclamacion/ACTA9414PLEBISCITO.pdf
 
 reviews:
-  - by: Cuerpo Electoral
-    verdict: rejected
-    text: |
-      Plebiscito del 2014-10-26.
-
-      | | Cantidad | Porcentaje |
-      |---|---:|---:|
-      | Habilitados | 2.620.235 |  |
-      | Votantes | 2.372.117 | 90,5 % |
-      | Sí | 1.110.283 | 46,8 % |
-
-      Solo había papeleta por sí. No ponerla contaba como voto en contra.
-
-      Fuente: [sudd.ch](https://www.sudd.ch/event.php?lang=en&id=uy012014)
+  - type: plebiscito
+    fecha: 2014-10-26
+    habilitados: 2620235
+    votantes: 2372117
+    votos_si: 1110283
+    solo_papeleta_si: true
+    fuente:
+      nombre: sudd.ch
+      url: https://www.sudd.ch/event.php?lang=en&id=uy012014

@@ -1,9 +1,7 @@
 title: La Corte anula las reglas de elección de 1938
 subject: revertir las reglas de elección presidencial de 1938
-via: corte-electoral
-outcome: imposed
-ratification: ninguna
-voted: 1941-04-16
+procedure: corte-electoral
+state: merged
 author: Corte Electoral
 labels:
   - por-verificar
@@ -19,9 +17,7 @@ partially_reverts:
   - 1938-eleccion-presidencial
 
 reviews:
-  - by: Corte Electoral
-    verdict: imposed
-    text: |
-      Resuelto por cuatro votos contra tres. Sin plebiscito.
-
-      - Resolución: 1941-04-16
+  - type: resolucion
+    fecha: 1941-04-16
+    votos_si: 4
+    votos_no: 3

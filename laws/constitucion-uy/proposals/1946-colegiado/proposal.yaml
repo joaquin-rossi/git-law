@@ -1,10 +1,7 @@
 title: Ejecutivo colegiado
 subject: proponer un Ejecutivo colegiado
-via: legisladores
-outcome: rejected
-ratification: plebiscito
-voted: 1946-11-24
-yes_share: '43.1'
+procedure: legisladores
+state: closed
 author: Batllismo
 coauthors:
   - Partido Nacional Independiente
@@ -16,17 +13,12 @@ sources:
   - https://www.sudd.ch/event.php?lang=en&id=uy011946
 
 reviews:
-  - by: Cuerpo Electoral
-    verdict: rejected
-    text: |
-      Plebiscito del 1946-11-24.
-
-      | | Cantidad | Porcentaje |
-      |---|---:|---:|
-      | Habilitados | 993.892 |  |
-      | Votantes | 670.229 | 67,4 % |
-      | Sí | 289.101 | 43,1 % |
-
-      Solo había papeleta por sí. No ponerla contaba como voto en contra.
-
-      Fuente: [sudd.ch](https://www.sudd.ch/event.php?lang=en&id=uy011946)
+  - type: plebiscito
+    fecha: 1946-11-24
+    habilitados: 993892
+    votantes: 670229
+    votos_si: 289101
+    solo_papeleta_si: true
+    fuente:
+      nombre: sudd.ch
+      url: https://www.sudd.ch/event.php?lang=en&id=uy011946

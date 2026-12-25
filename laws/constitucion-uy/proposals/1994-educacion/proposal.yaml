@@ -1,10 +1,7 @@
 title: 27 % del presupuesto para educación
 subject: proponer el 27 % del presupuesto para educación
-via: iniciativa-popular
-outcome: rejected
-ratification: plebiscito
-voted: 1994-11-27
-yes_share: '32.6'
+procedure: iniciativa-popular
+state: closed
 author: Sindicatos de la educación
 coauthors:
   - PIT-CNT
@@ -16,17 +13,12 @@ sources:
   - https://www.sudd.ch/event.php?lang=en&id=uy031994
 
 reviews:
-  - by: Cuerpo Electoral
-    verdict: rejected
-    text: |
-      Plebiscito del 1994-11-27.
-
-      | | Cantidad | Porcentaje |
-      |---|---:|---:|
-      | Habilitados | 2.328.478 |  |
-      | Votantes | 2.130.618 | 91,5 % |
-      | Sí | 694.351 | 32,6 % |
-
-      Solo había papeleta por sí. No ponerla contaba como voto en contra.
-
-      Fuente: [sudd.ch](https://www.sudd.ch/event.php?lang=en&id=uy031994)
+  - type: plebiscito
+    fecha: 1994-11-27
+    habilitados: 2328478
+    votantes: 2130618
+    votos_si: 694351
+    solo_papeleta_si: true
+    fuente:
+      nombre: sudd.ch
+      url: https://www.sudd.ch/event.php?lang=en&id=uy031994

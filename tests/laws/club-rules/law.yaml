@@ -1,0 +1,34 @@
+# An invented law: no referendums, and nothing in common with a constitution.
+repo: example/club-rules
+description: The rules of an invented chess club
+email_domain: club.invalid
+utc_offset: '+00:00'
+order: [2001-rules, 2003-fees, 2005-merge, 2006-fees-again]
+milestones:
+  close: [Meeting of 2003]
+  open: []
+labels: {}
+numbers:
+  thousands: ','
+  decimal: .
+
+procedures:
+  motion:
+    required: [room]
+    reviews: [board, assembly]
+  decree:
+    reviews: [decree]
+
+reviews:
+  board:
+    by: Board
+    date_field: date
+    required: [date, advice]
+  assembly:
+    by: Assembly
+    date_field: date
+    required: [date, members, votes_for, votes_against]
+  decree:
+    by_field: officer
+    date_field: date
+    required: [date, officer]

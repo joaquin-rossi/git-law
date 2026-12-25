@@ -1,0 +1,14 @@
+title: Stop charging fees
+subject: stop charging fees
+procedure: decree
+state: merged
+author: President
+delete: [fees.md]
+reverts: [2003-fees]
+tags: [v2]
+release: Rules without fees
+
+reviews:
+  - type: decree
+    date: 2006-01-01
+    officer: President

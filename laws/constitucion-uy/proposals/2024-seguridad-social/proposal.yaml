@@ -1,10 +1,7 @@
 title: Reforma de la seguridad social
 subject: prohibir las AFAP y fijar la jubilación a los sesenta
-via: iniciativa-popular
-outcome: rejected
-ratification: plebiscito
-voted: 2024-10-27
-yes_share: '38.8'
+procedure: iniciativa-popular
+state: closed
 author: PIT-CNT
 base: 2004-agua
 milestone: Plebiscito del 2024-10-27
@@ -12,19 +9,13 @@ sources:
   - https://www.sudd.ch/event.php?lang=en&id=uy022024
 
 reviews:
-  - by: Cuerpo Electoral
-    verdict: rejected
-    text: |
-      Plebiscito del 2024-10-27.
-
-      | | Cantidad | Porcentaje |
-      |---|---:|---:|
-      | Habilitados | 2.726.777 |  |
-      | Votantes | 2.443.801 | 89,6 % |
-      | Sí | 947.381 | 38,8 % |
-
-      Solo había papeleta por sí. No ponerla contaba como voto en contra.
-
-      Resultado final: Acta 10.741 de la Corte Electoral.
-
-      Fuente: [sudd.ch](https://www.sudd.ch/event.php?lang=en&id=uy022024)
+  - type: plebiscito
+    fecha: 2024-10-27
+    habilitados: 2726777
+    votantes: 2443801
+    votos_si: 947381
+    solo_papeleta_si: true
+    fuente:
+      nombre: sudd.ch
+      url: https://www.sudd.ch/event.php?lang=en&id=uy022024
+    notas: 'Resultado final: Acta 10.741 de la Corte Electoral.'

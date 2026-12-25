@@ -1,16 +1,12 @@
 title: Constitución de 1934
 subject: eliminar el Consejo de Administración y repartir el Senado
-via: convencion
-outcome: approved
-ratification: plebiscito
-voted: 1934-04-19
+procedure: convencion
+state: merged
 in_force: 1934-05-18
-yes_share: '95.6'
 author: Convención Nacional Constituyente
 coauthors:
   - Terrismo
   - Herrerismo
-committer: Cuerpo Electoral
 milestone: Plebiscito del 1934-04-19
 tags:
   - v1934
@@ -20,17 +16,12 @@ sources:
 tree: replace
 
 reviews:
-  - by: Cuerpo Electoral
-    verdict: approved
-    text: |
-      Plebiscito del 1934-04-19.
-
-      | | Cantidad | Porcentaje |
-      |---|---:|---:|
-      | Habilitados | 422.865 |  |
-      | Sí | 222.145 | 95,6 % |
-      | No | 10.124 | 4,4 % |
-
-      - Vigencia: 1934-05-18
-
-      Fuente: [sudd.ch](https://www.sudd.ch/event.php?lang=en&id=uy011934)
+  - type: plebiscito
+    fecha: 1934-04-19
+    habilitados: 422865
+    votos_si: 222145
+    votos_no: 10124
+    fuente:
+      nombre: sudd.ch
+      url: https://www.sudd.ch/event.php?lang=en&id=uy011934
+    notas: '- Vigencia: 1934-05-18'

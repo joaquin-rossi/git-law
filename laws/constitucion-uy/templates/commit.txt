@@ -1,0 +1,40 @@
+{% set plebiscito = proposal.reviews | selectattr("type", "equalto", "plebiscito") | first | default(none) %}
+{% set directa = proposal.reviews and proposal.reviews[-1].type in ("decreto", "resolucion") %}
+{% if proposal.procedure %}
+{{ proposal.procedure }}({{ proposal.id }}): {{ proposal.subject }}
+{% else %}
+inicial(1830): {{ proposal.subject }}
+{% endif %}
+
+{% if proposal.reverts or proposal.partially_reverts %}
+{% for id in proposal.reverts %}
+Revierte el commit {{ commits[id] }}.
+{% endfor %}
+{% for id in proposal.partially_reverts %}
+Revierte en parte el commit {{ commits[id] }}.
+{% endfor %}
+
+{% endif %}
+{% if proposal.procedure %}
+Via: {{ proposal.procedure }}
+{% endif %}
+{% if proposal.state != "draft" %}
+Ratificacion: {{ "plebiscito" if plebiscito else "ninguna" }}
+{% endif %}
+Resultado: {{ {"draft": "pendiente", "closed": "rechazada"}.get(proposal.state) or ("impuesta" if directa else "aprobada") }}
+{% if proposal.decided %}
+Votada: {{ proposal.decided }}
+{% endif %}
+{% if proposal.in_force %}
+Vigencia: {{ proposal.in_force }}
+{% endif %}
+{% if plebiscito %}
+Votos-si: {{ plebiscito.votos_si | percent(plebiscito.votantes or plebiscito.votos_si + plebiscito.votos_no, ".") }}%
+{% endif %}
+Impulsor: {{ proposal.author }}
+{% for source in proposal.sources %}
+Fuente: {{ source }}
+{% endfor %}
+{% for coauthor in coauthors %}
+Co-authored-by: {{ coauthor.name }} <{{ coauthor.email }}>
+{% endfor %}
