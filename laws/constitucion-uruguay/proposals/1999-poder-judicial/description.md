@@ -9,7 +9,7 @@ Se votó junto con las elecciones y con {pr:1999-directores}.
 
 ## Impulsores
 
-El sindicato de funcionarios judiciales y gremios profesionales. La presentaron legisladores.
+El sindicato de funcionarios judiciales y gremios profesionales. La presentaron 12 senadores y 41 diputados, de 130 legisladores. Hacían falta 52.
 
 ## Fuentes
 

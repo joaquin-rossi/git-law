@@ -13,10 +13,6 @@ Se votó junto con otra propuesta, {pr:1946-eleccion-presidencial}. Se podía vo
 
 Batllismo (Partido Colorado) y Partido Nacional Independiente.
 
-## Fechas
-
-- Presentada: 1946-05-23
-
 ## Fuentes
 
 - [sudd.ch: resultado y antecedentes](https://www.sudd.ch/event.php?lang=en&id=uy011946)

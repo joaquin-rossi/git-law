@@ -10,10 +10,6 @@ Se votó junto con las elecciones y con {pr:2009-caducidad}.
 
 Frente Amplio.
 
-## Fechas
-
-- Presentada: 2009-04-01
-
 ## Fuentes
 
 - [Texto y resultado: sudd.ch](https://www.sudd.ch/event.php?lang=en&id=uy012009)

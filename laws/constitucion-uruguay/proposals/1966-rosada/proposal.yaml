@@ -12,6 +12,13 @@ sources:
 superseded_by: 1966-naranja
 
 reviews:
+  - type: firmas
+    date: 1966-05-24
+    notas: |
+      Unas 500.000 firmas según [Wikipedia](https://es.wikipedia.org/wiki/Plebiscito_constitucional_de_Uruguay_de_1966) y unas 600.000 según F. Ratto Trabucco, *La experiencia constitucional del gobierno directorial o colegiado en Uruguay*. Hacía falta el diez por ciento de los inscriptos.
+    fuente:
+      nombre: sudd.ch
+      url: https://www.sudd.ch/event.php?lang=en&id=uy011966
   - type: plebiscito
     date: 1966-11-27
     habilitados: 1658368

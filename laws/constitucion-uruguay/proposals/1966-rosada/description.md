@@ -16,10 +16,6 @@ Se votó junto con otras tres: gris, amarilla, rosada y naranja llevan el nombre
 
 Partido Colorado.
 
-## Fechas
-
-- Presentada: 1966-05-24
-
 ## Fuentes
 
 - [sudd.ch: resultado y antecedentes](https://www.sudd.ch/event.php?lang=en&id=uy011966)

@@ -16,10 +16,6 @@ Toca los artículos 149 y 240, igual que {pr:1938-ley-9644}, y dice lo contrario
 
 Legisladores, por el procedimiento de dos quintos.
 
-## Fechas
-
-- Presentada: 1938-02-24
-
 ## Fuentes
 
 - [Texto: Parlamento del Uruguay, copia en Internet Archive](https://web.archive.org/web/20110210121425/http://www.parlamento.gub.uy/constituciones/Const938.htm)

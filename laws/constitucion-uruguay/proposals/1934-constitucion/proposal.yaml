@@ -16,6 +16,13 @@ sources:
 tree: replace
 
 reviews:
+  - type: votacion
+    by: Convención Nacional Constituyente
+    date: 1934-03-24
+    notas: No se encontró el recuento de votos. La fuente dice 1933 por errata.
+    fuente:
+      nombre: H. Gros Espiell y E. Esteva Gallicchio, UNAM
+      url: https://web.archive.org/web/2020id_/https://archivos.juridicas.unam.mx/www/bjv/libros/4/1739/10.pdf
   - type: plebiscito
     date: 1934-04-19
     habilitados: 422865

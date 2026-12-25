@@ -13,10 +13,6 @@ Se votó junto con las elecciones.
 
 Alianza Nacional (Partido Nacional).
 
-## Fechas
-
-- Firmas entregadas: 2019-02-25
-
 ## Fuentes
 
 - [Texto y resultado: sudd.ch](https://www.sudd.ch/event.php?lang=en&id=uy012019)

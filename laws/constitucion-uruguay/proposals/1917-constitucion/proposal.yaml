@@ -16,6 +16,13 @@ sources:
 tree: replace
 
 reviews:
+  - type: votacion
+    by: Convención Nacional Constituyente
+    date: 1917-10-15
+    notas: No se encontró el recuento de votos.
+    fuente:
+      nombre: H. Gros Espiell y E. Esteva Gallicchio, UNAM
+      url: https://web.archive.org/web/2020id_/https://archivos.juridicas.unam.mx/www/bjv/libros/4/1739/8.pdf
   - type: plebiscito
     date: 1917-11-25
     votos_si: 86610

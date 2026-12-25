@@ -17,10 +17,6 @@ Se votó junto con la propuesta de la Unión Cívica, {pr:1958-union-civica}.
 
 Herreristas y ruralistas.
 
-## Fechas
-
-- Presentada: 1958-05-18 o 1958-05-19, según la fuente
-
 ## Fuentes
 
 - [M. de Castro, tesis, Udelar: resume el proyecto, que consultó directamente](https://web.archive.org/web/2024id_/https://www.colibri.udelar.edu.uy/jspui/bitstream/20.500.12008/7306/6/TCP_deCastroMar%C3%ADaMercedes.pdf)

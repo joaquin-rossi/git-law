@@ -9,6 +9,14 @@ sources:
   - https://www.sudd.ch/event.php?lang=en&id=uy012024
 
 reviews:
+  - type: presentacion
+    date: 2023-12-20
+    firmantes: 71
+    exigidos: 52
+    miembros: 130
+    fuente:
+      nombre: sudd.ch
+      url: https://www.sudd.ch/event.php?lang=en&id=uy012024
   - type: plebiscito
     date: 2024-10-27
     habilitados: 2726777

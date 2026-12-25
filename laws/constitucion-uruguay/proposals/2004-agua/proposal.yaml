@@ -11,6 +11,13 @@ sources:
   - https://web.archive.org/web/20101223102233/http://www.parlamento.gub.uy/constituciones/const004.htm
 
 reviews:
+  - type: firmas
+    date: 2003-10
+    entregadas: 282776
+    exigidas: 247141
+    fuente:
+      nombre: sudd.ch
+      url: https://www.sudd.ch/event.php?lang=en&id=uy012004
   - type: plebiscito
     date: 2004-10-31
     habilitados: 2487182

@@ -12,6 +12,14 @@ sources:
   - https://www.sudd.ch/event.php?lang=en&id=uy021971
 
 reviews:
+  - type: presentacion
+    date: 1969-05-30
+    firmantes: 54
+    exigidos: 52
+    miembros: 130
+    fuente:
+      nombre: O. Fuentes, documento de trabajo, Udelar
+      url: https://cienciassociales.edu.uy/wp-content/uploads/2019/08/3_DT-Fuentes-Omar_Configuraciones-causales-en-las-ref.-const.-Uruguay-1917-2017_FINAL.pdf
   - type: plebiscito
     date: 1971-11-28
     habilitados: 1875660

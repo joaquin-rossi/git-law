@@ -12,6 +12,13 @@ sources:
 tree: replace
 
 reviews:
+  - type: votacion
+    by: Consejo de la Nación
+    date: 1980-10-31
+    notas: Lo formaban los consejeros de Estado y los oficiales generales. No se encontró el recuento de votos.
+    fuente:
+      nombre: sudd.ch
+      url: https://www.sudd.ch/event.php?lang=en&id=uy011980
   - type: plebiscito
     date: 1980-11-30
     habilitados: 1944951

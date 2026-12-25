@@ -13,6 +13,12 @@ sources:
   - https://www.sudd.ch/event.php?lang=en&id=uy011962
 
 reviews:
+  - type: firmas
+    date: 1962-05-24
+    notas: Diez por ciento de los inscriptos. No se encontró cuántas firmas se entregaron.
+    fuente:
+      nombre: sudd.ch
+      url: https://www.sudd.ch/event.php?lang=en&id=uy011962
   - type: plebiscito
     date: 1962-11-25
     habilitados: 1526888

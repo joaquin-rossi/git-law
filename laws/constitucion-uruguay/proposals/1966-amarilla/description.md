@@ -22,10 +22,6 @@ Se votó junto con otras tres: gris, amarilla, rosada y naranja llevan el nombre
 
 Movimiento de Trabajadores y Sectores Populares, con el FIDEL.
 
-## Fechas
-
-- Presentada: 1966-05-24
-
 ## Fuentes
 
 - [Texto: *El Popular*, 1966-02-25, en Sitios de Memoria Uruguay](https://sitiosdememoria.uy/sites/default/files/2026-08/19/reforma-de-la-constitucion_f25-2-1966.pdf)

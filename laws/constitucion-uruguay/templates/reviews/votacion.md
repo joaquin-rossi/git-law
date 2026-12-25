@@ -7,3 +7,7 @@
 
 {{ notas | trim }}
 {% endif %}
+{% if fuente %}
+
+Fuente: [{{ fuente.nombre }}]({{ fuente.url }})
+{% endif %}

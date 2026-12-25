@@ -9,6 +9,14 @@ sources:
   - https://www.sudd.ch/event.php?lang=en&id=uy012009
 
 reviews:
+  - type: presentacion
+    date: 2009-04-01
+    firmantes: 63
+    exigidos: 52
+    miembros: 130
+    fuente:
+      nombre: sudd.ch
+      url: https://www.sudd.ch/event.php?lang=en&id=uy012009
   - type: plebiscito
     date: 2009-10-25
     habilitados: 2563250

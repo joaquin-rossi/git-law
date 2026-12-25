@@ -1,5 +1,5 @@
 {% set plebiscito = proposal.reviews | selectattr("type", "equalto", "plebiscito") | first | default(none) %}
-{% set directa = proposal.reviews and proposal.reviews[-1].type in ("decreto", "resolucion") %}
+{% set directa = proposal.reviews and proposal.reviews[-1].type in ("imposicion", "resolucion") %}
 {% if proposal.procedure %}
 {{ proposal.procedure }}({{ proposal.id }}): {{ proposal.subject }}
 {% else %}

@@ -9,6 +9,17 @@ sources:
   - https://www.sudd.ch/event.php?lang=en&id=uy022024
 
 reviews:
+  - type: firmas
+    date: 2024-04-27
+    entregadas: 430032
+    exigidas: 276151
+    validas: 276167
+    anuladas: 95703
+    verificadas: 2024-07-03
+    notas: La Corte dejó de contar al llegar al mínimo.
+    fuente:
+      nombre: sudd.ch
+      url: https://www.sudd.ch/event.php?lang=en&id=uy022024
   - type: plebiscito
     date: 2024-10-27
     habilitados: 2726777

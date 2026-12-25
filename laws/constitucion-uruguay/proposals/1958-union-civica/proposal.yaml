@@ -11,6 +11,12 @@ sources:
   - https://www.sudd.ch/event.php?lang=en&id=uy011958
 
 reviews:
+  - type: firmas
+    date: 1958-05-29
+    notas: Diez por ciento de los inscriptos. No se encontró cuántas firmas se entregaron.
+    fuente:
+      nombre: sudd.ch
+      url: https://www.sudd.ch/event.php?lang=en&id=uy011958
   - type: plebiscito
     date: 1958-11-30
     habilitados: 1410105

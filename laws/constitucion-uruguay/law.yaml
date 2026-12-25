@@ -112,11 +112,11 @@ procedures:
   ley:
     reviews: [votacion]
   convencion:
-    reviews: [plebiscito]
+    reviews: [votacion, plebiscito]
   iniciativa-popular:
-    reviews: [plebiscito]
+    reviews: [firmas, plebiscito]
   legisladores:
-    reviews: [plebiscito]
+    reviews: [presentacion, plebiscito]
   asamblea:
     reviews: [votacion, plebiscito]
   ley-constitucional:
@@ -124,19 +124,25 @@ procedures:
   corte-electoral:
     reviews: [resolucion]
   dictadura:
-    reviews: [decreto, plebiscito]
+    reviews: [imposicion, votacion, plebiscito]
 
 reviews:
+  firmas:
+    by: Ciudadanía
+    optional: [entregadas, exigidas, validas, anuladas, verificadas, notas, fuente]
+  presentacion:
+    by: Legisladores
+    optional: [firmantes, exigidos, miembros, notas, fuente]
   plebiscito:
     by: Cuerpo Electoral
     required: [votos_si]
     optional: [habilitados, votantes, votos_no, en_blanco, anulados, observados, solo_papeleta_si, notas, fuente]
   votacion:
-    optional: [miembros, votos_si, votos_no, notas]
+    optional: [miembros, votos_si, votos_no, notas, fuente]
   resolucion:
     by: Corte Electoral
     required: [votos_si, votos_no]
     optional: [notas]
-  decreto:
+  imposicion:
     by: Poder Ejecutivo
     optional: [notas]

@@ -82,6 +82,12 @@ delete:
   - constitucion/seccion-10/capitulo-02/art-184.md
 
 reviews:
+  - type: firmas
+    date: 1966-05-24
+    notas: Diez por ciento de los inscriptos. No se encontró cuántas firmas se entregaron.
+    fuente:
+      nombre: sudd.ch
+      url: https://www.sudd.ch/event.php?lang=en&id=uy011966
   - type: plebiscito
     date: 1966-11-27
     habilitados: 1658368

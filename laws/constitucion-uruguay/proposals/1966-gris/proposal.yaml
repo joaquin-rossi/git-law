@@ -12,6 +12,12 @@ sources:
 superseded_by: 1966-naranja
 
 reviews:
+  - type: presentacion
+    date: 1966-04-28
+    notas: Dos quintos de la Asamblea General. No se encontró cuántos firmaron.
+    fuente:
+      nombre: sudd.ch
+      url: https://www.sudd.ch/event.php?lang=en&id=uy011966
   - type: plebiscito
     date: 1966-11-27
     habilitados: 1658368

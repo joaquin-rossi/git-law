@@ -12,10 +12,6 @@ Sus impulsores la abandonaron, pero no se podía retirar.
 
 54 legisladores.
 
-## Fechas
-
-- Presentada: 1969-05-30, según la papeleta
-
 ## Por verificar
 
 Las fuentes no coinciden en quién la impulsó. O. Fuentes dice que nacionalistas de la oposición. sudd.ch, que colorados batllistas.

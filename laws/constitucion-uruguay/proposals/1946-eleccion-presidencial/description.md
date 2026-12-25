@@ -13,10 +13,6 @@ Se votó junto con {pr:1946-colegiado}.
 
 Partido Nacional (herrerismo), según O. Fuentes.
 
-## Fechas
-
-- Presentada: 1946-05-20
-
 ## Por verificar
 
 Las fuentes no coinciden en quién la presentó. O. Fuentes dice que el herrerismo, por iniciativa de legisladores. sudd.ch dice que la Unión Cívica, por iniciativa popular.

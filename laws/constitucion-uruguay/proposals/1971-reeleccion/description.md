@@ -12,10 +12,6 @@ Se votó junto con las elecciones. Si se aprobaba, el presidente Jorge Pacheco A
 
 Unión Nacional Reeleccionista, el sector de Pacheco Areco (Partido Colorado).
 
-## Fechas
-
-- Presentada: 1971-05-14
-
 ## Fuentes
 
 - [sudd.ch: resultado y antecedentes](https://www.sudd.ch/event.php?lang=en&id=uy011971)

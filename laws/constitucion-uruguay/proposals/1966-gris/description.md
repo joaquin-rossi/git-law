@@ -15,10 +15,6 @@ Se votó junto con otras tres: gris, amarilla, rosada y naranja llevan el nombre
 
 Partido Nacional.
 
-## Fechas
-
-- Presentada: 1966-04-28
-
 ## Fuentes
 
 - [sudd.ch: resultado y antecedentes](https://www.sudd.ch/event.php?lang=en&id=uy011966)

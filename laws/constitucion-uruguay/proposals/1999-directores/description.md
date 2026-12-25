@@ -9,7 +9,7 @@ Se votó junto con las elecciones y con {pr:1999-poder-judicial}.
 
 ## Impulsores
 
-Nuevo Espacio, con votos del Frente Amplio y sectores minoritarios de los partidos tradicionales.
+Nuevo Espacio, con votos del Frente Amplio y sectores minoritarios de los partidos tradicionales. La presentaron 20 senadores y 61 diputados, de 130 legisladores. Hacían falta 52.
 
 ## Fuentes
 

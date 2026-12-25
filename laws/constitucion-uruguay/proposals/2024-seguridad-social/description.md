@@ -11,10 +11,6 @@ Respuesta a la Ley 20.130 de 2023, que subía la edad de retiro. Se votó junto 
 
 PIT-CNT.
 
-## Fechas
-
-- Firmas entregadas: 2024-04-27
-
 ## Fuentes
 
 - [Texto y resultado: sudd.ch](https://www.sudd.ch/event.php?lang=en&id=uy022024)

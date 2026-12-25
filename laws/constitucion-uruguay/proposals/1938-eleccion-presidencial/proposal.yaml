@@ -11,6 +11,12 @@ sources:
   - https://web.archive.org/web/20110210121425/http://www.parlamento.gub.uy/constituciones/Const938.htm
 
 reviews:
+  - type: presentacion
+    date: 1938-02-24
+    notas: Dos quintos de la Asamblea General. No se encontró cuántos firmaron.
+    fuente:
+      nombre: sudd.ch
+      url: https://www.sudd.ch/event.php?lang=en&id=uy021938
   - type: plebiscito
     date: 1938-03-27
     habilitados: 636171

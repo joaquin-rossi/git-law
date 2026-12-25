@@ -15,10 +15,6 @@ Tercer intento de eliminar el colegiado desde 1952.
 
 Herreristas y ruralistas.
 
-## Fechas
-
-- Presentada: 1962-05-24
-
 ## Fuentes
 
 - [sudd.ch: resultado y antecedentes](https://www.sudd.ch/event.php?lang=en&id=uy011962)

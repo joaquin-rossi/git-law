@@ -13,10 +13,6 @@ Se votó junto con {pr:1958-herrerismo-ruralismo}.
 
 Unión Cívica y grupos no tradicionales.
 
-## Fechas
-
-- Presentada: 1958-05-29
-
 ## Fuentes
 
 - [sudd.ch: resultado y antecedentes](https://www.sudd.ch/event.php?lang=en&id=uy011958)

@@ -11,6 +11,12 @@ sources:
   - https://www.sudd.ch/event.php?lang=en&id=uy011971
 
 reviews:
+  - type: firmas
+    date: 1971-05-14
+    notas: Diez por ciento de los inscriptos. No se encontró cuántas firmas se entregaron.
+    fuente:
+      nombre: sudd.ch
+      url: https://www.sudd.ch/event.php?lang=en&id=uy011971
   - type: plebiscito
     date: 1971-11-28
     habilitados: 1875660

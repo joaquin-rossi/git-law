@@ -11,6 +11,16 @@ sources:
   - https://www.sudd.ch/event.php?lang=en&id=uy022009
 
 reviews:
+  - type: firmas
+    date: 2009-04-24
+    entregadas: 340043
+    exigidas: 258326
+    validas: 258711
+    verificadas: 2009-06-15
+    notas: La Corte dejó de contar al llegar al mínimo.
+    fuente:
+      nombre: sudd.ch
+      url: https://www.sudd.ch/event.php?lang=en&id=uy022009
   - type: plebiscito
     date: 2009-10-25
     habilitados: 2563250

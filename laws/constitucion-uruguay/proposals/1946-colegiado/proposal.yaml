@@ -13,6 +13,12 @@ sources:
   - https://www.sudd.ch/event.php?lang=en&id=uy011946
 
 reviews:
+  - type: presentacion
+    date: 1946-05-23
+    notas: Dos quintos de la Asamblea General. No se encontró cuántos firmaron.
+    fuente:
+      nombre: sudd.ch
+      url: https://www.sudd.ch/event.php?lang=en&id=uy011946
   - type: plebiscito
     date: 1946-11-24
     habilitados: 993892
