@@ -134,9 +134,16 @@ python3 -m gitlaw.publish laws/constitucion-uruguay
 Builds are deterministic: the same input gives the same commit hashes, and the
 order in `law.yaml` sets the pull request numbers.
 
-Generated repositories are read-only for everyone else. To regenerate one,
-delete it on GitHub and publish again. `publish` never deletes a repository, and
-refuses to touch one with a different history.
+Generated repositories are read-only for everyone else. Publishing again updates
+only what changed: new proposals, descriptions, reviews, labels, milestones,
+releases, and the branches of pull requests that were not merged. Changes made by
+hand on GitHub are overwritten.
+
+`main` and the pull request numbers never change once published. If an edit would
+rewrite them, `publish` says which proposal is to blame and stops before touching
+anything. Add new proposals at the end of `order`, or delete the repository on
+GitHub and publish again; `publish` never deletes one. To change the README of a
+published repository, add `files/README.md` to a new proposal.
 
 Fix mistakes here, not in the generated repositories.
 

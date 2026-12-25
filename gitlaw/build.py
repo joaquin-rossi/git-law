@@ -138,7 +138,8 @@ def build(law, path):
     def text_after(proposal, parent):
         base = trees.get(parent, {"README.md": law.readme})
         tree = apply(proposal, base, trees)
-        tree["README.md"] = law.readme
+        # A proposal can bring a new README. Otherwise it stays the same.
+        tree["README.md"] = proposal.files.get("README.md", base["README.md"])
         require(not parent or tree != base, f"{proposal.id}: changes nothing")
         return tree
 

@@ -141,7 +141,7 @@ class LawTest(unittest.TestCase):
                 result.heads["2008-hours-sunday"], result.commits["2008-hours-sunday"],
             ])
             # Each review is posted on the version it is about.
-            self.assertEqual([head for head, _ in whole.comments[1]], whole.pulls[0]["heads"][:2])
+            self.assertEqual([comment["head"] for comment in whole.comments[1]], whole.pulls[0]["heads"][:2])
 
             broken, writes = FakeGitHub(f"{directory}/broken"), 0
             while True:
@@ -154,6 +154,84 @@ class LawTest(unittest.TestCase):
                     self.assertLess(writes, 200)
             self.assertGreater(writes, 10)
             self.assertEqual(broken.snapshot(), whole.snapshot())
+
+    def test_update(self):
+        """Updating a repository leaves it like a new one, without rewriting main."""
+        with tempfile.TemporaryDirectory() as directory, mock.patch("gitlaw.publish.PAUSE", 0), \
+                mock.patch("gitlaw.publish.time.sleep"), contextlib.redirect_stdout(io.StringIO()):
+            path = Path(directory, "law")
+            shutil.copytree(EXAMPLE, path)
+            github, count = FakeGitHub(f"{directory}/github"), 0
+
+            def edit(file, *changes):
+                text = (path / file).read_text()
+                for old, new in changes:
+                    self.assertIn(old, text)
+                    text = text.replace(old, new)
+                (path / file).write_text(text)
+
+            def run(target):
+                nonlocal count
+                count += 1
+                law = load(path)
+                publish(law, build(law, f"{directory}/{count}"), target, target.remote)
+
+            def check():
+                run(github)
+                new = FakeGitHub(f"{directory}/new{count}")
+                run(new)
+                self.assertEqual(github.snapshot(), new.snapshot())
+
+            run(github)
+            github.writes = 0
+            run(github)
+            self.assertEqual(github.writes, 0)
+
+            # Only texts: a description, a title, a review, a release and a milestone.
+            edit("proposals/2003-fees/description.md", ("Members pay.", "All members pay."))
+            edit("proposals/2003-fees/proposal.yaml", ("advice: recommended", "advice: approved"), ("Meeting of 2003", "Spring of 2003"))
+            edit("proposals/2009-guests/proposal.yaml", ("Rules with guests", "Rules for guests"))
+            edit("law.yaml", ("Meeting of 2003", "Spring of 2003"))
+            check()
+
+            # An open stage takes effect, and a draft is voted down.
+            edit("proposals/2010-clocks/proposal.yaml", ("state: open\nbase: 2009-guests", "state: merged\nin_force: 2011-01-01"))
+            edit("proposals/2005-merge/proposal.yaml", ("state: draft", "state: closed"))
+            with (path / "proposals/2005-merge/proposal.yaml").open("a") as file:
+                file.write("reviews: [{type: assembly, date: 2005-02-01, members: 9, votes_for: 1, votes_against: 3}]\n")
+            check()
+            self.assertEqual(github.state(github.pulls[6]), "merged")
+            self.assertEqual(github.reopened, [])
+
+            # The text of a closed proposal is found.
+            (path / "proposals/2005-merge/files/rules.md").write_text("Two clubs, one board.\n")
+            check()
+            self.assertEqual(github.reopened, [2])
+
+            # A new motion passes while an older draft waits, and then the draft does.
+            shutil.copytree(path / "proposals/2010-clocks", path / "proposals/2012-tea")
+            shutil.copytree(path / "proposals/2010-clocks", path / "proposals/2013-cake")
+            (path / "proposals/2012-tea/files/clocks.md").rename(path / "proposals/2012-tea/files/tea.md")
+            (path / "proposals/2013-cake/files/clocks.md").rename(path / "proposals/2013-cake/files/cake.md")
+            (path / "proposals/2013-cake/files/README.md").write_text("# Rules of the club\n")
+            edit("law.yaml", ("  - 2010-clocks\n", "  - 2010-clocks\n  - 2012-tea\n  - 2013-cake\n"))
+            edit("proposals/2012-tea/proposal.yaml", ("state: merged\nin_force: 2011-01-01", "state: draft\nbase: 2010-clocks"))
+            check()
+            edit("proposals/2012-tea/proposal.yaml", ("state: draft\nbase: 2010-clocks", "state: merged"))
+            refs, writes = github.snapshot(), github.writes
+            with self.assertRaisesRegex(LawError, "2012-tea would rewrite main"):
+                run(github)
+            edit("proposals/2012-tea/proposal.yaml", ("state: merged", "state: merged\nmerge_after: 2013-cake"))
+            self.assertEqual((github.snapshot(), github.writes), (refs, writes))
+            check()
+            self.assertEqual(github.merges[-2:], [9, 8])
+
+            # What is already in main cannot change.
+            refs, writes = github.snapshot(), github.writes
+            (path / "proposals/2003-fees/files/fees.md").write_text("Eleven coins.\n")
+            with self.assertRaisesRegex(LawError, "2003-fees would rewrite main"):
+                run(github)
+            self.assertEqual((github.snapshot(), github.writes), (refs, writes))
 
     def test_undeclared_values(self):
         """A proposal has to fill in what its law declares, and nothing else."""

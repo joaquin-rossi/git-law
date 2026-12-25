@@ -13,9 +13,13 @@ class FakeGitHub:
         self.remote = str(path)
         subprocess.run(["git", "init", "-q", "--bare", "-b", "main", self.remote], check=True)
         self.budget = None  # Content that can be created before it stops.
-        self.exists = False
+        self.settings = None
+        self.writes = 0  # Changes other than pushes.
+        self.actions = True
+        self.next = 0  # Last id given to a comment or a release.
         self.pulls, self.comments, self.merges = [], {}, []
-        self.labels, self.milestones, self.releases, self.locks = [], [], [], set()
+        self.reopened = []
+        self.labels, self.milestones, self.releases = [], [], []
 
     def git(self, *args):
         return subprocess.run(["git", "-C", self.remote, *args], capture_output=True, text=True)
@@ -25,7 +29,7 @@ class FakeGitHub:
         for pull in self.pulls:
             if pull["state"] == "closed":
                 continue
-            head = self.git("rev-parse", f"refs/heads/{pull['branch']}").stdout.strip()
+            head = self.git("rev-parse", f"refs/heads/{pull['head']['ref']}").stdout.strip()
             if head != pull["head"]["sha"]:
                 pull["head"]["sha"] = head
                 pull["heads"].append(head)
@@ -38,58 +42,111 @@ class FakeGitHub:
         return "merged" if pull["merged_at"] else "draft" if pull["draft"] else pull["state"]
 
     def snapshot(self):
+        """Everything that a reader can see."""
         self.refresh()
         refs = self.git("for-each-ref", "--format=%(refname) %(objectname)").stdout
-        return refs, self.pulls, self.comments, self.merges, self.milestones, self.releases, self.locks
+        pulls = [
+            (p["number"], self.state(p), p["head"], p["title"], p["body"].strip(), p["labels"],
+             (p["milestone"] or {}).get("title"), p["locked"], [c["body"] for c in self.comments.get(p["number"], [])])
+            for p in self.pulls
+        ]
+        releases = sorted((r["tag_name"], r["name"], r["body"]) for r in self.releases)
+        return refs, pulls, sorted((m["title"], m["state"]) for m in self.milestones), releases, self.labels
+
+    def spend(self):
+        self.writes += 1
+        if self.budget == 0:
+            raise Interrupted
+        if self.budget:
+            self.budget -= 1
 
     def call(self, method, path, data=None, missing_ok=False):
         if method == "GET":
-            return {} if self.exists else None
-        self.exists = True
+            return self.settings
+        self.spend()
+        if path == "graphql":
+            pull = self.pulls[data["variables"]["id"] - 1]
+            pull["draft"] = "convertPullRequestToDraft" in data["query"]
+        else:
+            self.settings = dict(data)
+        return self.settings
 
     def every(self, path):
         self.refresh()
-        return copy.deepcopy(getattr(self, path.split("?")[0]))
+        match path.split("?")[0].split("/"):
+            case "issues", number, "comments":
+                items = self.comments.get(int(number), [])
+            case (kind,):
+                items = getattr(self, kind)
+        return copy.deepcopy(items)
 
     def repository(self, method, path, data=None):
         self.refresh()
-        if method == "POST":
-            if self.budget == 0:
-                raise Interrupted
-            if self.budget:
-                self.budget -= 1
-        result = self.answer(method, path.split("?")[0].split("/"), data)
-        return copy.deepcopy(result)
+        if method != "GET":
+            self.spend()
+        return copy.deepcopy(self.answer(method, path.split("/"), data))
+
+    def find(self, kind, key, value):
+        items = [item for item in getattr(self, kind) if str(item[key]) == value]
+        assert items, f"no {kind} {value}"
+        return items[0]
 
     def answer(self, method, path, data):
         match method, *path:
+            case "GET", "actions", _:
+                return {"enabled": self.actions}
+            case "PUT", "actions", _:
+                self.actions = data["enabled"]
+            case "PATCH", "":
+                self.settings |= data
             case "GET", "pulls", number:
                 return self.pulls[int(number) - 1]
             case "POST", "pulls":
                 head = self.git("rev-parse", f"refs/heads/{data['head']}").stdout.strip()
                 assert self.git("merge-base", "--is-ancestor", head, "main").returncode, "nothing to merge"
+                number = len(self.pulls) + 1
                 self.pulls.append({
-                    "number": len(self.pulls) + 1, "state": "open", "merged_at": None, "draft": data["draft"],
-                    "branch": data["head"], "head": {"sha": head}, "heads": [head],
-                    "title": data["title"], "body": data["body"],
+                    "number": number, "node_id": number, "state": "open", "merged_at": None, "draft": data["draft"],
+                    "head": {"ref": data["head"], "sha": head}, "heads": [head], "locked": False,
+                    "title": data["title"], "body": data["body"], "labels": [], "milestone": None,
                 })
                 return self.pulls[-1]
             case "PATCH", "pulls", number:
-                self.pulls[int(number) - 1] |= data
-            case "GET", "issues", number, "comments":
-                return self.comments.get(int(number), [])
+                pull = self.pulls[int(number) - 1]
+                if data.get("state") == "open" and pull["state"] == "closed":
+                    assert not pull["merged_at"]
+                    self.reopened.append(int(number))
+                pull |= data
+                return pull
+            case "PATCH", "issues", "comments", id:
+                self.comment(id)[0]["body"] = data["body"]
+            case "DELETE", "issues", "comments", id:
+                comment, comments = self.comment(id)
+                comments.remove(comment)
             case "POST", "issues", number, "comments":
+                self.next += 1
                 head = self.pulls[int(number) - 1]["head"]["sha"]
-                self.comments.setdefault(int(number), []).append((head, data["body"]))
+                self.comments.setdefault(int(number), []).append({"id": self.next, "head": head, **data})
+            case "PATCH", "issues", number:
+                milestone = data["milestone"] and self.find("milestones", "number", str(data["milestone"]))
+                self.pulls[int(number) - 1] |= {
+                    "labels": [{"name": name} for name in data["labels"]], "milestone": milestone,
+                }
             case "PUT", "issues", number, "lock":
-                self.locks.add(number)
+                self.pulls[int(number) - 1]["locked"] = True
             case "POST", ("labels" | "milestones" | "releases") as kind:
-                items = getattr(self, kind)
-                items.append({**data, "number": len(items) + 1})
-                return items[-1]
-            case "PATCH", "milestones", number:
-                self.milestones[int(number) - 1] |= data
-            case ("PATCH", "") | ("PATCH", "issues", _) | ("PUT", "actions", _):
-                pass
+                self.next += 1
+                item = {**data, "number": self.next, "id": self.next, "state": "open"} if kind != "labels" else data
+                getattr(self, kind).append(item)
+                return item
+            case ("PATCH" | "DELETE"), ("labels" | "milestones" | "releases") as kind, value:
+                item = self.find(kind, {"labels": "name", "milestones": "number", "releases": "id"}[kind], value)
+                if method == "PATCH":
+                    item |= data
+                else:
+                    getattr(self, kind).remove(item)
             case _:
                 raise AssertionError(f"unexpected {method} {path}")
+
+    def comment(self, id):
+        return next((c, comments) for comments in self.comments.values() for c in comments if str(c["id"]) == id)
