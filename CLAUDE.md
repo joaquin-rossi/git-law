@@ -52,6 +52,9 @@ When in doubt, do what git would do.
 - If sources disagree, say so in the description or in the notes of the review.
 - Dates are `YYYY-MM-DD`, except inside quoted text.
 - Drafts are only for serious campaigns that still lack a text or a confirmed vote.
+- A milestone is named after a vote only once that vote is confirmed. Until then it is
+  named after what is certain, such as the elections a campaign aims for. Then rename it
+  like the others, with its date, and close the drafts that did not make it to the vote.
 
 ## Style
 
