@@ -1,0 +1,34 @@
+repository:
+  name: joaquin-rossi/git-law-va-universi-dominici-gregis
+  description: The history of the rules on the vacancy of the Apostolic See and the election of the Pope in git
+  topics: [canon-law, catholic-church, conclave, law]
+
+email_domain: canon-law.invalid
+utc_offset: '+01:00'
+
+order:
+  - 1996-universi-dominici-gregis
+  - 2007-de-aliquibus-mutationibus
+  - 2013-normas-nonnullas
+
+milestones:
+  close: []
+  open: []
+
+labels:
+  unconfirmed:
+    color: 8250df
+    description: Some data is not confirmed
+
+numbers:
+  thousands: ','
+  decimal: .
+
+procedures:
+  motu-proprio:
+    reviews: [promulgation]
+
+reviews:
+  promulgation:
+    required: [published_in]
+    optional: [notes]
