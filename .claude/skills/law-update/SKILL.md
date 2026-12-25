@@ -1,5 +1,5 @@
 ---
-name: update-law
+name: law-update
 description: Bring the laws in laws/ up to date with what happened since the last update, and open a pull request to git-law with the news. Use when asked to update a law, look for news about it, or on a schedule.
 argument-hint: "[law ...]"
 ---
