@@ -8,9 +8,19 @@ coauthors:
 base: 1996-balotaje
 milestone: Plebiscito del 1999-10-31
 sources:
+  - https://archive.org/details/UruguayDiarioSesiones_AG_076_079
   - https://www.sudd.ch/event.php?lang=en&id=uy011999
 
 reviews:
+  - type: presentacion
+    date: 1998-12-16
+    firmantes: 79
+    exigidos: 52
+    miembros: 130
+    notas: sudd.ch cuenta 81 firmantes, 20 senadores y 61 diputados.
+    fuente:
+      nombre: Diario de Sesiones de la Asamblea General, 1998-12-29, págs. 122 a 126
+      url: https://archive.org/details/UruguayDiarioSesiones_AG_076_079
   - type: plebiscito
     date: 1999-10-31
     habilitados: 2402160

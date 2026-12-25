@@ -2,9 +2,9 @@ title: 27 % del presupuesto para educación
 subject: proponer el 27 % del presupuesto para educación
 procedure: iniciativa-popular
 state: closed
-author: Sindicatos de la educación
+author: Coordinadora de Sindicatos de la Enseñanza
 coauthors:
-  - PIT-CNT
+  - Intergremial Universitaria
 base: 1989-jubilaciones
 milestone: Plebiscito del 1994-11-27
 labels:
@@ -13,6 +13,13 @@ sources:
   - https://www.sudd.ch/event.php?lang=en&id=uy031994
 
 reviews:
+  - type: firmas
+    date: 1994-05-27
+    validas: 241610
+    notas: Es justo el diez por ciento de los 2.416.095 inscriptos, y el acta de la Corte da la misma cifra para {pr:1994-seguridad-social}. No se encontró cuántas firmas se entregaron.
+    fuente:
+      nombre: Diario de Sesiones de la Asamblea General, 1995-02-15, págs. 6 y 7
+      url: https://archive.org/details/UruguayDiarioSesiones_AG_073_001
   - type: plebiscito
     date: 1994-11-27
     habilitados: 2328478

@@ -6,15 +6,15 @@ author: Herrerismo
 base: 1942-constitucion
 milestone: Plebiscito del 1946-11-24
 labels:
-  - texto-pendiente
   - por-verificar
 sources:
+  - https://www.impo.com.uy/diariooficial/1946/10/28
   - https://www.sudd.ch/event.php?lang=en&id=uy011946
 
 reviews:
   - type: presentacion
     date: 1946-05-20
-    notas: sudd.ch dice que fue por iniciativa popular.
+    notas: Dos quintos de la Asamblea General, según el decreto de convocatoria. sudd.ch dice que fue por iniciativa popular. No se encontró cuántos firmaron.
     fuente:
       nombre: sudd.ch
       url: https://www.sudd.ch/event.php?lang=en&id=uy011946

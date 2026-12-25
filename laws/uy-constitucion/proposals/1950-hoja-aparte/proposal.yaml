@@ -5,10 +5,8 @@ state: closed
 author: Dos quintos de la Asamblea General
 base: 1942-constitucion
 milestone: Plebiscito del 1950-11-26
-labels:
-  - texto-pendiente
-  - por-verificar
 sources:
+  - https://www.impo.com.uy/diariooficial/1950/11/21
   - https://www.sudd.ch/event.php?lang=en&id=uy011950
 
 reviews:

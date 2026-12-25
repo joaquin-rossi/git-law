@@ -6,9 +6,19 @@ author: Funcionarios del Poder Judicial
 base: 1996-balotaje
 milestone: Plebiscito del 1999-10-31
 sources:
+  - https://archive.org/details/UruguayDiarioSesiones_AG_077_082
   - https://www.sudd.ch/event.php?lang=en&id=uy021999
 
 reviews:
+  - type: presentacion
+    date: 1999-04-22
+    firmantes: 53
+    exigidos: 52
+    miembros: 130
+    notas: Firmaron 12 senadores y 41 diputados. Otras dos firmas no se contaron porque no eran de legisladores en ejercicio.
+    fuente:
+      nombre: Diario de Sesiones de la Asamblea General, 1999-04-27, págs. 4 a 6
+      url: https://archive.org/details/UruguayDiarioSesiones_AG_077_082
   - type: plebiscito
     date: 1999-10-31
     habilitados: 2402160

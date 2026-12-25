@@ -7,10 +7,65 @@ coauthors:
   - Partido Nacional Independiente
 base: 1942-constitucion
 milestone: Plebiscito del 1946-11-24
-labels:
-  - texto-pendiente
 sources:
+  - https://www.impo.com.uy/diariooficial/1946/10/28
   - https://www.sudd.ch/event.php?lang=en&id=uy011946
+delete:
+  - constitucion/seccion-08/capitulo-01/art-140.md
+  - constitucion/seccion-08/capitulo-01/art-141.md
+  - constitucion/seccion-08/capitulo-01/art-143.md
+  - constitucion/seccion-08/capitulo-01/art-144.md
+  - constitucion/seccion-09/capitulo-01/art-145.md
+  - constitucion/seccion-09/capitulo-01/art-146.md
+  - constitucion/seccion-09/capitulo-01/art-147.md
+  - constitucion/seccion-09/capitulo-02/art-150.md
+  - constitucion/seccion-09/capitulo-02/art-151.md
+  - constitucion/seccion-09/capitulo-02/art-152.md
+  - constitucion/seccion-09/capitulo-02/art-153.md
+  - constitucion/seccion-09/capitulo-02/art-154.md
+  - constitucion/seccion-09/capitulo-02/art-155.md
+  - constitucion/seccion-09/capitulo-02/art-156.md
+  - constitucion/seccion-09/capitulo-03/art-157.md
+  - constitucion/seccion-09/capitulo-04/art-158.md
+  - constitucion/seccion-09/capitulo-04/art-159.md
+  - constitucion/seccion-09/capitulo-04/art-160.md
+  - constitucion/seccion-10/capitulo-02/_titulo.md
+  - constitucion/seccion-10/capitulo-02/art-172.md
+  - constitucion/seccion-10/capitulo-02/art-173.md
+  - constitucion/seccion-11/_titulo.md
+  - constitucion/seccion-11/capitulo-01/_titulo.md
+  - constitucion/seccion-11/capitulo-01/art-174.md
+  - constitucion/seccion-11/capitulo-01/art-175.md
+  - constitucion/seccion-11/capitulo-01/art-176.md
+  - constitucion/seccion-11/capitulo-01/art-177.md
+  - constitucion/seccion-16/capitulo-02/art-245.md
+  - constitucion/seccion-16/capitulo-02/art-246.md
+  - constitucion/seccion-16/capitulo-02/art-247.md
+  - constitucion/seccion-16/capitulo-02/art-248.md
+  - constitucion/seccion-16/capitulo-03/_titulo.md
+  - constitucion/seccion-16/capitulo-03/art-249.md
+  - constitucion/seccion-16/capitulo-03/art-250.md
+  - constitucion/seccion-16/capitulo-04/_titulo.md
+  - constitucion/seccion-16/capitulo-04/art-251.md
+  - constitucion/seccion-16/capitulo-04/art-252.md
+  - constitucion/seccion-16/capitulo-04/art-253.md
+  - constitucion/seccion-16/capitulo-04/art-254.md
+  - constitucion/seccion-16/capitulo-04/art-255.md
+  - constitucion/seccion-16/capitulo-04/art-256.md
+  - constitucion/seccion-16/capitulo-04/art-257.md
+  - constitucion/seccion-16/capitulo-05/_titulo.md
+  - constitucion/seccion-16/capitulo-05/art-258.md
+  - constitucion/seccion-16/capitulo-05/art-259.md
+  - constitucion/seccion-16/capitulo-05/art-260.md
+  - constitucion/seccion-16/capitulo-05/art-261.md
+  - constitucion/seccion-16/capitulo-06/_titulo.md
+  - constitucion/seccion-16/capitulo-06/art-262.md
+  - constitucion/seccion-16/capitulo-06/art-263.md
+  - constitucion/seccion-16/capitulo-06/art-264.md
+  - constitucion/seccion-16/capitulo-07/_titulo.md
+  - constitucion/seccion-16/capitulo-07/art-265.md
+  - constitucion/seccion-16/capitulo-07/art-266.md
+  - constitucion/seccion-16/capitulo-07/art-267.md
 
 reviews:
   - type: presentacion

@@ -12,13 +12,11 @@ Reemplaza la Constitución de 1967 por un texto de 239 artículos.
 
 Buscaba dar base constitucional a la dictadura.
 
+El original es una imagen escaneada. El texto se comparó con dos lecturas ópticas independientes, y las diferencias se resolvieron mirando la imagen.
+
 ## Impulsores
 
 Fuerzas Armadas.
-
-## Por verificar
-
-El original es una imagen escaneada. El texto sale de reconocimiento óptico revisado a mano y puede tener erratas.
 
 ## Fuentes
 

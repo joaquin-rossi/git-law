@@ -12,6 +12,14 @@ sources:
   - https://web.archive.org/web/20010211023547/http://www.parlamento.gub.uy:80/constituciones/const989.htm
 
 reviews:
+  - type: firmas
+    date: 1989-05-25
+    validas: 230278
+    verificadas: 1989-07-28
+    notas: La Corte dejó de contar al pasar el diez por ciento de los 2.302.771 inscriptos. No se encontró cuántas firmas se entregaron.
+    fuente:
+      nombre: Diario de Sesiones de la Asamblea General, 1989-08-03
+      url: https://archive.org/details/UruguayDiarioSesiones_AG_065_092
   - type: plebiscito
     date: 1989-11-26
     habilitados: 2319022
