@@ -21,7 +21,8 @@ leave the data alone where they do not, and write the doubt down in the pull req
 
 ## 1. Start
 
-1. Read CLAUDE.md, README.md, and the `law.yaml` and README of the law.
+1. Read CLAUDE.md and README.md, and then `law.yaml`, README.md and CLAUDE.md, if there
+   is one, in `laws/<law>`.
 2. `git fetch`, then look at the pull requests of git-law:
    - Open, from `update/<law>` or `update/<law>-<n>`: an earlier run. Continue on that branch,
      keep the commits of others, and merge `origin/main` into it.
