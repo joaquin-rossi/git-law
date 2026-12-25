@@ -13,7 +13,7 @@ import yaml
 from gitlaw.build import build
 from gitlaw.dates import parse
 from gitlaw.law import LawError, Loader, load
-from gitlaw.publish import publish, render_body, render_releases, render_reviews, render_title
+from gitlaw.publish import Forbidden, publish, render_body, render_releases, render_reviews, render_title
 
 from .fake_github import FakeGitHub, Interrupted
 
@@ -330,6 +330,27 @@ class LawTest(unittest.TestCase):
             for wrong in ("visibility: secret", "branch: motion", "topics: [Chess Club]"):
                 with self.assertRaisesRegex(LawError, "repository: "):
                     run("wrong", ("  topics: [chess, rules]", f"  {wrong}"))
+
+    def test_forbidden(self):
+        """A dry run goes on without the settings it cannot read, but publishing does not."""
+        with tempfile.TemporaryDirectory() as directory, mock.patch("gitlaw.publish.PAUSE", 0), \
+                mock.patch("gitlaw.publish.time.sleep"), contextlib.redirect_stdout(io.StringIO()):
+            law, github = load(EXAMPLE), FakeGitHub(f"{directory}/github")
+            result = build(law, f"{directory}/repo")
+            publish(law, result, github, github.remote)
+            answer = github.answer
+
+            def refuse(method, path, data):
+                if path[0] in {"actions", "vulnerability-alerts"} or path[-1] == "protection":
+                    raise Forbidden("HTTP 403")
+                return answer(method, path, data)
+
+            github.answer = refuse
+            with contextlib.redirect_stderr(io.StringIO()) as warnings:
+                self.assertEqual(publish(law, result, github, github.remote, dry=True), [])
+            self.assertEqual(warnings.getvalue().count("was not checked"), 3)
+            with self.assertRaises(Forbidden):
+                publish(law, result, github, github.remote)
 
     def test_undeclared_values(self):
         """A proposal has to fill in what its law declares, and nothing else."""
