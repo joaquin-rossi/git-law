@@ -233,6 +233,42 @@ class LawTest(unittest.TestCase):
                 run(github)
             self.assertEqual((github.snapshot(), github.writes), (refs, writes))
 
+    def test_repository(self):
+        """The branch, the visibility and the rest of the settings come from law.yaml."""
+        with tempfile.TemporaryDirectory() as directory, mock.patch("gitlaw.publish.PAUSE", 0), \
+                mock.patch("gitlaw.publish.time.sleep"), contextlib.redirect_stdout(io.StringIO()):
+            path, github = Path(directory, "law"), FakeGitHub(f"{directory}/github", "rulebook")
+            shutil.copytree(EXAMPLE, path)
+            original = (path / "law.yaml").read_text()
+
+            def run(name, *changes):
+                text = original
+                for old, new in changes:
+                    self.assertIn(old, text)
+                    text = text.replace(old, new)
+                (path / "law.yaml").write_text(text)
+                law = load(path)
+                publish(law, build(law, f"{directory}/{name}"), github, github.remote)
+
+            private = ("  topics:", "  branch: rulebook\n  visibility: private\n  topics:")
+            run("private", private)
+            self.assertEqual(github.git("branch", "--list", "main").stdout, "")
+            self.assertEqual(github.settings["visibility"], "private")
+            self.assertEqual(github.settings["topics"], ["chess", "rules"])
+
+            run("public", private, ("private", "public"), ("[chess, rules]", "[chess]"), ("  homepage: https://club.invalid\n", ""))
+            self.assertEqual(github.settings["visibility"], "public")
+            self.assertEqual(github.settings["topics"], ["chess"])
+            self.assertEqual(github.settings["homepage"], "")
+
+            writes, settings = github.writes, dict(github.settings)
+            with self.assertRaisesRegex(LawError, "cannot be renamed"):
+                run("renamed", ("invented chess", "different"))
+            self.assertEqual((github.writes, github.settings), (writes, settings))
+            for wrong in ("visibility: secret", "branch: motion", "topics: [Chess Club]"):
+                with self.assertRaisesRegex(LawError, "repository: "):
+                    run("wrong", ("  topics: [chess, rules]", f"  {wrong}"))
+
     def test_undeclared_values(self):
         """A proposal has to fill in what its law declares, and nothing else."""
         with tempfile.TemporaryDirectory() as directory:

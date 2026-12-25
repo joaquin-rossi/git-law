@@ -29,7 +29,7 @@ Turns the history of a law into a git repository.
 ```
 gitlaw/                  the engine, which knows nothing about any country
 laws/<name>/
-  law.yaml               procedures, kinds of review, order, milestones, labels
+  law.yaml               repository, procedures, kinds of review, order, milestones
   templates/             commit messages, pull requests, reviews and releases
   README.md              README of the generated repository
   proposals/<id>/
@@ -72,6 +72,20 @@ text, in any language. [`tests/laws/club-rules`](tests/laws/club-rules) is a
 small complete example.
 
 Descriptions and templates can link to another proposal with `{pr:<id>}`.
+
+### Repository
+
+```yaml
+repository:
+  name: example/club-rules
+  description: The rules of an invented chess club
+  branch: main                      # optional, like the rest
+  homepage: https://club.invalid
+  topics: [chess, rules]
+  visibility: public                # or private
+```
+
+Everything but the name and the branch can change after publishing.
 
 ### Versions
 

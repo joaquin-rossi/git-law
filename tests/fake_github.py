@@ -9,9 +9,10 @@ class Interrupted(Exception):
 
 
 class FakeGitHub:
-    def __init__(self, path):
+    def __init__(self, path, branch="main"):
+        self.branch = branch
         self.remote = str(path)
-        subprocess.run(["git", "init", "-q", "--bare", "-b", "main", self.remote], check=True)
+        subprocess.run(["git", "init", "-q", "--bare", "-b", branch, self.remote], check=True)
         self.budget = None  # Content that can be created before it stops.
         self.settings = None
         self.writes = 0  # Changes other than pushes.
@@ -33,7 +34,7 @@ class FakeGitHub:
             if head != pull["head"]["sha"]:
                 pull["head"]["sha"] = head
                 pull["heads"].append(head)
-            if not self.git("merge-base", "--is-ancestor", head, "main").returncode:
+            if not self.git("merge-base", "--is-ancestor", head, self.branch).returncode:
                 pull |= {"state": "closed", "merged_at": "now"}
                 self.merges.append(pull["number"])
 
@@ -51,7 +52,7 @@ class FakeGitHub:
             for p in self.pulls
         ]
         releases = sorted((r["tag_name"], r["name"], r["body"]) for r in self.releases)
-        return refs, pulls, sorted((m["title"], m["state"]) for m in self.milestones), releases, self.labels
+        return self.settings, refs, pulls, sorted((m["title"], m["state"]) for m in self.milestones), releases, self.labels
 
     def spend(self):
         self.writes += 1
@@ -99,11 +100,14 @@ class FakeGitHub:
                 self.actions = data["enabled"]
             case "PATCH", "":
                 self.settings |= data
+            case "PUT", "topics":
+                self.settings["topics"] = data["names"]
             case "GET", "pulls", number:
                 return self.pulls[int(number) - 1]
             case "POST", "pulls":
                 head = self.git("rev-parse", f"refs/heads/{data['head']}").stdout.strip()
-                assert self.git("merge-base", "--is-ancestor", head, "main").returncode, "nothing to merge"
+                assert data["base"] == self.branch
+                assert self.git("merge-base", "--is-ancestor", head, self.branch).returncode, "nothing to merge"
                 number = len(self.pulls) + 1
                 self.pulls.append({
                     "number": number, "node_id": number, "state": "open", "merged_at": None, "draft": data["draft"],

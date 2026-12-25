@@ -11,6 +11,7 @@ import yaml
 from . import dates
 from .dates import Date
 
+TOPIC = re.compile(r"[a-z0-9][a-z0-9-]{0,49}")
 STATES = {"merged", "closed", "open", "draft"}
 TREES = {"patch", "replace", "restore"}
 TEMPLATES = {"commit", "pull-request-title", "pull-request", "superseded", "release"}
@@ -124,10 +125,21 @@ class Proposal:
 
 
 @dataclass
+class Repository:
+    """The generated repository, as GitHub shows it."""
+
+    name: str  # owner/repository
+    description: str
+    branch: str = "main"
+    homepage: str = ""
+    topics: list = field(default_factory=list)
+    visibility: str = "public"
+
+
+@dataclass
 class Law:
     path: Path
-    repo: str
-    description: str
+    repository: Repository
     email_domain: str
     utc_offset: str
     order: list
@@ -301,6 +313,7 @@ def load(path):
     law = Law(
         path=path,
         reviews=types,
+        repository=Repository(**settings.pop("repository")),
         readme=(path / "README.md").read_text(encoding="utf-8"),
         templates=environment(path, settings["numbers"], wording),
         proposals={
@@ -318,6 +331,11 @@ def validate(law):
     directories = {d.name for d in (law.path / "proposals").iterdir() if d.is_dir()}
     require(directories == known, f"order and proposals/ differ: {directories ^ known}")
     require(len(law.order) == len(known), "order has duplicates")
+    repository = law.repository
+    require(repository.visibility in ("public", "private"), "repository: visibility is public or private")
+    require(repository.branch not in law.procedures, f"repository: {repository.branch} is also a procedure")
+    topics = [topic for topic in repository.topics if not TOPIC.fullmatch(topic)]
+    require(not topics, f"repository: topics need lowercase letters, digits and hyphens: {topics}")
     require(set(law.milestones) == {"close", "open"}, "milestones needs close and open")
     milestones = law.milestones["close"] + law.milestones["open"]
     require(len(set(milestones)) == len(milestones), "milestones has duplicates")

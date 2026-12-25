@@ -1,6 +1,10 @@
 # An invented law: no referendums, and nothing in common with a constitution.
-repo: example/club-rules
-description: The rules of an invented chess club
+repository:
+  name: example/club-rules
+  description: The rules of an invented chess club
+  homepage: https://club.invalid
+  topics: [chess, rules]
+
 email_domain: club.invalid
 utc_offset: '+00:00'
 order:

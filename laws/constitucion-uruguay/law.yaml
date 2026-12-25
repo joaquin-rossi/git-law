@@ -1,5 +1,8 @@
-repo: joaquin-rossi/git-law-constitucion-uruguay
-description: La historia de la Constitución uruguaya en git
+repository:
+  name: joaquin-rossi/git-law-constitucion-uruguay
+  description: La historia de la Constitución uruguaya en git
+  topics: [constitucion, derecho, uruguay]
+
 email_domain: constitucion.invalid
 utc_offset: '-03:00'
 

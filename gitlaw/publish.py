@@ -107,6 +107,7 @@ class Publisher:
     def __init__(self, law, result, github, remote):
         self.law, self.result, self.github, self.remote = law, result, github, remote
         self.git = Git(result.path)
+        self.main = f"refs/heads/{law.repository.branch}"
         self.pulls = {}  # Pull request number -> what GitHub knows about it.
         self.milestones = {}  # Title -> number.
 
@@ -125,12 +126,13 @@ class Publisher:
         return {ref: commit for commit, ref in (line.split("\t") for line in lines) if ref != "HEAD"}
 
     def publish(self):
-        self.settings()
+        current = self.create()
         refs = self.remote_refs()
         self.pulls = {pull["number"]: pull for pull in self.github.every("pulls?state=all")}
         self.check(refs)
-        if "refs/heads/main" not in refs:
-            self.push(f"{self.result.commits[self.law.root.id]}:refs/heads/main")
+        self.settings(current)
+        if self.main not in refs:
+            self.push(f"{self.result.commits[self.law.root.id]}:{self.main}")
         self.labels()
         self.create_milestones()
         self.pull_requests()
@@ -143,31 +145,44 @@ class Publisher:
                 self.github.repository("PUT", f"issues/{number}/lock", {})
         self.verify()
 
-    def settings(self):
-        name, wanted = self.law.repo.split("/")[1], {**SETTINGS, "description": self.law.description}
-        current = self.github.call("GET", f"repos/{self.law.repo}", missing_ok=True)
+    def create(self):
+        """Create the repository if it does not exist, and return what GitHub knows about it."""
+        repository = self.law.repository
+        current = self.github.call("GET", f"repos/{repository.name}", missing_ok=True)
         if current is None:
-            data = {"name": name, "description": self.law.description, "private": False}
+            name, private = repository.name.split("/")[1], repository.visibility == "private"
+            data = {"name": name, "description": repository.description, "private": private}
             current = self.github.call("POST", "user/repos", data)
             time.sleep(3)
-        if changed := differences(current, wanted):
+        return current
+
+    def settings(self, current):
+        repository = self.law.repository
+        wanted = {**SETTINGS, **{key: getattr(repository, key) for key in ("description", "homepage", "visibility")}}
+        # GitHub returns null for an empty text.
+        if changed := {key: value for key, value in wanted.items() if (current.get(key) or "") != (value or "")}:
             self.change("PATCH", "", changed)
+        if set(current.get("topics") or []) != set(repository.topics):
+            self.change("PUT", "topics", {"names": repository.topics})
         if self.get("actions/permissions")["enabled"]:
             self.change("PUT", "actions/permissions", {"enabled": False})
 
     def check(self, refs):
         """Before changing anything, refuse what would rewrite published history."""
         law, commits = self.law, self.result.commits
-        if "refs/heads/main" in refs:
-            self.git("fetch", "-q", self.remote, "refs/heads/main")
+        branch = law.repository.branch
+        heads = [ref for ref in refs if ref.startswith("refs/heads/")]
+        require(self.main in refs or not heads, f"{law.repository.name} has no {branch}: its branch cannot be renamed")
+        if self.main in refs:
+            self.git("fetch", "-q", self.remote, self.main)
             published = self.git("rev-list", "--reverse", "FETCH_HEAD").split()
             merged = [id for id in law.history if law.proposals[id].state == "merged"]
             for number, commit in enumerate(published):
-                require(number < len(merged), f"main has {len(published)} commits, but the law only {len(merged)}")
+                require(number < len(merged), f"{branch} has {len(published)} commits, but the law only {len(merged)}")
                 require(
                     commit == commits[merged[number]],
-                    f"{merged[number]} would rewrite main. If it is newly merged, use merge_after. "
-                    f"Otherwise delete {law.repo} and publish it again",
+                    f"{merged[number]} would rewrite {branch}. If it is newly merged, use merge_after. "
+                    f"Otherwise delete {law.repository.name} and publish it again",
                 )
         for number, pull in self.pulls.items():
             require(number < len(law.order), f"#{number} is not in the law")
@@ -233,7 +248,7 @@ class Publisher:
             pull = self.change("POST", "pulls", {
                 "title": title,
                 "head": proposal.branch,
-                "base": "main",
+                "base": law.repository.branch,
                 "body": body,
                 "draft": proposal.state == "draft",
             })
@@ -304,7 +319,7 @@ class Publisher:
         commit = self.result.commits[proposal.id]
         if not self.pulls[proposal.number]["merged_at"]:
             self.move(proposal, commit)
-            self.push(f"{commit}:refs/heads/main")
+            self.push(f"{commit}:{self.main}")
         for other in self.law.pull_requests:
             if other.merge_after == proposal.id:
                 self.merge(other)
@@ -355,8 +370,8 @@ class Publisher:
                 state = "merged" if pull["merged_at"] else "draft" if pull["draft"] else pull["state"]
                 if state != proposal.state or pull["head"]["sha"] != self.result.commits[proposal.id]:
                     wrong.append(f"#{pull['number']} is {state}, not {proposal.state}")
-            if self.remote_refs().get("refs/heads/main") != self.result.main:
-                wrong.append("main is behind")
+            if self.remote_refs().get(self.main) != self.result.main:
+                wrong.append(f"{self.law.repository.branch} is behind")
             if not wrong:
                 return
             time.sleep(3)
@@ -364,8 +379,8 @@ class Publisher:
 
 
 def publish(law, result, github=None, remote=""):
-    remote = remote or f"git@github.com:{law.repo}.git"
-    Publisher(law, result, github or GitHub(law.repo), remote).publish()
+    remote = remote or f"git@github.com:{law.repository.name}.git"
+    Publisher(law, result, github or GitHub(law.repository.name), remote).publish()
 
 
 def main():
@@ -375,7 +390,7 @@ def main():
     law = load(args.law)
     with tempfile.TemporaryDirectory() as directory:
         publish(law, build(law, directory))
-    print(f"https://github.com/{law.repo}")
+    print(f"https://github.com/{law.repository.name}")
 
 
 if __name__ == "__main__":

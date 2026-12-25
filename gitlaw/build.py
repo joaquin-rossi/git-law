@@ -117,7 +117,7 @@ def build(law, path):
     require(not path.exists() or not any(path.iterdir()), f"{path} is not empty")
     path.mkdir(parents=True, exist_ok=True)
     git = Git(path)
-    git("init", "-q", "-b", "main")
+    git("init", "-q", "-b", law.repository.branch)
     index = {"GIT_INDEX_FILE": str(path.resolve() / ".git" / "build-index")}
     blobs, commits, heads, versions, trees, parents = {}, {}, {}, {}, {}, {}
     previous = ""  # Last proposal integrated in main.
@@ -181,9 +181,9 @@ def build(law, path):
         if merged:
             previous = id
 
-    git("update-ref", "refs/heads/main", commits[previous])
+    git("update-ref", f"refs/heads/{law.repository.branch}", commits[previous])
     (path / ".git" / "build-index").unlink()
-    git("reset", "-q", "--hard", "main")
+    git("reset", "-q", "--hard", law.repository.branch)
     return Build(path, commits, heads, versions, trees, parents, commits[previous])
 
 
