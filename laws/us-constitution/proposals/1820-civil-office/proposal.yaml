@@ -1,0 +1,23 @@
+title: No federal office for members of Congress
+subject: bar members of Congress from federal office
+procedure: amendment
+state: closed
+author: Thomas Willis Cobb
+base: 1804-president-election
+labels:
+- unverified
+values:
+  congress: 16
+sources:
+- https://amendmentsproject.org/amendments/b016-h18200124co/
+- https://archive.org/details/proposedamendmen00amesrich
+reviews:
+- type: house
+  date: 1820-04-15
+  votes_for: 72
+  votes_against: 87
+  source:
+    name: Voteview
+    url: https://voteview.com/rollcall/RH0160049
+  result: rejected
+  notes: The vote was on ordering its third reading. Ames gives 73–87.

@@ -1,0 +1,22 @@
+title: Balanced budget with a cap on spending
+subject: require a balanced budget and cap spending
+procedure: amendment
+state: closed
+author: Orrin Grant Hatch
+base: 1992-congressional-pay
+milestone: Votes of 2011-12-14
+labels:
+- unverified
+values:
+  congress: 112
+  resolution: S.J.Res. 10
+sources:
+- https://www.govinfo.gov/content/pkg/BILLS-112sjres10is/html/BILLS-112sjres10is.htm
+reviews:
+- type: senate
+  date: 2011-12-14
+  votes_for: 47
+  votes_against: 53
+  source:
+    name: Voteview
+    url: https://voteview.com/rollcall/RS1120229

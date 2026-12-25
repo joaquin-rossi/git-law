@@ -1,0 +1,20 @@
+title: Presidential succession
+subject: complete the presidential succession
+procedure: amendment
+state: closed
+author: George Frisbie Hoar
+base: 1870-suffrage-race
+values:
+  congress: 57
+  resolution: S.J.Res. 1
+sources:
+- https://amendmentsproject.org/amendments/b057-s00001/
+- https://www.govinfo.gov/content/pkg/GPO-CRECB-1902-pt2-v35/pdf/GPO-CRECB-1902-pt2-v35-4-1.pdf
+reviews:
+- type: senate
+  date: 1902-01-30
+  source:
+    name: Congressional Record
+    url: https://www.govinfo.gov/content/pkg/GPO-CRECB-1902-pt2-v35/pdf/GPO-CRECB-1902-pt2-v35-4-1.pdf
+  result: passed
+  notes: Voice vote.

@@ -1,0 +1,20 @@
+title: Prayer in public buildings
+subject: allow voluntary prayer in public buildings
+procedure: amendment
+state: closed
+author: Chalmers Pangburn Wylie
+base: 1971-voting-age
+values:
+  congress: 92
+  resolution: H.J.Res. 191
+sources:
+- https://amendmentsproject.org/amendments/b092-h00191/
+- https://www.govinfo.gov/content/pkg/GPO-CRECB-1971-pt30/pdf/GPO-CRECB-1971-pt30-5-2.pdf
+reviews:
+- type: house
+  date: 1971-11-08
+  votes_for: 240
+  votes_against: 163
+  source:
+    name: Voteview
+    url: https://voteview.com/rollcall/RH0920246

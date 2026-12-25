@@ -1,0 +1,20 @@
+title: Equal rights for women
+subject: guarantee equal rights regardless of sex
+procedure: amendment
+state: closed
+author: Guy Mark Gillette
+base: 1933-prohibition-repeal
+values:
+  congress: 81
+  resolution: S.J.Res. 25
+sources:
+- https://amendmentsproject.org/amendments/b081-s00025/
+- https://www.govinfo.gov/content/pkg/GPO-CRECB-1950-pt1/pdf/GPO-CRECB-1950-pt1-17-1.pdf
+reviews:
+- type: senate
+  date: 1950-01-25
+  votes_for: 63
+  votes_against: 19
+  source:
+    name: Voteview
+    url: https://voteview.com/rollcall/RS0810237

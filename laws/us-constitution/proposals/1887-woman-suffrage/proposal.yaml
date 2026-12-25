@@ -1,0 +1,21 @@
+title: Woman suffrage
+subject: extend the vote to women
+procedure: amendment
+state: closed
+author: Henry William Blair
+base: 1870-suffrage-race
+values:
+  congress: 49
+  resolution: S.J.Res. 5
+sources:
+- https://amendmentsproject.org/amendments/b049-s00005/
+- https://archive.org/details/proposedamendmen00amesrich
+- https://www.govinfo.gov/content/pkg/GPO-CRECB-1887-pt1-v18/pdf/GPO-CRECB-1887-pt1-v18-34-1.pdf
+reviews:
+- type: senate
+  date: 1887-01-25
+  votes_for: 16
+  votes_against: 34
+  source:
+    name: Voteview
+    url: https://voteview.com/rollcall/RS0490350

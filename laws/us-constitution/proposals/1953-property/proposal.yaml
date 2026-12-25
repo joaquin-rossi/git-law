@@ -1,0 +1,20 @@
+title: No taking of private property by the Executive
+subject: bar the Executive from taking property without law
+procedure: amendment
+state: closed
+author: Patrick Anthony McCarran
+base: 1951-two-terms
+values:
+  congress: 83
+  resolution: S.J.Res. 3
+sources:
+- https://amendmentsproject.org/amendments/b083-s00003/
+- https://www.govinfo.gov/content/pkg/GPO-CRECB-1953-pt5/pdf/GPO-CRECB-1953-pt5-14-1.pdf
+reviews:
+- type: senate
+  date: 1953-06-18
+  source:
+    name: Congressional Record
+    url: https://www.govinfo.gov/content/pkg/GPO-CRECB-1953-pt5/pdf/GPO-CRECB-1953-pt5-14-1.pdf
+  result: passed
+  notes: Voice vote.

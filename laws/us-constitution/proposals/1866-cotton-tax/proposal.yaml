@@ -1,0 +1,21 @@
+title: Tax on cotton exports
+subject: allow a tax on cotton exports
+procedure: amendment
+state: closed
+author: Thaddeus Stevens
+base: 1865-abolition
+labels:
+- unverified
+values:
+  congress: 39
+sources:
+- https://amendmentsproject.org/amendments/b039-h18660618st/
+- https://archive.org/details/proposedamendmen00amesrich
+reviews:
+- type: house
+  date: 1866-06-18
+  votes_for: 59
+  votes_against: 61
+  source:
+    name: Voteview
+    url: https://voteview.com/rollcall/RH0390264

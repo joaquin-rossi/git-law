@@ -1,0 +1,23 @@
+title: No payment of war claims to disloyal persons
+subject: forbid paying war claims of disloyal persons
+procedure: amendment
+state: closed
+author: Omar Dwight Conger
+base: 1870-suffrage-race
+milestone: Votes of 1878-06-19
+values:
+  congress: 45
+  resolution: H.J.Res. 201
+sources:
+- https://amendmentsproject.org/amendments/b045-h00201/
+- https://archive.org/details/proposedamendmen00amesrich
+- https://www.govinfo.gov/content/pkg/GPO-CRECB-1878-pt5-v7/pdf/GPO-CRECB-1878-pt5-v7-13-2.pdf
+reviews:
+- type: house
+  date: 1878-06-19
+  votes_for: 145
+  votes_against: 61
+  source:
+    name: Voteview
+    url: https://voteview.com/rollcall/RH0450259
+  notes: The motion was to suspend the rules and pass it.

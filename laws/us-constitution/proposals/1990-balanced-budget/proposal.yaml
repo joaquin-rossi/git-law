@@ -1,0 +1,22 @@
+title: Balanced budget
+subject: require a balanced budget
+procedure: amendment
+state: closed
+author: Charles Walter Stenholm
+base: 1971-voting-age
+labels:
+- unverified
+values:
+  congress: 101
+  resolution: H.J.Res. 268
+sources:
+- https://amendmentsproject.org/amendments/b101-h00268/
+- https://www.govinfo.gov/content/pkg/GPO-CRECB-1990-pt12/pdf/GPO-CRECB-1990-pt12-6-2.pdf
+reviews:
+- type: house
+  date: 1990-07-17
+  votes_for: 279
+  votes_against: 150
+  source:
+    name: Voteview
+    url: https://voteview.com/rollcall/RH1010593

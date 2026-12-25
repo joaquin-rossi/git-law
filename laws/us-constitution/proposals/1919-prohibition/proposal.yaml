@@ -1,0 +1,42 @@
+title: Prohibition of alcohol
+subject: prohibit alcoholic drinks
+procedure: amendment
+state: merged
+author: Morris Sheppard
+in_force: 1920-01-16
+values:
+  congress: 65
+  resolution: S.J.Res. 17
+sources:
+- https://www.archives.gov/founding-docs/amendments-11-27
+- https://www.govinfo.gov/content/pkg/CDOC-110hdoc50/html/CDOC-110hdoc50.htm
+tags:
+- amendment-18
+release: Amendment XVIII
+reviews:
+- type: senate
+  date: 1917-08-01
+  votes_for: 65
+  votes_against: 20
+  source:
+    name: Voteview
+    url: https://voteview.com/rollcall/RS0650121
+- type: house
+  date: 1917-12-17
+  votes_for: 282
+  votes_against: 128
+  source:
+    name: Voteview
+    url: https://voteview.com/rollcall/RH0650061
+- type: senate
+  date: 1917-12-18
+  votes_for: 47
+  votes_against: 8
+  notes: The Senate agreed to the changes of the House. Voteview does not have this vote.
+- type: ratification
+  date: 1919-01-16
+  ratified: 36
+  states: 48
+  source:
+    name: GPO, The Constitution of the United States of America (H. Doc. 110-50)
+    url: https://www.govinfo.gov/content/pkg/CDOC-110hdoc50/html/CDOC-110hdoc50.htm

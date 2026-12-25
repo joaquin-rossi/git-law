@@ -1,0 +1,202 @@
+repository:
+  name: joaquin-rossi/git-law-us-constitution
+  description: The history of the Constitution of the United States in git
+  topics: [constitution, law, united-states]
+
+email_domain: constitution.invalid
+utc_offset: '-05:00'
+
+order:
+  - 1787-constitution
+  - 1791-bill-of-rights
+  - 1794-bank-officers
+  - 1795-state-immunity
+  - 1802-electoral-districts
+  - 1803-designation
+  - 1803-third-term
+  - 1804-president-election
+  - 1811-civil-office
+  - 1813-electoral-districts
+  - 1814-electoral-districts
+  - 1816-senate-term
+  - 1818-electoral-districts
+  - 1819-electoral-districts
+  - 1820-electoral-districts
+  - 1820-civil-office
+  - 1821-electoral-districts
+  - 1822-electoral-districts
+  - 1824-president-election
+  - 1826-third-term
+  - 1842-veto
+  - 1843-judges
+  - 1861-crittenden
+  - 1865-abolition
+  - 1865-rebel-debt
+  - 1866-apportionment
+  - 1866-cotton-tax
+  - 1868-reconstruction
+  - 1869-suffrage
+  - 1870-suffrage-race
+  - 1872-naturalized-president
+  - 1872-naturalized-president-again
+  - 1875-six-year-term
+  - 1876-second-term
+  - 1876-religious-schools
+  - 1876-electoral-count
+  - 1877-war-claims
+  - 1878-war-claims
+  - 1878-war-claims-all
+  - 1886-inauguration
+  - 1887-woman-suffrage
+  - 1888-inauguration
+  - 1888-congress-terms
+  - 1893-congress-terms
+  - 1893-senators
+  - 1894-senators
+  - 1898-succession
+  - 1898-inauguration
+  - 1898-senators
+  - 1900-senators
+  - 1900-trusts
+  - 1902-succession
+  - 1902-inauguration
+  - 1902-senators
+  - 1909-succession
+  - 1910-inauguration
+  - 1911-senators
+  - 1913-six-year-term
+  - 1913-income-tax
+  - 1913-senators-election
+  - 1914-woman-suffrage
+  - 1914-prohibition
+  - 1915-woman-suffrage
+  - 1919-prohibition
+  - 1919-woman-suffrage
+  - 1920-woman-suffrage
+  - 1923-securities
+  - 1923-lame-duck
+  - 1924-securities
+  - 1924-lame-duck
+  - 1926-lame-duck
+  - 1928-lame-duck
+  - 1931-lame-duck
+  - 1932-prohibition-repeal
+  - 1933-lame-duck
+  - 1933-prohibition-repeal
+  - 1934-president-election
+  - 1945-treaties
+  - 1946-equal-rights
+  - 1950-equal-rights
+  - 1950-president-election
+  - 1951-two-terms
+  - 1953-property
+  - 1953-equal-rights
+  - 1954-treaties
+  - 1954-supreme-court
+  - 1954-voting-age
+  - 1954-house-vacancies
+  - 1955-house-vacancies
+  - 1961-district-electors
+  - 1964-poll-tax
+  - 1964-inability
+  - 1965-state-legislatures
+  - 1966-state-legislatures
+  - 1966-school-prayer
+  - 1967-inability
+  - 1969-president-election
+  - 1970-equal-rights
+  - 1971-voting-age
+  - 1971-school-prayer
+  - 1976-district-of-columbia
+  - 1979-president-election
+  - 1979-school-busing
+  - 1982-equal-rights
+  - 1982-balanced-budget
+  - 1982-balanced-budget-house
+  - 1983-abortion
+  - 1983-equal-rights
+  - 1984-school-prayer
+  - 1985-district-of-columbia
+  - 1986-balanced-budget
+  - 1989-flag
+  - 1990-flag
+  - 1990-flag-senate
+  - 1990-balanced-budget
+  - 1992-congressional-pay
+  - 1992-balanced-budget
+  - 1994-balanced-budget
+  - 1994-balanced-budget-house
+  - 1995-term-limits
+  - 1995-flag
+  - 1995-flag-senate
+  - 1996-tax-limitation
+  - 1996-balanced-budget
+  - 1997-term-limits
+  - 1997-balanced-budget
+  - 1997-campaign-finance
+  - 1997-tax-limitation
+  - 1997-flag
+  - 1998-tax-limitation
+  - 1998-religious-freedom
+  - 1998-campaign-finance
+  - 1999-tax-limitation
+  - 1999-flag
+  - 2000-flag
+  - 2000-tax-limitation
+  - 2001-campaign-finance
+  - 2001-tax-limitation
+  - 2001-flag
+  - 2002-tax-limitation
+  - 2003-flag
+  - 2004-house-vacancies
+  - 2004-marriage
+  - 2005-flag
+  - 2006-flag
+  - 2006-marriage
+  - 2011-balanced-budget
+  - 2011-spending-cap
+  - 2011-social-security
+  - 2018-balanced-budget
+  - 2026-balanced-budget
+  - 2026-supreme-court
+  - 2026-citizen-voting
+  - 1789-apportionment
+  - 1810-titles-of-nobility
+  - 1861-corwin
+  - 1924-child-labor
+
+milestones:
+  close:
+    - Votes of 1878-06-19
+    - Votes of 2011-12-14
+  open:
+    - Resolution of 1789-09-25
+    - Votes of 1861-03-02
+
+labels:
+  missing-text:
+    color: d4a72c
+    description: All or part of the official text is missing
+  unverified:
+    color: 8250df
+    description: Some of the data is not confirmed
+
+numbers:
+  thousands: ','
+  decimal: .
+
+procedures:
+  amendment:
+    optional: [congress, resolution]
+    reviews: [house, senate, ratification]
+
+reviews:
+  house:
+    by: House of Representatives
+    optional: [votes_for, votes_against, result, notes, source]
+  senate:
+    by: Senate
+    optional: [votes_for, votes_against, result, notes, source]
+  ratification:
+    by: States
+    optional: [ratified, states, by_conventions, result, notes, source]

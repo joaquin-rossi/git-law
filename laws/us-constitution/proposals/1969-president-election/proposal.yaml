@@ -1,0 +1,20 @@
+title: Direct election of the President, as passed by the House
+subject: elect the President by direct vote
+procedure: amendment
+state: closed
+author: Emanuel Celler
+base: 1967-inability
+values:
+  congress: 91
+  resolution: H.J.Res. 681
+sources:
+- https://amendmentsproject.org/amendments/b091-h00681/
+- https://www.govinfo.gov/content/pkg/GPO-CRECB-1969-pt19/pdf/GPO-CRECB-1969-pt19-6-1.pdf
+reviews:
+- type: house
+  date: 1969-09-18
+  votes_for: 338
+  votes_against: 70
+  source:
+    name: Voteview
+    url: https://voteview.com/rollcall/RH0910083

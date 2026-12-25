@@ -1,0 +1,21 @@
+title: No busing to integrate schools
+subject: bar sending students beyond the nearest school
+procedure: amendment
+state: closed
+author: Ronald Milton Mottl
+base: 1971-voting-age
+values:
+  congress: 96
+  resolution: H.J.Res. 74
+sources:
+- https://amendmentsproject.org/amendments/b096-h00074/
+- https://www.govinfo.gov/content/pkg/GPO-CRECB-1979-pt16/pdf/GPO-CRECB-1979-pt16-3-2.pdf
+reviews:
+- type: house
+  date: 1979-07-24
+  votes_for: 209
+  votes_against: 216
+  source:
+    name: Voteview
+    url: https://voteview.com/rollcall/RH0960341
+  notes: Voteview has 208–216.

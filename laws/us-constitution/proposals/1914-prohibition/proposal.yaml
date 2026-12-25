@@ -1,0 +1,20 @@
+title: Prohibition of alcohol
+subject: prohibit the sale of alcohol
+procedure: amendment
+state: closed
+author: Richmond Pearson Hobson
+base: 1913-senators-election
+values:
+  congress: 63
+  resolution: H.J.Res. 168
+sources:
+- https://amendmentsproject.org/amendments/b063-h00168/
+- https://www.govinfo.gov/content/pkg/GPO-CRECB-1915-pt1-v52/pdf/GPO-CRECB-1915-pt1-v52-14-2.pdf
+reviews:
+- type: house
+  date: 1914-12-22
+  votes_for: 197
+  votes_against: 189
+  source:
+    name: Voteview
+    url: https://voteview.com/rollcall/RH0630228

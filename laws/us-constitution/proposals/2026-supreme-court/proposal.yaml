@@ -1,0 +1,20 @@
+title: Nine justices in the Supreme Court
+subject: fix the Supreme Court at nine justices
+procedure: amendment
+state: closed
+author: Andy Biggs
+base: 1992-congressional-pay
+values:
+  congress: 119
+  resolution: H.J.Res. 1
+sources:
+- https://www.govinfo.gov/content/pkg/BILLS-119hjres1rh/html/BILLS-119hjres1rh.htm
+- https://www.govinfo.gov/content/pkg/CREC-2026-09-02/html/CREC-2026-09-02-pt1-PgH5443-2.htm
+reviews:
+- type: house
+  date: 2026-09-02
+  votes_for: 212
+  votes_against: 206
+  source:
+    name: Voteview
+    url: https://voteview.com/rollcall/RH1190653

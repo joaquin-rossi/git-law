@@ -1,0 +1,20 @@
+title: Protection of the flag
+subject: allow laws against the desecration of the flag
+procedure: amendment
+state: closed
+author: Gerald Brooks Hunt Solomon
+base: 1992-congressional-pay
+values:
+  congress: 105
+  resolution: H.J.Res. 54
+sources:
+- https://www.govinfo.gov/content/pkg/BILLS-105hjres54eh/html/BILLS-105hjres54eh.htm
+- https://www.govinfo.gov/content/pkg/CREC-1997-06-12/html/CREC-1997-06-12-pt1-PgH3726-2.htm
+reviews:
+- type: house
+  date: 1997-06-12
+  votes_for: 310
+  votes_against: 114
+  source:
+    name: Voteview
+    url: https://voteview.com/rollcall/RH1050200

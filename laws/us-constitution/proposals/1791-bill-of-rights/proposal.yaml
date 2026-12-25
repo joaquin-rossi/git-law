@@ -1,0 +1,35 @@
+title: Bill of Rights
+subject: add the Bill of Rights
+procedure: amendment
+state: merged
+author: James Madison
+values:
+  congress: 1
+milestone: Resolution of 1789-09-25
+sources:
+- https://www.archives.gov/founding-docs/bill-of-rights-transcript
+- https://www.govinfo.gov/content/pkg/CDOC-110hdoc50/html/CDOC-110hdoc50.htm
+tags:
+- amendment-10
+release: Bill of Rights
+reviews:
+- type: house
+  date: 1789-09-24
+  votes_for: 37
+  votes_against: 14
+  source:
+    name: Voteview
+    url: https://voteview.com/rollcall/RH0010029
+  notes: The vote was on the twelve articles together.
+- type: senate
+  date: 1789-09-25
+  result: passed
+  notes: The vote was on the twelve articles together. No tally was found.
+- type: ratification
+  date: 1791-12-15
+  ratified: 11
+  states: 14
+  notes: The GPO lists eleven States up to this day. Massachusetts, Georgia and Connecticut ratified it in 1939.
+  source:
+    name: GPO, The Constitution of the United States of America (H. Doc. 110-50)
+    url: https://www.govinfo.gov/content/pkg/CDOC-110hdoc50/html/CDOC-110hdoc50.htm

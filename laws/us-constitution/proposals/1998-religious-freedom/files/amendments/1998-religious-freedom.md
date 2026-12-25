@@ -1,0 +1,3 @@
+# Proposed amendment: Religious Freedom Amendment
+
+To secure the people's right to acknowledge God according to the dictates of conscience: Neither the United States nor any State shall establish any official religion, but the people's right to pray and to recognize their religious beliefs, heritage, or traditions on public property, including schools, shall not be infringed. Neither the United States nor any State shall require any person to join in prayer or other religious activity, prescribe school prayers, discriminate against religion, or deny equal access to a benefit on account of religion.

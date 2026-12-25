@@ -1,0 +1,21 @@
+title: Electors by districts
+subject: elect the presidential electors by districts
+procedure: amendment
+state: closed
+author: James Turner
+base: 1804-president-election
+labels:
+- unverified
+values:
+  congress: 12
+sources:
+- https://amendmentsproject.org/amendments/b012-s18130120tu/
+- https://archive.org/details/proposedamendmen00amesrich
+reviews:
+- type: senate
+  date: 1813-02-18
+  votes_for: 22
+  votes_against: 9
+  source:
+    name: Voteview
+    url: https://voteview.com/rollcall/RS0120177

@@ -1,0 +1,21 @@
+title: Joint meeting to choose the President, and two terms at most
+subject: let a joint meeting of Congress choose the President
+procedure: amendment
+state: closed
+author: Thomas Hart Benton
+base: 1804-president-election
+labels:
+- unverified
+values:
+  congress: 18
+sources:
+- https://amendmentsproject.org/amendments/b018-s18240109be/
+- https://archive.org/details/proposedamendmen00amesrich
+reviews:
+- type: senate
+  date: 1824-01-30
+  votes_for: 36
+  votes_against: 3
+  source:
+    name: Voteview
+    url: https://voteview.com/rollcall/RS0180011

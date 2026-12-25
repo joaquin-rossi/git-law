@@ -1,0 +1,20 @@
+title: Representatives and electors by districts
+subject: elect Representatives and electors by districts
+procedure: amendment
+state: closed
+author: Mahlon Dickerson
+base: 1804-president-election
+labels:
+- missing-text
+values:
+  congress: 17
+sources:
+- https://archive.org/details/proposedamendmen00amesrich
+reviews:
+- type: senate
+  date: 1822-03-11
+  votes_for: 29
+  votes_against: 11
+  source:
+    name: Voteview
+    url: https://voteview.com/rollcall/RS0170018

@@ -1,0 +1,20 @@
+title: No constitutional right to abortion
+subject: deny a constitutional right to abortion
+procedure: amendment
+state: closed
+author: Orrin Grant Hatch
+base: 1971-voting-age
+values:
+  congress: 98
+  resolution: S.J.Res. 3
+sources:
+- https://amendmentsproject.org/amendments/b098-s00003/
+- https://www.govinfo.gov/content/pkg/GPO-CRECB-1983-pt13/pdf/GPO-CRECB-1983-pt13-3-1.pdf
+reviews:
+- type: senate
+  date: 1983-06-28
+  votes_for: 49
+  votes_against: 50
+  source:
+    name: Voteview
+    url: https://voteview.com/rollcall/RS0980169

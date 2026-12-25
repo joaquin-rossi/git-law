@@ -1,0 +1,20 @@
+title: Prayer in public schools
+subject: allow prayer in public schools
+procedure: amendment
+state: closed
+author: James Strom Thurmond
+base: 1971-voting-age
+values:
+  congress: 98
+  resolution: S.J.Res. 73
+sources:
+- https://amendmentsproject.org/amendments/b098-s00073/
+- https://www.govinfo.gov/content/pkg/GPO-CRECB-1984-pt5/pdf/GPO-CRECB-1984-pt5-2-1.pdf
+reviews:
+- type: senate
+  date: 1984-03-20
+  votes_for: 56
+  votes_against: 44
+  source:
+    name: Voteview
+    url: https://voteview.com/rollcall/RS0980405

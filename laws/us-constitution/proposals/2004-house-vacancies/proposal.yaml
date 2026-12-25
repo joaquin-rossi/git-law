@@ -1,0 +1,20 @@
+title: Temporary Representatives after a catastrophe
+subject: fill the House after a catastrophe
+procedure: amendment
+state: closed
+author: Brian Baird
+base: 1992-congressional-pay
+values:
+  congress: 108
+  resolution: H.J.Res. 83
+sources:
+- https://www.govinfo.gov/content/pkg/BILLS-108hjres83rh/html/BILLS-108hjres83rh.htm
+- https://www.govinfo.gov/content/pkg/CREC-2004-06-02/html/CREC-2004-06-02-pt1-PgH3665.htm
+reviews:
+- type: house
+  date: 2004-06-02
+  votes_for: 63
+  votes_against: 353
+  source:
+    name: Voteview
+    url: https://voteview.com/rollcall/RH1080893

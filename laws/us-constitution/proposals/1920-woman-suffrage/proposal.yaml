@@ -1,0 +1,36 @@
+title: Woman suffrage
+subject: extend the vote to women
+procedure: amendment
+state: merged
+author: James Robert Mann
+values:
+  congress: 66
+  resolution: H.J.Res. 1
+sources:
+- https://www.archives.gov/founding-docs/amendments-11-27
+- https://www.govinfo.gov/content/pkg/CDOC-110hdoc50/html/CDOC-110hdoc50.htm
+tags:
+- amendment-19
+release: Amendment XIX
+reviews:
+- type: house
+  date: 1919-05-21
+  votes_for: 304
+  votes_against: 89
+  source:
+    name: Voteview
+    url: https://voteview.com/rollcall/RH0660002
+- type: senate
+  date: 1919-06-04
+  votes_for: 56
+  votes_against: 25
+  source:
+    name: Voteview
+    url: https://voteview.com/rollcall/RS0660013
+- type: ratification
+  date: 1920-08-18
+  ratified: 36
+  states: 48
+  source:
+    name: GPO, The Constitution of the United States of America (H. Doc. 110-50)
+    url: https://www.govinfo.gov/content/pkg/CDOC-110hdoc50/html/CDOC-110hdoc50.htm

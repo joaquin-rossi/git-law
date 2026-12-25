@@ -1,0 +1,22 @@
+title: Direct election of Senators
+subject: elect Senators by the people
+procedure: amendment
+state: closed
+author: John Blaisdell Corliss
+base: 1870-suffrage-race
+labels:
+- unverified
+values:
+  congress: 57
+  resolution: H.J.Res. 41
+sources:
+- https://amendmentsproject.org/amendments/b057-h00041/
+- https://www.govinfo.gov/content/pkg/GPO-CRECB-1902-pt2-v35/pdf/GPO-CRECB-1902-pt2-v35-16-2.pdf
+reviews:
+- type: house
+  date: 1902-02-13
+  source:
+    name: Congressional Record
+    url: https://www.govinfo.gov/content/pkg/GPO-CRECB-1902-pt2-v35/pdf/GPO-CRECB-1902-pt2-v35-16-2.pdf
+  result: passed
+  notes: No tally was found.

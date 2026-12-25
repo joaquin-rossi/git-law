@@ -1,0 +1,20 @@
+title: Protection of the flag
+subject: allow laws against the desecration of the flag
+procedure: amendment
+state: closed
+author: Randall Cunningham
+base: 1992-congressional-pay
+values:
+  congress: 108
+  resolution: H.J.Res. 4
+sources:
+- https://www.govinfo.gov/content/pkg/BILLS-108hjres4eh/html/BILLS-108hjres4eh.htm
+- https://www.govinfo.gov/content/pkg/CREC-2003-06-03/html/CREC-2003-06-03-pt1-PgH4811-4.htm
+reviews:
+- type: house
+  date: 2003-06-03
+  votes_for: 300
+  votes_against: 125
+  source:
+    name: Voteview
+    url: https://voteview.com/rollcall/RH1080233

@@ -1,0 +1,27 @@
+title: Child Labor Amendment
+subject: let Congress regulate child labor
+procedure: amendment
+state: open
+author: Israel Moore Foster
+base: 1920-woman-suffrage
+values:
+  congress: 68
+  resolution: H.J.Res. 184
+sources:
+- https://www.govinfo.gov/content/pkg/CDOC-110hdoc50/html/CDOC-110hdoc50.htm
+- https://www.everycrsreport.com/reports/R47959.html
+reviews:
+- type: house
+  date: 1924-04-26
+  votes_for: 297
+  votes_against: 69
+  source:
+    name: Voteview
+    url: https://voteview.com/rollcall/RH0680064
+- type: senate
+  date: 1924-06-02
+  votes_for: 61
+  votes_against: 23
+  source:
+    name: Voteview
+    url: https://voteview.com/rollcall/RS0680148

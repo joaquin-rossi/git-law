@@ -1,0 +1,22 @@
+title: Equal rights for women
+subject: guarantee equal rights regardless of sex
+procedure: amendment
+state: closed
+author: John Marshall Butler
+base: 1951-two-terms
+labels:
+- unverified
+values:
+  congress: 83
+  resolution: S.J.Res. 49
+sources:
+- https://amendmentsproject.org/amendments/b083-s00049/
+- https://www.govinfo.gov/content/pkg/GPO-CRECB-1953-pt7/pdf/GPO-CRECB-1953-pt7-4-1.pdf
+reviews:
+- type: senate
+  date: 1953-07-16
+  votes_for: 73
+  votes_against: 11
+  source:
+    name: Voteview
+    url: https://voteview.com/rollcall/RS0830066

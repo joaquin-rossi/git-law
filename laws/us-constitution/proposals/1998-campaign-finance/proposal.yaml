@@ -1,0 +1,21 @@
+title: Limits on campaign money
+subject: allow limits on campaign money
+procedure: amendment
+state: closed
+author: Thomas Dale DeLay
+base: 1992-congressional-pay
+labels:
+- unverified
+values:
+  congress: 105
+  resolution: H.J.Res. 119
+sources:
+- https://www.govinfo.gov/content/pkg/BILLS-105hjres119ih/html/BILLS-105hjres119ih.htm
+reviews:
+- type: house
+  date: 1998-06-11
+  votes_for: 29
+  votes_against: 345
+  source:
+    name: Voteview
+    url: https://voteview.com/rollcall/RH1050854

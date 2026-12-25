@@ -1,0 +1,42 @@
+title: Two terms at most for the President
+subject: limit the President to two terms
+procedure: amendment
+state: merged
+author: Earl Cory Michener
+values:
+  congress: 80
+  resolution: H.J.Res. 27
+sources:
+- https://www.archives.gov/founding-docs/amendments-11-27
+- https://www.govinfo.gov/content/pkg/CDOC-110hdoc50/html/CDOC-110hdoc50.htm
+tags:
+- amendment-22
+release: Amendment XXII
+reviews:
+- type: house
+  date: 1947-02-06
+  votes_for: 285
+  votes_against: 121
+  source:
+    name: Voteview
+    url: https://voteview.com/rollcall/RH0800003
+  notes: Voteview has 285–122.
+- type: senate
+  date: 1947-03-12
+  votes_for: 59
+  votes_against: 23
+  source:
+    name: Voteview
+    url: https://voteview.com/rollcall/RS0800019
+- type: house
+  date: 1947-03-21
+  votes_for: 81
+  votes_against: 29
+  notes: The House agreed to the changes of the Senate. Voteview does not have this vote.
+- type: ratification
+  date: 1951-02-27
+  ratified: 36
+  states: 48
+  source:
+    name: GPO, The Constitution of the United States of America (H. Doc. 110-50)
+    url: https://www.govinfo.gov/content/pkg/CDOC-110hdoc50/html/CDOC-110hdoc50.htm

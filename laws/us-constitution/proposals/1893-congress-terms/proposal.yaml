@@ -1,0 +1,24 @@
+title: Congress to start in January
+subject: end the terms of Congress on December 31
+procedure: amendment
+state: closed
+author: William Henry Crain
+base: 1870-suffrage-race
+labels:
+- unverified
+values:
+  congress: 52
+  resolution: H.J.Res. 98
+sources:
+- https://amendmentsproject.org/amendments/b052-h00098/
+- https://www.govinfo.gov/content/pkg/GPO-CRECB-1893-pt1-v24/pdf/GPO-CRECB-1893-pt1-v24-19-2.pdf
+reviews:
+- type: house
+  date: 1893-01-09
+  votes_for: 49
+  votes_against: 128
+  source:
+    name: Voteview
+    url: https://voteview.com/rollcall/RH0520242
+  result: rejected
+  notes: The vote was on ordering its third reading.

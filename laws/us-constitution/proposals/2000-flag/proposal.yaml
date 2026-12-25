@@ -1,0 +1,20 @@
+title: Protection of the flag
+subject: allow laws against the desecration of the flag
+procedure: amendment
+state: closed
+author: Orrin Grant Hatch
+base: 1992-congressional-pay
+values:
+  congress: 106
+  resolution: S.J.Res. 14
+sources:
+- https://www.govinfo.gov/content/pkg/BILLS-106sjres14rs/html/BILLS-106sjres14rs.htm
+- https://www.govinfo.gov/content/pkg/CREC-2000-03-29/html/CREC-2000-03-29-pt1-PgS1833-7.htm
+reviews:
+- type: senate
+  date: 2000-03-29
+  votes_for: 63
+  votes_against: 37
+  source:
+    name: Voteview
+    url: https://voteview.com/rollcall/RS1060422

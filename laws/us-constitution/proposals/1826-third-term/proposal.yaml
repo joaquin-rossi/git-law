@@ -1,0 +1,21 @@
+title: Two terms at most for the President
+subject: limit the President to two terms
+procedure: amendment
+state: closed
+author: Mahlon Dickerson
+base: 1804-president-election
+labels:
+- unverified
+values:
+  congress: 19
+sources:
+- https://amendmentsproject.org/amendments/b019-s18251219di/
+- https://archive.org/details/proposedamendmen00amesrich
+reviews:
+- type: senate
+  date: 1826-04-03
+  votes_for: 32
+  votes_against: 7
+  source:
+    name: Voteview
+    url: https://voteview.com/rollcall/RS0190072

@@ -1,0 +1,20 @@
+title: Only citizens vote in federal elections
+subject: let only citizens vote in federal elections
+procedure: amendment
+state: closed
+author: Laurel Lee
+base: 1992-congressional-pay
+values:
+  congress: 119
+  resolution: H.J.Res. 152
+sources:
+- https://www.govinfo.gov/content/pkg/BILLS-119hjres152ih/html/BILLS-119hjres152ih.htm
+- https://www.govinfo.gov/content/pkg/CREC-2026-12-16/html/CREC-2026-12-16-pt1-PgH7271-2.htm
+reviews:
+- type: house
+  date: 2026-12-16
+  votes_for: 250
+  votes_against: 173
+  source:
+    name: Voteview
+    url: https://voteview.com/rollcall/RH1190732

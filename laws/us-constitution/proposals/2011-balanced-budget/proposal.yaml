@@ -1,0 +1,22 @@
+title: Balanced budget, as voted by the House in 2011
+subject: require a balanced budget
+procedure: amendment
+state: closed
+author: Robert William Goodlatte
+base: 1992-congressional-pay
+labels:
+- unverified
+values:
+  congress: 112
+  resolution: H.J.Res. 2
+sources:
+- https://www.govinfo.gov/content/pkg/BILLS-112hjres2ih/html/BILLS-112hjres2ih.htm
+reviews:
+- type: house
+  date: 2011-11-18
+  votes_for: 261
+  votes_against: 165
+  source:
+    name: Voteview
+    url: https://voteview.com/rollcall/RH1120854
+  notes: The motion was to suspend the rules and pass it.

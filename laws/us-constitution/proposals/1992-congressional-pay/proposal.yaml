@@ -1,0 +1,34 @@
+title: Changes in congressional pay wait for an election
+subject: delay changes in congressional pay
+procedure: amendment
+state: merged
+author: James Madison
+values:
+  congress: 1
+milestone: Resolution of 1789-09-25
+sources:
+- https://www.archives.gov/founding-docs/amendments-11-27
+- https://www.govinfo.gov/content/pkg/CDOC-110hdoc50/html/CDOC-110hdoc50.htm
+tags:
+- amendment-27
+release: Amendment XXVII
+reviews:
+- type: house
+  date: 1789-09-24
+  votes_for: 37
+  votes_against: 14
+  source:
+    name: Voteview
+    url: https://voteview.com/rollcall/RH0010029
+  notes: The vote was on the twelve articles together.
+- type: senate
+  date: 1789-09-25
+  result: passed
+  notes: The vote was on the twelve articles together. No tally was found.
+- type: ratification
+  date: 1992-05-07
+  states: 50
+  notes: The GPO says "40 of 50", but it lists 39 States. Thirty-eight were needed.
+  source:
+    name: GPO, The Constitution of the United States of America (H. Doc. 110-50)
+    url: https://www.govinfo.gov/content/pkg/CDOC-110hdoc50/html/CDOC-110hdoc50.htm

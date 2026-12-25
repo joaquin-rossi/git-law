@@ -1,0 +1,54 @@
+title: Suffrage without distinction of race
+subject: protect the vote from discrimination by race
+procedure: amendment
+state: merged
+author: John Brooks Henderson
+values:
+  congress: 40
+  resolution: S.J.Res. 8
+sources:
+- https://www.archives.gov/founding-docs/amendments-11-27
+- https://www.govinfo.gov/content/pkg/CDOC-110hdoc50/html/CDOC-110hdoc50.htm
+tags:
+- amendment-15
+release: Amendment XV
+reviews:
+- type: senate
+  date: 1869-02-17
+  votes_for: 35
+  votes_against: 11
+  source:
+    name: Voteview
+    url: https://voteview.com/rollcall/RS0400671
+- type: house
+  date: 1869-02-20
+  votes_for: 139
+  votes_against: 37
+  source:
+    name: Voteview
+    url: https://voteview.com/rollcall/RH0400647
+  notes: Ames gives 140–37.
+- type: house
+  date: 1869-02-25
+  votes_for: 143
+  votes_against: 44
+  source:
+    name: Voteview
+    url: https://voteview.com/rollcall/RH0400666
+  notes: The House agreed to the conference report. Other sources give 144–44.
+- type: senate
+  date: 1869-02-26
+  votes_for: 39
+  votes_against: 13
+  source:
+    name: Voteview
+    url: https://voteview.com/rollcall/RS0400688
+  notes: The Senate agreed to the conference report.
+- type: ratification
+  date: 1870-02-03
+  ratified: 29
+  states: 37
+  notes: New York had withdrawn its ratification. If that counts, the date would be 1870-02-17.
+  source:
+    name: GPO, The Constitution of the United States of America (H. Doc. 110-50)
+    url: https://www.govinfo.gov/content/pkg/CDOC-110hdoc50/html/CDOC-110hdoc50.htm

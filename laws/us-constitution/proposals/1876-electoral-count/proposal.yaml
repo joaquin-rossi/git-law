@@ -1,0 +1,23 @@
+title: Supreme Court to settle the electoral count
+subject: let the Supreme Court settle the electoral count
+procedure: amendment
+state: closed
+author: George Franklin Edmunds
+base: 1870-suffrage-race
+labels:
+- missing-text
+values:
+  congress: 44
+  resolution: S.J.Res. 10
+sources:
+- https://amendmentsproject.org/amendments/b044-s00010/
+- https://archive.org/details/proposedamendmen00amesrich
+- https://www.govinfo.gov/content/pkg/GPO-CRECB-1877-pt1-v5/pdf/GPO-CRECB-1877-pt1-v5-8-1.pdf
+reviews:
+- type: senate
+  date: 1876-12-13
+  votes_for: 14
+  votes_against: 31
+  source:
+    name: Voteview
+    url: https://voteview.com/rollcall/RS0440358

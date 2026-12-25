@@ -1,0 +1,45 @@
+title: Direct election of Senators
+subject: elect Senators by the people
+procedure: amendment
+state: merged
+author: William Waller Rucker
+values:
+  congress: 62
+  resolution: H.J.Res. 39
+sources:
+- https://www.archives.gov/founding-docs/amendments-11-27
+- https://www.govinfo.gov/content/pkg/CDOC-110hdoc50/html/CDOC-110hdoc50.htm
+tags:
+- amendment-17
+release: Amendment XVII
+reviews:
+- type: house
+  date: 1911-04-13
+  votes_for: 296
+  votes_against: 16
+  source:
+    name: Voteview
+    url: https://voteview.com/rollcall/RH0620005
+  notes: Voteview has 297–15.
+- type: senate
+  date: 1911-06-12
+  votes_for: 64
+  votes_against: 24
+  source:
+    name: Voteview
+    url: https://voteview.com/rollcall/RS0620026
+- type: house
+  date: 1912-05-13
+  votes_for: 238
+  votes_against: 39
+  source:
+    name: Voteview
+    url: https://voteview.com/rollcall/RH0620131
+  notes: The House agreed to the changes of the Senate.
+- type: ratification
+  date: 1913-04-08
+  ratified: 36
+  states: 48
+  source:
+    name: GPO, The Constitution of the United States of America (H. Doc. 110-50)
+    url: https://www.govinfo.gov/content/pkg/CDOC-110hdoc50/html/CDOC-110hdoc50.htm

@@ -1,0 +1,38 @@
+title: End of Prohibition
+subject: repeal the prohibition of alcohol
+procedure: amendment
+state: merged
+author: John James Blaine
+values:
+  congress: 72
+  resolution: S.J.Res. 211
+sources:
+- https://www.archives.gov/founding-docs/amendments-11-27
+- https://www.govinfo.gov/content/pkg/CDOC-110hdoc50/html/CDOC-110hdoc50.htm
+tags:
+- amendment-21
+release: Amendment XXI
+reviews:
+- type: senate
+  date: 1933-02-16
+  votes_for: 63
+  votes_against: 23
+  source:
+    name: Voteview
+    url: https://voteview.com/rollcall/RS0720272
+- type: house
+  date: 1933-02-20
+  votes_for: 289
+  votes_against: 121
+  source:
+    name: Voteview
+    url: https://voteview.com/rollcall/RH0720112
+  notes: The motion was to suspend the rules and pass it.
+- type: ratification
+  date: 1933-12-05
+  ratified: 36
+  states: 48
+  by_conventions: true
+  source:
+    name: GPO, The Constitution of the United States of America (H. Doc. 110-50)
+    url: https://www.govinfo.gov/content/pkg/CDOC-110hdoc50/html/CDOC-110hdoc50.htm

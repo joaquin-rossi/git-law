@@ -1,0 +1,20 @@
+title: Temporary Representatives after a disaster
+subject: fill the House after a disaster
+procedure: amendment
+state: closed
+author: Carey Estes Kefauver
+base: 1951-two-terms
+values:
+  congress: 84
+  resolution: S.J.Res. 8
+sources:
+- https://amendmentsproject.org/amendments/b084-s00008/
+- https://www.govinfo.gov/content/pkg/GPO-CRECB-1955-pt5/pdf/GPO-CRECB-1955-pt5-10-1.pdf
+reviews:
+- type: senate
+  date: 1955-05-19
+  votes_for: 76
+  votes_against: 3
+  source:
+    name: Voteview
+    url: https://voteview.com/rollcall/RS0840038

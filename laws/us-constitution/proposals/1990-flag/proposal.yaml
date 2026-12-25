@@ -1,0 +1,21 @@
+title: Protection of the flag, as voted by the House in 1990
+subject: allow laws against the desecration of the flag
+procedure: amendment
+state: closed
+author: Robert Henry Michel
+base: 1971-voting-age
+values:
+  congress: 101
+  resolution: H.J.Res. 350
+sources:
+- https://amendmentsproject.org/amendments/b101-h00350/
+- https://www.govinfo.gov/content/pkg/GPO-CRECB-1990-pt11/pdf/GPO-CRECB-1990-pt11-1-2.pdf
+reviews:
+- type: house
+  date: 1990-06-21
+  votes_for: 254
+  votes_against: 177
+  source:
+    name: Voteview
+    url: https://voteview.com/rollcall/RH1010550
+  notes: The motion was to suspend the rules and pass it.

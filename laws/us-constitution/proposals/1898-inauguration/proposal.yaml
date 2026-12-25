@@ -1,0 +1,20 @@
+title: Inauguration on May 4
+subject: move the start of terms to May 4
+procedure: amendment
+state: closed
+author: George Frisbie Hoar
+base: 1870-suffrage-race
+values:
+  congress: 55
+  resolution: S.J.Res. 83
+sources:
+- https://amendmentsproject.org/amendments/b055-s00083/
+- https://www.govinfo.gov/content/pkg/GPO-CRECB-1898-pt5-v31/pdf/GPO-CRECB-1898-pt5-v31-19-1.pdf
+reviews:
+- type: senate
+  date: 1898-05-10
+  votes_for: 39
+  votes_against: 10
+  source:
+    name: Voteview
+    url: https://voteview.com/rollcall/RS0550262

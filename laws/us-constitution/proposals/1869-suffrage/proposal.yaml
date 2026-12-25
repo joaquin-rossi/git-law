@@ -1,0 +1,38 @@
+title: Suffrage without distinction of race, as passed by the House
+subject: protect the vote from discrimination by race
+procedure: amendment
+state: closed
+author: George Sewel Boutwell
+base: 1868-reconstruction
+labels:
+- unverified
+values:
+  congress: 40
+  resolution: H.J.Res. 402
+sources:
+- https://amendmentsproject.org/amendments/b040-h00402/
+- https://archive.org/details/proposedamendmen00amesrich
+reviews:
+- type: house
+  date: 1869-01-30
+  votes_for: 150
+  votes_against: 42
+  source:
+    name: Voteview
+    url: https://voteview.com/rollcall/RH0400576
+- type: senate
+  date: 1869-02-10
+  votes_for: 40
+  votes_against: 16
+  source:
+    name: Voteview
+    url: https://voteview.com/rollcall/RS0400634
+  notes: The Senate passed it with a text of its own, which this branch does not include.
+- type: senate
+  date: 1869-02-17
+  votes_for: 31
+  votes_against: 27
+  source:
+    name: Voteview
+    url: https://voteview.com/rollcall/RS0400656
+  notes: The Senate withdrew its amendments, 33–24, and then rejected the text of the House.

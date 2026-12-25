@@ -1,0 +1,20 @@
+title: Balanced budget
+subject: limit spending to the average of past receipts
+procedure: amendment
+state: closed
+author: Andy Biggs
+base: 1992-congressional-pay
+values:
+  congress: 119
+  resolution: H.J.Res. 139
+sources:
+- https://www.govinfo.gov/content/pkg/BILLS-119hjres139rh/html/BILLS-119hjres139rh.htm
+- https://www.govinfo.gov/content/pkg/CREC-2026-03-18/html/CREC-2026-03-18-pt1-PgH2560-8.htm
+reviews:
+- type: house
+  date: 2026-03-18
+  votes_for: 211
+  votes_against: 207
+  source:
+    name: Voteview
+    url: https://voteview.com/rollcall/RH1190455

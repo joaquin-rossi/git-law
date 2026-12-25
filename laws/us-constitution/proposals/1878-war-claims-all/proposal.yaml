@@ -1,0 +1,21 @@
+title: No payment of any war claim
+subject: forbid paying any war claim
+procedure: amendment
+state: closed
+author: Mr. Turney
+base: 1870-suffrage-race
+milestone: Votes of 1878-06-19
+values:
+  congress: 45
+sources:
+- https://archive.org/details/proposedamendmen00amesrich
+- https://www.govinfo.gov/content/pkg/GPO-CRECB-1878-pt5-v7/pdf/GPO-CRECB-1878-pt5-v7-13-2.pdf
+reviews:
+- type: house
+  date: 1878-06-19
+  votes_for: 24
+  votes_against: 133
+  source:
+    name: Voteview
+    url: https://voteview.com/rollcall/RH0450260
+  notes: The motion was to suspend the rules and pass it. The Congressional Record prints 24–134.

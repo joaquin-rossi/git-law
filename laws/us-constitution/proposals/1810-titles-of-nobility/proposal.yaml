@@ -1,0 +1,26 @@
+title: Loss of citizenship for titles of nobility
+subject: strip citizenship for foreign titles of nobility
+procedure: amendment
+state: open
+author: Philip Reed
+base: 1804-president-election
+values:
+  congress: 11
+sources:
+- https://www.govinfo.gov/content/pkg/CDOC-110hdoc50/html/CDOC-110hdoc50.htm
+- https://www.everycrsreport.com/reports/R47959.html
+reviews:
+- type: senate
+  date: 1810-04-27
+  votes_for: 19
+  votes_against: 5
+  source:
+    name: Voteview
+    url: https://voteview.com/rollcall/RS0110102
+- type: house
+  date: 1810-05-01
+  votes_for: 87
+  votes_against: 3
+  source:
+    name: Voteview
+    url: https://voteview.com/rollcall/RH0110188

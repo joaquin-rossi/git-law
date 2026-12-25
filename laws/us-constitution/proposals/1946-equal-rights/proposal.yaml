@@ -1,0 +1,20 @@
+title: Equal rights for women
+subject: guarantee equal rights regardless of sex
+procedure: amendment
+state: closed
+author: George Lovic Pierce Radcliffe
+base: 1933-prohibition-repeal
+values:
+  congress: 79
+  resolution: S.J.Res. 61
+sources:
+- https://amendmentsproject.org/amendments/b079-s00061/
+- https://www.govinfo.gov/content/pkg/GPO-CRECB-1946-pt8/pdf/GPO-CRECB-1946-pt8-1-1.pdf
+reviews:
+- type: senate
+  date: 1946-07-19
+  votes_for: 38
+  votes_against: 35
+  source:
+    name: Voteview
+    url: https://voteview.com/rollcall/RS0790228

@@ -1,0 +1,22 @@
+title: Inauguration on April 30
+subject: move the start of terms to April 30
+procedure: amendment
+state: closed
+author: Joseph Warren Keifer
+base: 1870-suffrage-race
+labels:
+- unverified
+values:
+  congress: 61
+  resolution: H.J.Res. 190
+sources:
+- https://amendmentsproject.org/amendments/b061-h00190/
+- https://www.govinfo.gov/content/pkg/GPO-CRECB-1910-pt6-v45/pdf/GPO-CRECB-1910-pt6-v45-13-2.pdf
+reviews:
+- type: house
+  date: 1910-05-16
+  votes_for: 138
+  votes_against: 72
+  source:
+    name: Voteview
+    url: https://voteview.com/rollcall/RH0610110

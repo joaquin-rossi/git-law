@@ -1,0 +1,29 @@
+title: Abolition of the electors
+subject: split the electoral votes in proportion
+procedure: amendment
+state: closed
+author: Henry Cabot Lodge Jr.
+base: 1933-prohibition-repeal
+values:
+  congress: 81
+  resolution: S.J.Res. 2
+sources:
+- https://amendmentsproject.org/amendments/b081-s00002/
+- https://www.govinfo.gov/content/pkg/GPO-CRECB-1950-pt1/pdf/GPO-CRECB-1950-pt1-22-1.pdf
+- https://www.govinfo.gov/content/pkg/GPO-CRECB-1950-pt8/pdf/GPO-CRECB-1950-pt8-4-2.pdf
+reviews:
+- type: senate
+  date: 1950-02-01
+  votes_for: 64
+  votes_against: 27
+  source:
+    name: Voteview
+    url: https://voteview.com/rollcall/RS0810242
+- type: house
+  date: 1950-07-17
+  votes_for: 134
+  votes_against: 210
+  source:
+    name: Voteview
+    url: https://voteview.com/rollcall/RH0810211
+  notes: The motion was to suspend the rules and pass it.

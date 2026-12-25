@@ -1,0 +1,20 @@
+title: Congress members for the District of Columbia
+subject: give the District of Columbia seats in Congress
+procedure: amendment
+state: closed
+author: Walter Edward Fauntroy
+base: 1971-voting-age
+values:
+  congress: 94
+  resolution: H.J.Res. 280
+sources:
+- https://amendmentsproject.org/amendments/b094-h00280/
+- https://www.govinfo.gov/content/pkg/GPO-CRECB-1976-pt6/pdf/GPO-CRECB-1976-pt6-6-2.pdf
+reviews:
+- type: house
+  date: 1976-03-23
+  votes_for: 229
+  votes_against: 181
+  source:
+    name: Voteview
+    url: https://voteview.com/rollcall/RH0940702

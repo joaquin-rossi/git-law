@@ -1,0 +1,22 @@
+title: No civil office for members of Congress
+subject: bar members of Congress from civil office
+procedure: amendment
+state: closed
+author: Nathaniel Macon
+base: 1804-president-election
+labels:
+- unverified
+values:
+  congress: 11
+sources:
+- https://amendmentsproject.org/amendments/b011-h18101210ma/
+- https://archive.org/details/proposedamendmen00amesrich
+reviews:
+- type: house
+  date: 1811-02-04
+  votes_for: 71
+  votes_against: 40
+  source:
+    name: Voteview
+    url: https://voteview.com/rollcall/RH0110222
+  notes: The Speaker declared it lost, for lack of two thirds.

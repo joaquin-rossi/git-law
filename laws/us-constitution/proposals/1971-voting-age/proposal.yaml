@@ -1,0 +1,37 @@
+title: Vote at eighteen
+subject: lower the voting age to eighteen
+procedure: amendment
+state: merged
+author: Jennings Randolph
+values:
+  congress: 92
+  resolution: S.J.Res. 7
+sources:
+- https://www.archives.gov/founding-docs/amendments-11-27
+- https://www.govinfo.gov/content/pkg/CDOC-110hdoc50/html/CDOC-110hdoc50.htm
+tags:
+- amendment-26
+release: Amendment XXVI
+reviews:
+- type: senate
+  date: 1971-03-10
+  votes_for: 94
+  votes_against: 0
+  source:
+    name: Voteview
+    url: https://voteview.com/rollcall/RS0920012
+- type: house
+  date: 1971-03-23
+  votes_for: 401
+  votes_against: 19
+  source:
+    name: Voteview
+    url: https://voteview.com/rollcall/RH0920016
+  notes: Voteview has 400–19.
+- type: ratification
+  date: 1971-07-01
+  states: 50
+  notes: The GPO says "39 of 50". Thirty-eight were needed.
+  source:
+    name: GPO, The Constitution of the United States of America (H. Doc. 110-50)
+    url: https://www.govinfo.gov/content/pkg/CDOC-110hdoc50/html/CDOC-110hdoc50.htm
