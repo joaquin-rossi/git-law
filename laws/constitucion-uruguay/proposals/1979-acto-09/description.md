@@ -10,10 +10,7 @@ Uno de los diecinueve actos institucionales con los que la dictadura gobernó po
 
 Poder Ejecutivo. Firma Aparicio Méndez.
 
-## Por verificar
-
-La página de IMPO titulada «original» ya trae el artículo 42 y el plazo de cinco años del 35 como los dejó el Acto 13. Falta cotejar esos dos artículos con el Diario Oficial.
-
 ## Fuentes
 
-- [Texto: IMPO](https://www.impo.com.uy/bases/actos-institucionales-originales/9-1979)
+- [Texto: IMPO](https://www.impo.com.uy/bases/actos-institucionales-originales/9-1979). Su versión «original» ya trae cambios posteriores, así que los artículos 35, 40, 42, 43, 44, 47, 55 y 56 salen del Diario Oficial.
+- [Imagen: Diario Oficial, 1979-10-25](https://www.impo.com.uy/diariooficial/1979/10/25/1)

@@ -3,11 +3,10 @@ subject: revertir las reglas de elección presidencial de 1938
 procedure: corte-electoral
 state: merged
 author: Corte Electoral
-labels:
-  - por-verificar
 tags:
   - golpe-1942
 sources:
+  - https://web.archive.org/web/2020id_/https://archivos.juridicas.unam.mx/www/bjv/libros/4/1739/11.pdf
   - https://web.archive.org/web/20110130141016/http://www.parlamento.gub.uy/constituciones/const934.htm
 restore_from: 1934-constitucion
 restore:

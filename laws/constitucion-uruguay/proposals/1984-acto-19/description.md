@@ -6,13 +6,11 @@ Convoca a elecciones para el 1984-11-25 y dispone el regreso de la Constitución
 
 Recoge el acuerdo entre las Fuerzas Armadas y los partidos en el Club Naval. El Partido Nacional no participó.
 
+Según su artículo 6, la Constitución de 1967 vuelve a regir en 1985, y las normas transitorias duran hasta el 1986-03-01. Por eso esos cambios van en ramas aparte: {pr:1985-vuelta-1967} y {pr:1986-fin-acto-19}.
+
 ## Impulsores
 
 Poder Ejecutivo. Firma Gregorio Álvarez.
-
-## Por verificar
-
-La Constitución de 1967 no vuelve hasta 1985, por eso sus cambios van en ramas aparte: {pr:1985-vuelta-1967} y {pr:1986-fin-acto-19}. Falta confirmar esa lectura del calendario.
 
 ## Fuentes
 

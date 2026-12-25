@@ -5,8 +5,6 @@ state: merged
 in_force: 1943-02-15
 author: Alfredo Baldomir
 milestone: Plebiscito del 1942-11-29
-labels:
-  - por-verificar
 tags:
   - v1942
 release: Constitución de 1942

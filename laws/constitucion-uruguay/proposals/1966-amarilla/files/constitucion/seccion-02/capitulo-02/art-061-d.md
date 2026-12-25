@@ -1,0 +1,3 @@
+# Artículo sin número
+
+En el Poder Legislativo, el Poder Judicial, los diversos Ministerios del Poder Ejecutivo, el Tribunal de lo Contencioso Administrativo, la Corte Electoral, el Tribunal de Cuentas, los Entes Autónomos, los Servicios Descentralizados y los Gobiernos Departamentales, se constituirán Comisiones Representativas de los personales respectivos, las que deberán ser oídas en todo lo relacionado con el cumplimiento de las normas de la Ley o del Estatuto, el estudio del ordenamiento presupuestal, la organización de los servicios, la reglamentación del trabajo y la aplicación de medidas disciplinarias.

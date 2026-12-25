@@ -5,8 +5,6 @@ state: merged
 in_force: 1986-03-01
 author: Poder Ejecutivo
 milestone: Dictadura 1973–1985
-labels:
-  - por-verificar
 sources:
   - https://www.impo.com.uy/bases/decreto-constitucional/19-1984
 delete:

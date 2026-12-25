@@ -7,7 +7,12 @@
 - Directores de entes elegidos en parte por el personal.
 - Fin de las reformas por dos quintos de la Asamblea y por ley constitucional.
 
-No se encontró el texto oficial. La rama solo agrega una ficha, `propuestas/1966-amarilla.md`.
+- Salario mínimo nacional, jornada de 8 horas, derecho de huelga y fueros sindicales.
+- Ingreso a la Administración por concurso.
+- Jubilación no menor al 85 % del salario.
+- Fin de las medidas prontas de seguridad.
+
+El texto es el que publicó *El Popular* el 1966-02-25, al empezar la campaña. Los artículos nuevos no tenían número: se llaman `art-032-a`, `art-032-b`, etc., según el artículo al que reemplazan o siguen. El proyecto dejaba la renumeración para después del plebiscito.
 
 ## Contexto
 
@@ -23,5 +28,6 @@ Movimiento de Trabajadores y Sectores Populares, con el FIDEL.
 
 ## Fuentes
 
+- [Texto: *El Popular*, 1966-02-25, en Sitios de Memoria Uruguay](https://sitiosdememoria.uy/sites/default/files/2026-08/19/reforma-de-la-constitucion_f25-2-1966.pdf)
 - [sudd.ch: resultado y antecedentes](https://www.sudd.ch/event.php?lang=en&id=uy011966)
 - [O. Fuentes, documento de trabajo, Udelar](https://cienciassociales.edu.uy/wp-content/uploads/2019/08/3_DT-Fuentes-Omar_Configuraciones-causales-en-las-ref.-const.-Uruguay-1917-2017_FINAL.pdf)

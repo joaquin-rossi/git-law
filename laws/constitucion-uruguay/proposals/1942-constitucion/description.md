@@ -3,6 +3,7 @@
 - Senado por representación proporcional integral (art. 86). Termina el reparto de quince y quince.
 - Los ministerios dejan de repartirse entre dos partidos.
 - Quita los artículos 88, 164 y 179 y agrega el 282. El resto se renumera.
+- Los artículos 31 y 60 siguen como en 1934. La edición del Parlamento los trae distintos, pero ni el Decreto-Ley ni la edición de Gros Espiell y Esteva Gallicchio registran ese cambio.
 
 ## Contexto
 
@@ -16,12 +17,9 @@ Alfredo Baldomir. En contra, el herrerismo.
 
 - Decreto-Ley: 1942-05-29
 
-## Por verificar
-
-La edición del Parlamento cambia además los artículos 31 y 60, que el Decreto-Ley no menciona. Se dejaron como en 1934. Tampoco se registran diferencias que solo son de puntuación o tildes entre ediciones.
-
 ## Fuentes
 
+- [Texto cotejado: H. Gros Espiell y E. Esteva Gallicchio, UNAM](https://web.archive.org/web/2020id_/https://archivos.juridicas.unam.mx/www/bjv/libros/4/1739/13.pdf)
 - [Lista de cambios: Decreto-Ley 10.166, IMPO](https://www.impo.com.uy/bases/decretos-ley/10166-1942)
 - [Texto: Parlamento del Uruguay, copia en Internet Archive](https://web.archive.org/web/20101123001840/http://www.parlamento.gub.uy/Constituciones/Const942.htm)
 - [Decreto-Ley 10.167, IMPO](https://www.impo.com.uy/bases/decretos-ley/10167-1942)

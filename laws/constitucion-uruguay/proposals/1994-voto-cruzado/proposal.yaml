@@ -5,22 +5,35 @@ state: closed
 author: Asamblea General
 base: 1989-jubilaciones
 milestone: Plebiscito del 1994-08-28
-labels:
-  - texto-pendiente
 sources:
+  - https://web.archive.org/web/20070702064710/http://www.parlamento.gub.uy:80/sesiones/AccesoSesiones.asp?Url=/sesiones/diarios/senado/html/19940608s0018.htm
   - https://www.sudd.ch/event.php?lang=en&id=uy011994
+delete:
+  - constitucion/disposiciones-transitorias/disp-i.md
+  - constitucion/disposiciones-transitorias/disp-j.md
+  - constitucion/disposiciones-transitorias/disp-k.md
+  - constitucion/disposiciones-transitorias/disp-l.md
+  - constitucion/disposiciones-transitorias/disp-m.md
+  - constitucion/disposiciones-transitorias/disp-n.md
+  - constitucion/disposiciones-transitorias/disp-o.md
+  - constitucion/disposiciones-transitorias/disp-p.md
+  - constitucion/disposiciones-transitorias/disp-q.md
+  - constitucion/disposiciones-transitorias/disp-r.md
+  - constitucion/disposiciones-transitorias/disp-s.md
+  - constitucion/disposiciones-transitorias/disp-t.md
+  - constitucion/disposiciones-transitorias/disp-u.md
+  - constitucion/disposiciones-transitorias/disp-v.md
 
 reviews:
-  - type: votacion
-    by: Cámara de Representantes
-    date: 1994-05-11
-    miembros: 99
-    votos_si: 62
   - type: votacion
     by: Cámara de Senadores
     date: 1994-06-08
     miembros: 30
     votos_si: 22
+  - type: votacion
+    by: Cámara de Representantes
+    date: 1994-06-15
+    notas: sudd.ch da 62 votos en 99 el 1994-05-11, pero el proyecto se presentó el 1994-06-08 y hacían falta 66.
   - type: plebiscito
     date: 1994-08-28
     habilitados: 2278375

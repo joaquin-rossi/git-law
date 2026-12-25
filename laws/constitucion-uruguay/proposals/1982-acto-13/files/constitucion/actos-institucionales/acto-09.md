@@ -314,9 +314,7 @@ b) Jubilación especial:
 
 2. La incapacidad absoluta y permanente para el empleo o profesión habitual, sobrevenida en situación de actividad, cualquiera sea la causa que haya originado la incapacidad.
 
-Esta prestación se servirá por un plazo de hasta cinco años, en función de la edad del afiliado y el grado de su capacidad remanente, contados desde la fecha en que la incapacidad se repute permanente o desde el vencimiento del período de cobertura de las prestaciones por enfermedad, salvo que al término indicado acredite encontrarse incapacitado en forma absoluta y permanente para todo trabajo a través de la aplicación de los artículos 37 y 38 en cuyo caso la prestación se regulará por el numeral 1.
-
-3. Sobrevenida después del cese en la actividad, cualquiera sea la causa que hubiera originado la incapacidad, cuando se computen diez años de servicios como mínimo, siempre que el afiliado no fuera beneficiario de otra jubilación o retiro y que haya mantenido residencia en el país desde la fecha de su cese.
+Esta prestación se servirá por un plazo de hasta cinco años, en función de la edad del afiliado y el grado de su capacidad remanente, contados desde la fecha en que la incapacidad se repute permanente o desde el vencimiento del período de cobertura de las prestaciones por enfermedad, salvo que al término indicado acredite encontrarse incapacitado en forma absoluta y permanente para todo trabajo a través de la aplicación de los artículos 37 y 38 en cuyo caso la prestación se regulará por el numeral 1;
 
 c) Jubilación anticipada:
 
@@ -338,9 +336,9 @@ A los efectos establecidos en esta disposición se considerarán además de los 
 
 d) Jubilación por edad avanzada:
 
-El cumplimiento de setenta años de edad en el hombre y de setenta y cinco años de edad en la mujer, siempre que se acrediten diez años de servicios efectivos como mínimo, se encuentre o no en actividad a la fecha de configuración de tal causal.
+El cumplimiento de setenta años de edad en el hombre y de sesenta y cinco años de edad en la mujer, siempre que se acrediten diez años de servicios efectivos como mínimo, se encuentre o no en actividad a la fecha de configuración de tal causal.
 
-La jubilación por edad avanzada será compatible con el goce de otra única jubilación.
+Cuando se computen servicios bonificados, se adicionará a la edad real y a los servicios reales la bonificación que corresponda.
 
 Este beneficio, será único e incompatible con la percepción de toda otra jubilación o retiro.
 
@@ -374,11 +372,7 @@ c) La desaparición del trabajador o jubilado en un siniestro conocido de manera
 
 ## Artículo 40
 
-(Causante desocupado). También causará pensión, en las condiciones establecidas en esta Sección:
-
-a) Quien fallezca durante el período de amparo al régimen de prestaciones por desempleo, o dentro de los doce meses inmediatos siguientes al cese de la prestación de dicho régimen o al cese de la actividad, cuando no fuere beneficiario del mismo;
-
-b) Quien fallezca después del cese en la actividad y no se encuentre comprendido en las situaciones previstas en el apartado anterior, siempre que compute como mínimo diez años de servicios y sus causahabientes fueran beneficiarios de otra pensión generada por el mismo causante.
+(Causante desocupado). También causará pensión, en las condiciones establecidas en esta Sección, quien fallezca durante el período de amparo al Régimen de Prestaciones por Desempleo o dentro de los doce meses inmediatos al cese de la prestación de dicho Régimen, o al cese de la actividad, cuando no fuere beneficiario del mismo.
 
 ## Artículo 41
 
@@ -420,17 +414,19 @@ En el caso de la hija adoptiva, soltera, mayor de cuarenta y cinco años, compre
 
 ## Artículo 44
 
-(Beneficiarios y condiciones del derecho). Será beneficiario de la pensión a la vejez e invalidez todo habitante de la República, mayor de 65 (sesenta y cinco) años de edad, o que se encuentre incapacitado en forma absoluta para todo trabajo, cualquiera fuese su edad.
+(Beneficiarios y condiciones del derecho). Será beneficiario de la pensión a la vejez todo habitante de la República, mayor de 70 (setenta) años de edad, o que se encuentre incapacitado en forma absoluta para todo trabajo, cualquiera fuese su edad.
 
-Para tener derecho a la pensión a la vejez e invalidez se requiere:
+Para tener derecho a la pensión a la vejez se requiere:
 
-a) Que la persona no posea recursos, directos o indirectos, que superen el importe vigente de la pensión a la vejez e invalidez;
+a) Que la persona carezca de recursos o que éstos sean inferiores a la asignación mínima de pensión;
 
-b) Que no reciba pensión alimenticia de familiares legalmente obligados a su sustento, voluntaria o decretada judicialmente;
+b) Que no tenga derecho a jubilación o pensión;
 
-c) Quienes tengan ingresos, de cualquier naturaleza u origen, incluyendo pasividades, inferiores al monto de este beneficio, recibirán como pensión la diferencia que corresponda hasta dicho monto;
+c) Que no se encuentre en actividad o amparado en prestaciones por desocupación;
 
-d) Los extranjeros o ciudadanos legales deberán tener, por lo menos, quince años de residencia continuada en el país para hacer efectivo su derecho a la pensión a la vejez e invalidez.
+d) Que no reciba pensión alimenticia de familiares legalmente obligados a su sustento, voluntaria o decretada judicialmente.
+
+Los extranjeros o ciudadanos legales deberán tener, por lo menos, quince años de residencia continuada en el país para hacer efectivo su derecho a la pensión a la vejez.
 
 ## Artículo 45
 
@@ -443,8 +439,6 @@ d) Los extranjeros o ciudadanos legales deberán tener, por lo menos, quince añ
 ## Artículo 47
 
 (Pago de los gastos del sepelio). Cuando no existan beneficiarios con derecho a pensión, o existiendo éstos no se hubieran hecho cargo de los gastos del sepelio, se abonará el subsidio a quien justifique haberlo pagado, por el monto efectivo de los gastos, sin que pueda exceder de la cantidad establecida en el artículo anterior.
-
-Facúltase al Poder Ejecutivo, a propuesta de la Dirección General de la Seguridad Social o de las Cajas de Jubilaciones y Pensiones Bancarias, Notariales y de Profesionales Universitarios, a sustituir el beneficio establecido en este artículo o en el anterior, por la prestación de los servicios de sepelio a los afiliados activos o jubilados, mediante la contratación con empresas de Servicios Fúnebres, en la oportunidad, forma y condiciones que se establezca por la reglamentación.
 
 ## Artículo 48
 
@@ -560,7 +554,7 @@ b) Por el cumplimiento de veintiún años de edad en el caso de los hijos, salvo
 
 c) Por hallarse el beneficiario al momento del fallecimiento del causante en alguna de las situaciones de desheredación o indignidad previstas en los artículos 842, 899, 900 y 901 del Código Civil;
 
-d) Por haberse condenado por delito de lesa nación.
+d) Por haber sido condenado por delito de lesa Nación.
 
 e) Por recuperar su capacidad antes de los cuarenta y cinco años de edad o mejorar de fortuna los beneficiarios a que se refieren los literales c), d), e) y f) del artículo 42 del Acto Institucional Nº 9.
 

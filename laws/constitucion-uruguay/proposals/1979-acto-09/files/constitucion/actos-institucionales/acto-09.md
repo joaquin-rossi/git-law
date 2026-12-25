@@ -322,9 +322,7 @@ b) Jubilación especial:
 
 2. La incapacidad absoluta y permanente para el empleo o profesión habitual, sobrevenida en situación de actividad, cualquiera sea la causa que haya originado la incapacidad.
 
-Esta prestación se servirá por un plazo de hasta cinco años, en función de la edad del afiliado y el grado de su capacidad remanente, contados desde la fecha en que la incapacidad se repute permanente o desde el vencimiento del período de cobertura de las prestaciones por enfermedad, salvo que al término indicado acredite encontrarse incapacitado en forma absoluta y permanente para todo trabajo a través de la aplicación de los artículos 37 y 38 en cuyo caso la prestación se regulará por el numeral 1.
-
-3. Sobrevenida después del cese en la actividad, cualquiera sea la causa que hubiera originado la incapacidad, cuando se computen diez años de servicios como mínimo, siempre que el afiliado no fuera beneficiario de otra jubilación o retiro y que haya mantenido residencia en el país desde la fecha de su cese.
+Esta prestación se servirá por un plazo de hasta dos años contados desde la fecha en que la incapacidad se repute permanente o desde el vencimiento del período de cobertura de las prestaciones por enfermedad, salvo que al término indicado el afiliado acredite encontrarse incapacitado en forma absoluta y permanente para todo trabajo a través de la aplicación de los artículos 37 y 38 en cuyo caso la prestación se regulará por el numeral 1;
 
 c) Jubilación anticipada:
 
@@ -346,9 +344,9 @@ A los efectos establecidos en esta disposición se considerarán además de los 
 
 d) Jubilación por edad avanzada:
 
-El cumplimiento de setenta años de edad en el hombre y de setenta y cinco años de edad en la mujer, siempre que se acrediten diez años de servicios efectivos como mínimo, se encuentre o no en actividad a la fecha de configuración de tal causal.
+El cumplimiento de setenta años de edad en el hombre y de sesenta y cinco años de edad en la mujer, siempre que se acrediten diez años de servicios efectivos como mínimo, se encuentre o no en actividad a la fecha de configuración de tal causal.
 
-La jubilación por edad avanzada será compatible con el goce de otra única jubilación.
+Cuando se computen servicios bonificados, se adicionará a la edad real y a los servicios reales la bonificación que corresponda.
 
 ## Artículo 36
 
@@ -380,11 +378,7 @@ c) La desaparición del trabajador o jubilado en un siniestro conocido de manera
 
 ## Artículo 40
 
-(Causante desocupado). También causará pensión, en las condiciones establecidas en esta Sección:
-
-a) Quien fallezca durante el período de amparo al régimen de prestaciones por desempleo, o dentro de los doce meses inmediatos siguientes al cese de la prestación de dicho régimen o al cese de la actividad, cuando no fuere beneficiario del mismo;
-
-b) Quien fallezca después del cese en la actividad y no se encuentre comprendido en las situaciones previstas en el apartado anterior, siempre que compute como mínimo diez años de servicios y sus causahabientes fueran beneficiarios de otra pensión generada por el mismo causante.
+(Causante desocupado). También causará pensión, en las condiciones establecidas en esta Sección, quien fallezca durante el período de amparo al Régimen de Prestaciones por Desempleo o dentro de los doce meses inmediatos al cese de la prestación de dicho Régimen, o al cese de la actividad, cuando no fuere beneficiario del mismo.
 
 ## Artículo 41
 
@@ -394,7 +388,7 @@ b) Quien fallezca después del cese en la actividad y no se encuentre comprendid
 
 (Beneficiarios). Se consideran beneficiarios con derecho a pensión las siguientes personas:
 
-a) La viuda y divorciadas;
+a) La viuda;
 
 b) Los hijos solteros menores de veintiún años;
 
@@ -404,39 +398,37 @@ d) El viudo absolutamente incapacitado para todo trabajo;
 
 e) Los padres absolutamente incapacitados para todo trabajo;
 
-f) Las hijas solteras, que a la fecha del deceso del causante, tengan cuarenta y cinco años de edad o más y acrediten haberse dedicado pura y exclusivamente al cuidado de sus padres o hermanos, cuando al causante no sucedan viuda o viudo incapacitado con derecho a pensión.
+f) Las hijas solteras mayores de veintiún años, supérstites a la viuda o al viudo incapacitado, que acrediten haberse dedicado pura y exclusivamente al cuidado de sus padres y hermanos.
 
-Las referencias a padres e hijos, comprenden tanto a los legítimos como naturales, adoptivos o adoptantes.
+Las referencias a padres e hijos comprenden tanto a los legítimos como naturales, adoptivos o adoptantes.
 
-El derecho a pensión de los hijos solteros menores de veintiún años o mayores incapacitados para todo trabajo, se configurarán en el caso de no existir viuda o viudo con derecho a pensión, o cuando éstos en el goce del beneficio fallezcan o pierdan el derecho por cualquiera de los impedimentos establecidos en el presente Título.
+El derecho a pensión de los hijos solteros menores de veintiún años, o mayores incapacitados para todo trabajo se configurará en el caso de no existir viuda o viudo con derecho a pensión, o cuando éstos, en el goce del beneficio, pierden el derecho por cualquiera de los impedimentos establecidos en el presente título.
 
-Lo dispuesto en el inciso anterior, no será aplicable en el caso de hijos de anteriores matrimonios del causante, cuando no exista madre divorciada, o naturales, los que concurrirán en todos los casos, con los demás beneficiarios.
+Lo dispuesto en el inciso anterior, no será aplicable en el caso de hijos de anteriores matrimonios del causante o naturales, los que concurrirán en todos los casos, con los demás beneficiarios.
 
 ## Artículo 43
 
-(Condiciones del Derecho). Las divorciadas, deberán acreditar que a la fecha del fallecimiento del causante eran beneficiarias de pensión alimenticia servida por el mismo y decretada u homologada judicialmente.
+(Condiciones del derecho). Los beneficiarios mencionados en los literales c), d), e) y f) del artículo anterior deberán acreditar, además, que carecen de medios de vida que les permitan subvenir a su sustento, el que debió estar a cargo del causante en forma total o principal.
 
-Los beneficiarios mencionados en los literales c), d), e) y f) del artículo anterior, deberán acreditar además, que carecen de medios de vida que les permitan subvenir a su sustento, el que debió estar a cargo del causante en forma total o principal.
+Los hijos adoptivos o los padres adoptantes deberán probar, además de lo establecido precedentemente, que han integrado de hecho un hogar común con el causante, conviviendo en su morada y constituyendo con el mismo una unidad moral y económica similar a la de la familia, siempre que esa situación fuese notoria y preexistente por lo menos en cinco años a la fecha de configurarse la causal pensionaria, aún cuando el cumplimiento de las formalidades legales de adopción fuese más reciente.
 
-Los hijos adoptivos o los padres adoptantes, en todo caso, deberán probar además de lo que se establece precedentemente que han integrado de hecho un hogar común con el causante, conviviendo en su morada y constituyendo con el mismo una unidad moral y económica similar a la de la familia, siempre que esta situación fuese notoria y preexistente, por lo menos, en cinco años a la fecha de configurarse la causal pensionaria, aún cuando el cumplimiento de las formalidades legales de adopción fuese más reciente.
-
-Cuando la causal pensionaria se opere antes que el adoptado haya cumplido los diez años de edad, se exigirá, cuando menos que haya convivido con el causante la mitad de su edad a dicha fecha. El derecho a esta pensión, excluye la causada por vínculo de consanguinidad.
-
-En el caso de la hija adoptiva, soltera, mayor de cuarenta y cinco años, comprendida en el literal f) del artículo 42 del Acto Institucional Nº 9, la adopción debió haberse verificado con anterioridad al cumplimiento de la edad de veintiún años o, con quince años por lo menos de anterioridad a la fecha del fallecimiento del causante que otorgó la adopción.
+Cuando la causal pensionaria se opere antes que el adoptado haya cumplido los diez años de edad, se exigirá, cuando menos que haya convivido con el causante la mitad de su edad a dicha fecha. El derecho a esta pensión excluye la causada por vínculo de consanguinidad.
 
 ## Artículo 44
 
-(Beneficiarios y condiciones del derecho). Será beneficiario de la pensión a la vejez e invalidez todo habitante de la República, mayor de 65 (sesenta y cinco) años de edad, o que se encuentre incapacitado en forma absoluta para todo trabajo, cualquiera fuese su edad.
+(Beneficiarios y condiciones del derecho). Será beneficiario de la pensión a la vejez todo habitante de la República, mayor de 70 (setenta) años de edad, o que se encuentre incapacitado en forma absoluta para todo trabajo, cualquiera fuese su edad.
 
-Para tener derecho a la pensión a la vejez e invalidez se requiere:
+Para tener derecho a la pensión a la vejez se requiere:
 
-a) Que la persona no posea recursos, directos o indirectos, que superen el importe vigente de la pensión a la vejez e invalidez;
+a) Que la persona carezca de recursos o que éstos sean inferiores a la asignación mínima de pensión;
 
-b) Que no reciba pensión alimenticia de familiares legalmente obligados a su sustento, voluntaria o decretada judicialmente;
+b) Que no tenga derecho a jubilación o pensión;
 
-c) Quienes tengan ingresos, de cualquier naturaleza u origen, incluyendo pasividades, inferiores al monto de este beneficio, recibirán como pensión la diferencia que corresponda hasta dicho monto;
+c) Que no se encuentre en actividad o amparado en prestaciones por desocupación;
 
-d) Los extranjeros o ciudadanos legales deberán tener, por lo menos, quince años de residencia continuada en el país para hacer efectivo su derecho a la pensión a la vejez e invalidez.
+d) Que no reciba pensión alimenticia de familiares legalmente obligados a su sustento, voluntaria o decretada judicialmente.
+
+Los extranjeros o ciudadanos legales deberán tener, por lo menos, quince años de residencia continuada en el país para hacer efectivo su derecho a la pensión a la vejez.
 
 ## Artículo 45
 
@@ -449,8 +441,6 @@ d) Los extranjeros o ciudadanos legales deberán tener, por lo menos, quince añ
 ## Artículo 47
 
 (Pago de los gastos del sepelio). Cuando no existan beneficiarios con derecho a pensión, o existiendo éstos no se hubieran hecho cargo de los gastos del sepelio, se abonará el subsidio a quien justifique haberlo pagado, por el monto efectivo de los gastos, sin que pueda exceder de la cantidad establecida en el artículo anterior.
-
-Facúltase al Poder Ejecutivo, a propuesta de la Dirección General de la Seguridad Social o de las Cajas de Jubilaciones y Pensiones Bancarias, Notariales y de Profesionales Universitarios, a sustituir el beneficio establecido en este artículo o en el anterior, por la prestación de los servicios de sepelio a los afiliados activos o jubilados, mediante la contratación con empresas de Servicios Fúnebres, en la oportunidad, forma y condiciones que se establezca por la reglamentación.
 
 ## Artículo 48
 
@@ -470,7 +460,7 @@ Facúltase al Poder Ejecutivo, a propuesta de la Dirección General de la Seguri
 
 ## Artículo 52
 
-(Sueldo básico de jubilación). - El sueldo básico de jubilación será el promedio actualizado de las asignaciones computables (artículo 49) delos últimos tres años de actividad. La actualización de dicho promedio se harás hasta el mes inmediato anterior al del cese de actividad, de acuerdi al Indce Medio de Salarios elaborado conforme al artícuoo 39 de la ley 13.728 de 17 de diciembre de 1968. Esta disposición no regirá para el caso de la jubilación por incapaciodad si el tiempo de servicios computados no alcanza a tres años, en cuyo caso se tomará el promedio actualizado correspondiente al período efectivamente trabajado.
+(Sueldo básico de jubilación). - El sueldo básico de jubilación será el promedio actualizado de las asignaciones computables (artículo 49) de los últimos tres años de actividad. La actualización de dicho promedio se hará hasta el mes inmediato anterior al del cese de actividad, de acuerdo al Índice Medio de Salarios elaborado conforme al artículo 39 de la ley 13.728 de 17 de diciembre de 1968. Esta disposición no regirá para el caso de la jubilación por incapacidad si el tiempo de servicios computados no alcanza a tres años, en cuyo caso se tomará el promedio actualizado correspondiente al período efectivamente trabajado.
 
 Facúltese al Poder Ejecutivo para establecer el procedimiento de cálculo de sueldo básico en el caso de actividades, en que, por la forma de su retribución; se computen únicamente asignaciones fictas.
 
@@ -504,35 +494,27 @@ En el caso de causante jubilado, será la última asignación de pasividad.
 
 ## Artículo 55
 
-(Asignación de Pensión). La asignación de pensión será:
+(Asignación de pensión). La asignación de pensión será:
 
-a) Si se trata de la viuda o viudo o divorciada o hija soltera mayor de veintiún años con núcleo familiar integrado por hijos menores de veintún años o mayores incapacitados totalmente para el trabajo el 75% (stenta y cinco por ciento) del sueldo básico de pensión;
+a) Si se trata de la viuda o viudo o hija soltera mayor de veintiún años, con núcleo familiar integrado por hijos menores de veintiún años o mayores incapacitados totalmente para el trabajo el 75% (setenta y cinco por ciento) del sueldo básico de pensión;
 
-b) Si se trata de la viuda o viudo o hijas solteras mayor de veintún años, con o sin grupo familiar en concurrencia con hijos anteriores hijos de anteriores matrimonios, hijos naturales o padres del causante, el 75% (setenta y cinco por ciento) del sueldo básico de pensión;
+b) Si se trata de la viuda o viudo o hija soltera mayor de veintiún años, con o sin núcleo familiar en concurrencia con hijos, de anteriores matrimonios, hijos naturales o padres del causante, el 75% (setenta y cinco por ciento) del sueldo básico de pensión;
 
-c) si se trata exclusivamente de la viuda o viudo, o hija soltera mayor de veintún años o hijos del causante, el 66% (sesenta y seis por ciento) del sueldo básico de pensión;
+c) Si se trata exclusivamente de la viuda o viudo, o hija soltera mayor de veintiún años, o hijos del causante, el 66% (sesenta y seis por ciento) del sueldo básico de pensión;
 
-d) Si se trata de hijos en concurrencia con los padres del causante, el 66 % (sesenta y seis por ciento) del sueldo básico de pensión;
+d) Si se trata de hijos en concurrencia con los padres del causante, el 66% (sesenta y seis por ciento) del sueldo básico de pensión;
 
-e) Si se trata exclusivamente de los padres del causante, el 50 % (cincuenta por ciento) del sueldo básico de pensión.
+e) Si se trata exclusivamente de los padres del causante, el 50% (cincuenta por ciento) del sueldo básico de pensión.
 
 ## Artículo 56
 
 (Distribución de la asignación de pensión). En caso de concurrencia de beneficiarios, la distribución de la asignación de pensión se efectuará con arreglo a las siguientes normas:
 
-a) A la viuda o viudo o divorciada o hija soltera mayor de cuarenta y cinco años, con núcleo familiar, en concurrencia con otros beneficiarios, le corresponderá el 70% (setenta por ciento) de la asignación de pensión.
+a) A la viuda o viudo o hija soltera mayor de veintiún años, con núcleo familiar, en concurrencia con otros beneficiarios, le corresponderá el 70% (setenta por ciento) de la asignación de pensión y el remanente se distribuirá en partes iguales entre los restantes copartícipes de la pensión;
 
-Cuando concurran con grupo familiar la viuda y divorciada o éstas e hija soltera mayor de cuarenta y cinco años la distribución de dicho porcentaje se hará por partes iguales a cada categoría. En el caso, de que una sola de las categorías integre núcleo familiar su cuota parte será superior en un 14% (catorce por ciento) a la del resto de los beneficiarios.
+b) A la viuda o viudo o hija soltera mayor de veintiún años, sin núcleo familiar, en concurrencia con otros beneficiarios, le corresponderá el 60% (sesenta por ciento) de la asignación de pensión, y el remanente se distribuirá en partes iguales entre los restantes copartícipes de la pensión;
 
-El remanente de la asignación de pensión, se distribuirá en partes iguales entre los restantes copartícipes de pensión;
-
-b) A la viuda o viudo o divorciado o hija soltera mayor de cuarenta y cinco años, sin núcleo familiar en concurrencia con otros beneficiarios, le corresponderá el 60% de la asignación de pensión.
-
-Cuando concurran la viuda y divorciada o éstas y la hija soltera mayor de cuarenta y cinco años, la distribución e dicho porcentaje se hará por partes iguales a cada categoría.
-
-El remanente, se distribuirá en partes iguales entre los restantes copartícipes de pensión;
-
-c) En los demás casos, la asignación de pensión se distribuirá en partes iguales. En caso de las divorciadas, el monto de la pensión o de la cuota parte, cuando exista concurrencia con otros beneficiarios, no podrá exceder el de la pensión alimenticia de la que era beneficiaria, en cuyos casos y de haber remanente, se distribuirá en la proporción que corresponda a los restantes beneficiarios de pensión, si los hubiera.
+c) En los demás casos, la asignación de pensión se distribuirá en partes iguales.
 
 ## Artículo 57
 
@@ -556,7 +538,7 @@ b) Por el cumplimiento de veintiún años de edad en el caso de los hijos, salvo
 
 c) Por hallarse el beneficiario al momento del fallecimiento del causante en alguna de las situaciones de desheredación o indignidad previstas en los artículos 842, 899, 900 y 901 del Código Civil;
 
-d) Por haberse condenado por delito de lesa nación.
+d) Por haber sido condenado por delito de lesa Nación.
 
 ## Artículo 61
 

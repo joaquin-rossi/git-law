@@ -4,15 +4,11 @@ Borra el Acto 19. El texto queda idéntico al de 1967.
 
 ## Contexto
 
-El propio Acto 19 dice que sus normas transitorias rigen hasta el 1986-03-01. La Constituyente que preveía nunca se convocó.
+El Considerando I del Acto 19 dice que sus normas transitorias rigen hasta el 1986-03-01. La Constituyente que preveía nunca se convocó. No hubo una derogación expresa.
 
 ## Impulsores
 
 Resulta del Acto 19.
-
-## Por verificar
-
-La fecha sale del Considerando I del Acto 19, no de una derogación expresa. `Votada` repite la fecha de vigencia.
 
 ## Fuentes
 

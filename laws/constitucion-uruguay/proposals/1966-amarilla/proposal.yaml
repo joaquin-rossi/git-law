@@ -7,11 +7,79 @@ coauthors:
   - FIDEL
 base: 1951-colegiado
 milestone: Plebiscito del 1966-11-27
-labels:
-  - texto-pendiente
 sources:
+  - https://sitiosdememoria.uy/sites/default/files/2026-08/19/reforma-de-la-constitucion_f25-2-1966.pdf
   - https://www.sudd.ch/event.php?lang=en&id=uy011966
 superseded_by: 1966-naranja
+delete:
+  - constitucion/disposiciones-transitorias/disp-h.md
+  - constitucion/disposiciones-transitorias/disp-i.md
+  - constitucion/disposiciones-transitorias/disp-j.md
+  - constitucion/disposiciones-transitorias/disp-k.md
+  - constitucion/disposiciones-transitorias/disp-l.md
+  - constitucion/disposiciones-transitorias/disp-m.md
+  - constitucion/disposiciones-transitorias/disp-n.md
+  - constitucion/disposiciones-transitorias/disp-nn.md
+  - constitucion/disposiciones-transitorias/disp-o.md
+  - constitucion/disposiciones-transitorias/disp-p.md
+  - constitucion/disposiciones-transitorias/disp-q.md
+  - constitucion/disposiciones-transitorias/disp-r.md
+  - constitucion/disposiciones-transitorias/disp-s.md
+  - constitucion/disposiciones-transitorias/disp-t.md
+  - constitucion/seccion-02/capitulo-01/art-032.md
+  - constitucion/seccion-02/capitulo-01/art-036.md
+  - constitucion/seccion-02/capitulo-01/art-037.md
+  - constitucion/seccion-02/capitulo-02/art-054.md
+  - constitucion/seccion-02/capitulo-02/art-055.md
+  - constitucion/seccion-02/capitulo-02/art-056.md
+  - constitucion/seccion-02/capitulo-02/art-057.md
+  - constitucion/seccion-02/capitulo-02/art-061.md
+  - constitucion/seccion-02/capitulo-02/art-063.md
+  - constitucion/seccion-02/capitulo-02/art-065.md
+  - constitucion/seccion-09/capitulo-01/_titulo.md
+  - constitucion/seccion-09/capitulo-01/art-149.md
+  - constitucion/seccion-09/capitulo-01/art-150.md
+  - constitucion/seccion-09/capitulo-01/art-151.md
+  - constitucion/seccion-09/capitulo-01/art-152.md
+  - constitucion/seccion-09/capitulo-01/art-153.md
+  - constitucion/seccion-09/capitulo-01/art-154.md
+  - constitucion/seccion-09/capitulo-01/art-155.md
+  - constitucion/seccion-09/capitulo-01/art-156.md
+  - constitucion/seccion-09/capitulo-01/art-157.md
+  - constitucion/seccion-09/capitulo-02/_titulo.md
+  - constitucion/seccion-09/capitulo-02/art-158.md
+  - constitucion/seccion-09/capitulo-02/art-159.md
+  - constitucion/seccion-09/capitulo-02/art-160.md
+  - constitucion/seccion-09/capitulo-02/art-161.md
+  - constitucion/seccion-09/capitulo-02/art-162.md
+  - constitucion/seccion-09/capitulo-02/art-163.md
+  - constitucion/seccion-09/capitulo-02/art-164.md
+  - constitucion/seccion-09/capitulo-02/art-165.md
+  - constitucion/seccion-09/capitulo-02/art-166.md
+  - constitucion/seccion-09/capitulo-03/_titulo.md
+  - constitucion/seccion-09/capitulo-03/art-167.md
+  - constitucion/seccion-09/capitulo-04/_titulo.md
+  - constitucion/seccion-09/capitulo-04/art-168.md
+  - constitucion/seccion-09/capitulo-04/art-169.md
+  - constitucion/seccion-09/capitulo-05/_titulo.md
+  - constitucion/seccion-09/capitulo-05/art-170.md
+  - constitucion/seccion-09/capitulo-05/art-171.md
+  - constitucion/seccion-09/capitulo-05/art-172.md
+  - constitucion/seccion-09/capitulo-06/_titulo.md
+  - constitucion/seccion-09/capitulo-06/art-173.md
+  - constitucion/seccion-10/capitulo-01/_titulo.md
+  - constitucion/seccion-10/capitulo-01/art-174.md
+  - constitucion/seccion-10/capitulo-01/art-175.md
+  - constitucion/seccion-10/capitulo-01/art-176.md
+  - constitucion/seccion-10/capitulo-01/art-177.md
+  - constitucion/seccion-10/capitulo-01/art-178.md
+  - constitucion/seccion-10/capitulo-01/art-179.md
+  - constitucion/seccion-10/capitulo-01/art-180.md
+  - constitucion/seccion-10/capitulo-01/art-181.md
+  - constitucion/seccion-10/capitulo-01/art-182.md
+  - constitucion/seccion-10/capitulo-02/_titulo.md
+  - constitucion/seccion-10/capitulo-02/art-183.md
+  - constitucion/seccion-10/capitulo-02/art-184.md
 
 reviews:
   - type: plebiscito
