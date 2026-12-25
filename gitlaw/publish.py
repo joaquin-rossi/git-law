@@ -3,17 +3,21 @@
 Creates the repository if it does not exist, and otherwise updates only what
 changed. Refuses to rewrite published history: for that, delete the repository by
 hand first. An interrupted run can be started again.
+
+With --dry-run it only says what it would do. It then exits with 0 if everything is
+up to date, 1 if there is something to publish, and 2 if it would refuse.
 """
 
 import argparse
 import json
 import subprocess
+import sys
 import tempfile
 import time
 from urllib.parse import quote
 
 from .build import Git, build
-from .law import REFERENCE, load, require
+from .law import REFERENCE, LawError, load, require
 
 PAUSE = 1  # Seconds between requests that create content.
 
@@ -104,35 +108,54 @@ def differences(current, wanted):
 
 
 class Publisher:
-    def __init__(self, law, result, github, remote):
-        self.law, self.result, self.github, self.remote = law, result, github, remote
+    """Every change goes through push or change, which a dry run only writes down."""
+
+    def __init__(self, law, result, github, remote, dry=False):
+        self.law, self.result, self.github, self.remote, self.dry = law, result, github, remote, dry
+        self.changes = []  # What was done, or would be.
+        self.missing = False  # A dry run of a repository that does not exist.
         self.git = Git(result.path)
         self.main = f"refs/heads/{law.repository.branch}"
         self.pulls = {}  # Pull request number -> what GitHub knows about it.
-        self.milestones = {}  # Title -> number.
+        self.milestones = {}  # Title -> what GitHub knows about it.
 
-    def push(self, *refs):
-        self.git("push", "-q", self.remote, *refs)
+    def note(self, what):
+        self.changes.append(what)
+        print(what, flush=True)
+
+    def push(self, what, *refs):
+        if what:
+            self.note(what)
+        if not self.dry:
+            self.git("push", "-q", self.remote, *refs)
+
+    def change(self, what, method, path, data=None):
+        """Returns what GitHub answers, which is nothing in a dry run."""
+        self.note(what)
+        if not self.dry:
+            time.sleep(PAUSE)
+            return self.github.repository(method, path, data)
 
     def get(self, path):
         return self.github.repository("GET", path)
 
-    def change(self, method, path, data=None):
-        time.sleep(PAUSE)
-        return self.github.repository(method, path, data)
+    def every(self, path):
+        return [] if self.missing else self.github.every(path)
 
     def remote_refs(self):
+        if self.missing:
+            return {}
         lines = self.git("ls-remote", self.remote).splitlines()
         return {ref: commit for commit, ref in (line.split("\t") for line in lines) if ref != "HEAD"}
 
     def publish(self):
         current = self.create()
         refs = self.remote_refs()
-        self.pulls = {pull["number"]: pull for pull in self.github.every("pulls?state=all")}
+        self.pulls = {pull["number"]: pull for pull in self.every("pulls?state=all")}
         self.check(refs)
         self.settings(current)
         if self.main not in refs:
-            self.push(f"{self.result.commits[self.law.root.id]}:{self.main}")
+            self.push("push the first text", f"{self.result.commits[self.law.root.id]}:{self.main}")
         self.labels()
         self.create_milestones()
         self.pull_requests()
@@ -142,8 +165,9 @@ class Publisher:
         self.releases()
         for number, pull in self.pulls.items():
             if not pull.get("locked"):
-                self.github.repository("PUT", f"issues/{number}/lock", {})
-        self.verify()
+                self.change(f"#{number}: lock", "PUT", f"issues/{number}/lock", {})
+        if not self.dry:
+            self.verify()
 
     def create(self):
         """Create the repository if it does not exist, and return what GitHub knows about it."""
@@ -152,6 +176,10 @@ class Publisher:
         if current is None:
             name, private = repository.name.split("/")[1], repository.visibility == "private"
             data = {"name": name, "description": repository.description, "private": private}
+            self.note(f"create {repository.name}")
+            if self.dry:
+                self.missing = True
+                return data
             current = self.github.call("POST", "user/repos", data)
             time.sleep(3)
         return current
@@ -161,11 +189,11 @@ class Publisher:
         wanted = {**SETTINGS, **{key: getattr(repository, key) for key in ("description", "homepage", "visibility")}}
         # GitHub returns null for an empty text.
         if changed := {key: value for key, value in wanted.items() if (current.get(key) or "") != (value or "")}:
-            self.change("PATCH", "", changed)
+            self.change(f"settings: {', '.join(changed)}", "PATCH", "", changed)
         if set(current.get("topics") or []) != set(repository.topics):
-            self.change("PUT", "topics", {"names": repository.topics})
-        if self.get("actions/permissions")["enabled"]:
-            self.change("PUT", "actions/permissions", {"enabled": False})
+            self.change("settings: topics", "PUT", "topics", {"names": repository.topics})
+        if self.missing or self.get("actions/permissions")["enabled"]:
+            self.change("settings: disable actions", "PUT", "actions/permissions", {"enabled": False})
 
     def check(self, refs):
         """Before changing anything, refuse what would rewrite published history."""
@@ -192,29 +220,30 @@ class Publisher:
                 require(proposal.state == "merged", f"#{number} {proposal.id} is already merged")
 
     def labels(self):
-        current = {label["name"]: label for label in self.github.every("labels")}
+        current = {label["name"]: label for label in self.every("labels")}
         for name in sorted(set(current) - set(self.law.labels)):
-            self.github.repository("DELETE", f"labels/{quote(name)}")
+            self.change(f"label {name}: delete", "DELETE", f"labels/{quote(name)}")
         for name, label in self.law.labels.items():
             if name not in current:
-                self.change("POST", "labels", {"name": name, **label})
+                self.change(f"label {name}: create", "POST", "labels", {"name": name, **label})
             elif changed := differences(current[name], label):
-                self.change("PATCH", f"labels/{quote(name)}", changed)
+                self.change(f"label {name}: edit", "PATCH", f"labels/{quote(name)}", changed)
 
     def create_milestones(self):
-        self.milestones = {m["title"]: m["number"] for m in self.github.every("milestones?state=all")}
+        self.milestones = {m["title"]: m for m in self.every("milestones?state=all")}
         for title in self.law.milestones["close"] + self.law.milestones["open"]:
             if title not in self.milestones:
-                self.milestones[title] = self.change("POST", "milestones", {"title": title})["number"]
+                new = self.change(f"milestone {title}: create", "POST", "milestones", {"title": title})
+                self.milestones[title] = new or {"number": None, "state": "open"}
 
     def close_milestones(self):
-        for milestone in self.github.every("milestones?state=all"):
-            title, path = milestone["title"], f"milestones/{milestone['number']}"
+        for title, milestone in self.milestones.items():
+            path = f"milestones/{milestone['number']}"
             state = "closed" if title in self.law.milestones["close"] else "open"
             if title not in self.law.milestones["close"] + self.law.milestones["open"]:
-                self.change("DELETE", path)
+                self.change(f"milestone {title}: delete", "DELETE", path)
             elif milestone["state"] != state:
-                self.change("PATCH", path, {"state": state})
+                self.change(f"milestone {title}: {state}", "PATCH", path, {"state": state})
 
     def pull_requests(self):
         waiting = []  # Open pull requests whose result is still pending.
@@ -244,28 +273,29 @@ class Publisher:
         if number not in self.pulls:
             versions = self.result.versions[proposal.id].values()
             first = next(iter(versions), self.result.heads[proposal.id])
-            self.push(f"+{first}:refs/heads/{proposal.branch}")
-            pull = self.change("POST", "pulls", {
-                "title": title,
-                "head": proposal.branch,
-                "base": law.repository.branch,
-                "body": body,
-                "draft": proposal.state == "draft",
-            })
+            data = {"title": title, "body": body, "draft": proposal.state == "draft"}
+            self.push(None, f"+{first}:refs/heads/{proposal.branch}")
+            pull = self.change(f"#{number}: open, {title}", "POST", "pulls", {
+                **data, "head": proposal.branch, "base": law.repository.branch,
+            }) or {
+                **data, "number": number, "node_id": None, "state": "open", "merged_at": None, "labels": [],
+                "milestone": None, "head": {"ref": proposal.branch, "sha": first}, "new": True,
+            }
             require(pull["number"] == number, f"{proposal.id} got number {pull['number']}")
             self.pulls[number] = pull
-            print(f"#{number} {title}", flush=True)
         pull = self.pulls[number]
         if not same(pull["title"], title) or not same(pull["body"], body):
-            self.update(proposal, title=title, body=body)
+            self.update("edit the text", proposal, title=title, body=body)
         labels = {label["name"] for label in pull["labels"]}
         milestone = (pull["milestone"] or {}).get("title", "")
         if labels != set(proposal.labels) or milestone != proposal.milestone:
-            data = {"labels": proposal.labels, "milestone": self.milestones.get(proposal.milestone)}
-            self.change("PATCH", f"issues/{number}", data)
+            data = {"labels": proposal.labels, "milestone": self.milestones.get(proposal.milestone, {}).get("number")}
+            self.change(f"#{number}: labels and milestone", "PATCH", f"issues/{number}", data)
 
-    def update(self, proposal, **data):
-        self.pulls[proposal.number] = self.change("PATCH", f"pulls/{proposal.number}", data)
+    def update(self, what, proposal, **data):
+        number = proposal.number
+        new = self.change(f"#{number}: {what}", "PATCH", f"pulls/{number}", data)
+        self.pulls[number] = new or {**self.pulls[number], **data}
 
     def settle(self, proposal):
         """Post the reviews, and leave the pull request in its final state."""
@@ -275,38 +305,45 @@ class Publisher:
         if pull["state"] == "closed" and not pull["merged_at"]:
             # GitHub ignores what is pushed to a closed pull request.
             if proposal.state != "closed" or pull["head"]["sha"] != head:
-                self.update(proposal, state="open")
+                self.update("reopen", proposal, state="open")
         is_open = self.pulls[number]["state"] == "open"
         if is_open and pull["draft"] != (proposal.state == "draft"):
             name = "convertPullRequestToDraft" if proposal.state == "draft" else "markPullRequestReadyForReview"
             query = f"mutation($id: ID!) {{ {name}(input: {{pullRequestId: $id}}) {{ clientMutationId }} }}"
-            self.github.call("POST", "graphql", {"query": query, "variables": {"id": pull["node_id"]}})
+            self.note(f"#{number}: {'back to draft' if proposal.state == 'draft' else 'ready for review'}")
+            if not self.dry:
+                self.github.call("POST", "graphql", {"query": query, "variables": {"id": pull["node_id"]}})
 
-        current, wanted = self.github.every(path), render_reviews(self.law, proposal)
+        current = [] if pull.get("new") else self.every(path)
+        wanted = render_reviews(self.law, proposal)
         for index, body in enumerate(wanted):
             if index >= len(current):
                 version = proposal.reviews[index]["version"] if index < len(proposal.reviews) else None
                 if is_open:
                     self.move(proposal, self.result.versions[proposal.id][version.id] if version else head)
-                self.change("POST", path, {"body": body})
+                self.change(f"#{number}: add comment {index + 1}", "POST", path, {"body": body})
             elif not same(current[index]["body"], body):
-                self.change("PATCH", f"issues/comments/{current[index]['id']}", {"body": body})
+                path_to = f"issues/comments/{current[index]['id']}"
+                self.change(f"#{number}: edit comment {index + 1}", "PATCH", path_to, {"body": body})
         for comment in current[len(wanted):]:
-            self.change("DELETE", f"issues/comments/{comment['id']}")
+            self.change(f"#{number}: delete a comment", "DELETE", f"issues/comments/{comment['id']}")
 
         if is_open:
             self.move(proposal, head)
         if proposal.state == "merged" and not proposal.merge_after:
             self.merge(proposal)
         elif proposal.state == "closed" and is_open:
-            self.update(proposal, state="closed")
+            self.update("close", proposal, state="closed")
 
     def move(self, proposal, commit):
         """Point the branch of an open pull request to another commit."""
         number = proposal.number
         if self.pulls[number]["head"]["sha"] == commit:
             return
-        self.push(f"+{commit}:refs/heads/{proposal.branch}")
+        self.push(f"#{number}: move to {commit[:7]}", f"+{commit}:refs/heads/{proposal.branch}")
+        if self.dry:
+            self.pulls[number]["head"] = {**self.pulls[number]["head"], "sha": commit}
+            return
         for _ in range(30):
             self.pulls[number] = self.get(f"pulls/{number}")
             if self.pulls[number]["head"]["sha"] == commit:
@@ -319,7 +356,7 @@ class Publisher:
         commit = self.result.commits[proposal.id]
         if not self.pulls[proposal.number]["merged_at"]:
             self.move(proposal, commit)
-            self.push(f"{commit}:{self.main}")
+            self.push(f"#{proposal.number}: merge", f"{commit}:{self.main}")
         for other in self.law.pull_requests:
             if other.merge_after == proposal.id:
                 self.merge(other)
@@ -329,11 +366,12 @@ class Publisher:
 
         A line break at the end marks the ones that were saved again.
         """
-        for pull in self.github.every("pulls?state=all"):
-            proposal = self.law.pull_requests[pull["number"] - 1]
+        for proposal in self.law.pull_requests:
             numbers = [self.law.proposals[id].number for id in REFERENCE.findall(proposal.description)]
-            if any(number > proposal.number for number in numbers) and not pull["body"].endswith("\n"):
-                self.update(proposal, body=render_body(self.law, proposal) + "\n")
+            if any(number > proposal.number for number in numbers) and not (
+                self.pulls[proposal.number]["body"].endswith("\n")
+            ):
+                self.update("save the links again", proposal, body=render_body(self.law, proposal) + "\n")
 
     def refs(self, before):
         """Push the tags and the versions, and remove the ones that are gone."""
@@ -345,21 +383,22 @@ class Publisher:
         gone = [ref for ref in before if ref not in wanted and (ref.startswith("refs/tags/") or "@" in ref)]
         changed = [f"+{commit}:{ref}" for ref, commit in wanted.items() if before.get(ref) != commit]
         if changed or gone:
-            self.push(*changed, *(f":{ref}" for ref in gone))
+            deleted = [f":{ref}" for ref in gone]
+            self.push(f"tags and versions: push {len(changed)}, delete {len(gone)}", *changed, *deleted)
 
     def releases(self):
-        current = {release["tag_name"]: release for release in self.github.every("releases")}
+        current = {release["tag_name"]: release for release in self.every("releases")}
         releases = render_releases(self.law)
         for name, tag, notes in releases:
             old = current.pop(tag, None)
             if old is None:
                 latest = "true" if tag == releases[-1][1] else "false"
                 data = {"tag_name": tag, "name": name, "body": notes, "make_latest": latest}
-                self.change("POST", "releases", data)
+                self.change(f"release {tag}: create", "POST", "releases", data)
             elif not same(old["name"], name) or not same(old["body"], notes):
-                self.change("PATCH", f"releases/{old['id']}", {"name": name, "body": notes})
+                self.change(f"release {tag}: edit", "PATCH", f"releases/{old['id']}", {"name": name, "body": notes})
         for release in current.values():
-            self.change("DELETE", f"releases/{release['id']}")
+            self.change(f"release {release['tag_name']}: delete", "DELETE", f"releases/{release['id']}")
 
     def verify(self):
         """Compare the states and commits on GitHub, which can take a while."""
@@ -378,18 +417,31 @@ class Publisher:
         raise RuntimeError(", ".join(wrong))
 
 
-def publish(law, result, github=None, remote=""):
+def publish(law, result, github=None, remote="", dry=False):
+    """Returns the changes that were made, or that a dry run would make."""
     remote = remote or f"git@github.com:{law.repository.name}.git"
-    Publisher(law, result, github or GitHub(law.repository.name), remote).publish()
+    publisher = Publisher(law, result, github or GitHub(law.repository.name), remote, dry)
+    publisher.publish()
+    return publisher.changes
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("law", help="for example, laws/constitucion-uruguay")
+    parser.add_argument("--dry-run", action="store_true", help="say what would change, without changing it")
     args = parser.parse_args()
-    law = load(args.law)
-    with tempfile.TemporaryDirectory() as directory:
-        publish(law, build(law, directory))
+    try:
+        law = load(args.law)
+        with tempfile.TemporaryDirectory() as directory:
+            changes = publish(law, build(law, directory), dry=args.dry_run)
+    except LawError as error:
+        print(f"error: {error}", file=sys.stderr)
+        sys.exit(2)
+    if not changes:
+        print("Up to date.")
+    elif args.dry_run:
+        print(f"{len(changes)} changes to publish.")
+        sys.exit(1)
     print(f"https://github.com/{law.repository.name}")
 
 

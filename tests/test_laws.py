@@ -129,7 +129,10 @@ class LawTest(unittest.TestCase):
             law = load(EXAMPLE)
             result = build(law, f"{directory}/repo")
             whole = FakeGitHub(f"{directory}/whole")
-            publish(law, result, whole, whole.remote)
+            planned = publish(law, result, whole, whole.remote, dry=True)
+            self.assertEqual((whole.writes, whole.git("for-each-ref").stdout), (0, ""))
+            self.assertEqual(publish(law, result, whole, whole.remote), planned)
+            self.assertEqual(publish(law, result, whole, whole.remote, dry=True), [])
             states = ["merged", "draft", "merged", "merged", "merged", "merged", "open"]
             self.assertEqual([whole.state(pull) for pull in whole.pulls], states)
             # The second stage was open, on its own, while the next motion was merged.
@@ -174,7 +177,11 @@ class LawTest(unittest.TestCase):
                 nonlocal count
                 count += 1
                 law = load(path)
-                publish(law, build(law, f"{directory}/{count}"), target, target.remote)
+                result = build(law, f"{directory}/{count}")
+                before = target.settings and (target.snapshot(), target.writes)
+                planned = publish(law, result, target, target.remote, dry=True)
+                self.assertEqual(before, target.settings and (target.snapshot(), target.writes))
+                self.assertEqual(publish(law, result, target, target.remote), planned)
 
             def check():
                 run(github)

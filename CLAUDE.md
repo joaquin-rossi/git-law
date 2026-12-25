@@ -9,6 +9,7 @@ the format; keep it current when the format or the publisher changes.
 python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 .venv/bin/python -m unittest
 .venv/bin/python -m gitlaw.build laws/<name> out/<name>   # local, safe
+.venv/bin/python -m gitlaw.publish --dry-run laws/<name>  # what publish would change
 .venv/bin/python -m gitlaw.publish laws/<name>            # writes to GitHub
 ```
 

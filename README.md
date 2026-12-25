@@ -142,6 +142,7 @@ Needs Python 3.11 and git. Publishing also needs the
 pip install -r requirements.txt
 python3 -m unittest
 python3 -m gitlaw.build laws/constitucion-uruguay out/constitucion-uruguay
+python3 -m gitlaw.publish --dry-run laws/constitucion-uruguay
 python3 -m gitlaw.publish laws/constitucion-uruguay
 ```
 
@@ -152,6 +153,10 @@ Generated repositories are read-only for everyone else. Publishing again updates
 only what changed: new proposals, descriptions, reviews, labels, milestones,
 releases, and the branches of pull requests that were not merged. Changes made by
 hand on GitHub are overwritten.
+
+`--dry-run` lists what would change without changing anything. It exits with 0 if the
+repository is up to date, 1 if there is something to publish, and 2 if `publish`
+would refuse.
 
 `main` and the pull request numbers never change once published. If an edit would
 rewrite them, `publish` says which proposal is to blame and stops before touching
