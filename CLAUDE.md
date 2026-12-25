@@ -51,7 +51,10 @@ When in doubt, do what git would do.
 - Edit an article only if the proposal expressly changed it.
 - If sources disagree, say so in the description or in the notes of the review.
 - Dates are `YYYY-MM-DD`, except inside quoted text.
-- Drafts are only for serious campaigns that still lack a text or a confirmed vote.
+- Drafts are only for serious campaigns that still lack a text or a confirmed vote. A
+  campaign is serious if it has an identifiable promoter, says what it wants to change,
+  and has a public document of its own or press coverage. With both a text and a
+  confirmed vote, it becomes `open`; if it is abandoned, `closed`.
 - A milestone is named after a vote only once that vote is confirmed. Until then it is
   named after what is certain, such as the elections a campaign aims for. Then rename it
   like the others, with its date, and close the drafts that did not make it to the vote.
