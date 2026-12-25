@@ -15,6 +15,15 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 
 Publish only when asked. Never edit a generated repository: fix the data here.
 
+### After publishing a new repository
+
+GitHub has no known API for these, so remind the user to do them by hand:
+
+- In the settings of the repository, under Commits, turn off "Allow comments on
+  individual commits". Otherwise outsiders can comment.
+- To hide the Agents tab, in the settings of the account, under Copilot, Cloud agent,
+  Repository access, choose "No repositories". It is enough to do it once.
+
 ## The metaphor
 
 When in doubt, do what git would do.
