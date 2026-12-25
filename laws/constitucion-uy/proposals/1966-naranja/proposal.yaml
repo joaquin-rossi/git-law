@@ -65,7 +65,7 @@ delete:
 
 reviews:
   - type: votacion
-    organo: Asamblea General
+    by: Asamblea General
     date: 1966-08-24
     notas: No se encontró el recuento de votos.
   - type: plebiscito

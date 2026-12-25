@@ -43,8 +43,8 @@ reviews:
   assembly:
     by: Assembly
     required: [members, votes_for, votes_against]
-  decree:
-    by_field: officer
-    required: [officer]
+  # Without "by", each review says who made it.
+  decree: {}
   stage:
+    by: Assembly
     required: [approved_in, effective]

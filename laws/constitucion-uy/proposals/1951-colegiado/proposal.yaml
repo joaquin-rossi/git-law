@@ -17,12 +17,12 @@ tree: replace
 
 reviews:
   - type: votacion
-    organo: Cámara de Representantes
+    by: Cámara de Representantes
     date: 1951-10-10
     votos_si: 85
     votos_no: 14
   - type: votacion
-    organo: Cámara de Senadores
+    by: Cámara de Senadores
     date: 1951-10-26
     votos_si: 26
     votos_no: 4

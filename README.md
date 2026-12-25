@@ -40,7 +40,8 @@ laws/<name>/
 ```
 
 Each law declares its own rules in `law.yaml`: how it can change, who votes, and
-the values that each vote has, besides its `date`. A proposal only fills in those values:
+the values that each vote has. A proposal only fills in those values. Every
+review also has a `date`, and a `by` if its kind does not already say who votes:
 
 ```yaml
 # law.yaml

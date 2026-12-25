@@ -16,7 +16,7 @@ sources:
 
 reviews:
   - type: votacion
-    organo: Asamblea General
+    by: Asamblea General
     date: 1996-10-15
     miembros: 130
     votos_si: 87

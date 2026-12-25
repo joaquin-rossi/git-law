@@ -15,7 +15,7 @@ STATES = {"merged", "closed", "open", "draft"}
 TREES = {"patch", "replace", "restore"}
 TEMPLATES = {"commit", "pull-request-title", "pull-request", "superseded", "release"}
 WORDING = {"approximate": 1, "uncertain": 1, "between": 2, "bc": 1}  # Blanks in each.
-RESERVED = {"type", "date", "version", "law", "proposal"}  # Names that reviews cannot declare.
+RESERVED = {"type", "date", "by", "version", "law", "proposal"}  # Names that reviews cannot declare.
 REFERENCE = re.compile(r"\{pr:([\w-]+)\}")
 
 
@@ -63,8 +63,7 @@ class ReviewType:
 
     required: list = field(default_factory=list)
     optional: list = field(default_factory=list)
-    by: str = ""  # Who always makes it...
-    by_field: str = ""  # ...or the field that says who.
+    by: str = ""  # Who always makes it. If empty, each review says it.
 
 
 @dataclass
@@ -273,15 +272,16 @@ def load_proposal(directory, number, procedures, types):
         require(version in steps, f"{id}: {name}: unknown version {version}, or out of order")
         steps = steps[steps.index(version):]
         kind = types[name]
-        values = fill(values, ["date", *kind.required], kind.optional, f"{id}: {name}")
-        by, decided = kind.by or values.get(kind.by_field), parse_date(values["date"], f"{id}: {name}")
+        fixed = ["date"] if kind.by else ["date", "by"]
+        values = {"by": kind.by, **fill(values, [*fixed, *kind.required], kind.optional, f"{id}: {name}")}
+        by, decided = values["by"], parse_date(values["date"], f"{id}: {name}")
         values["date"] = decided
         if version:
             versions[version].date = versions[version].date or decided
         reviews.append({"type": name, "version": versions.get(version), **values})
     proposal.reviews = reviews
     if reviews and proposal.state == "merged":
-        proposal.committer = proposal.committer or by or ""
+        proposal.committer = proposal.committer or by
     if reviews:
         proposal.decided = proposal.decided or decided
     for version in proposal.versions:

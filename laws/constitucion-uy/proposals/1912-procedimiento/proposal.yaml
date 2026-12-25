@@ -8,7 +8,7 @@ sources:
 
 reviews:
   - type: votacion
-    organo: Asamblea General
+    by: Asamblea General
     date: 1912-08-26
     notas: |
       Sin plebiscito. No se encontró el recuento de votos.

@@ -129,8 +129,6 @@ reviews:
     required: [votos_si]
     optional: [habilitados, votantes, votos_no, en_blanco, anulados, observados, solo_papeleta_si, notas, fuente]
   votacion:
-    by_field: organo
-    required: [organo]
     optional: [miembros, votos_si, votos_no, notas]
   resolucion:
     by: Corte Electoral

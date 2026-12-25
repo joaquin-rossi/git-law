@@ -11,4 +11,4 @@ release: Rules without fees
 reviews:
   - type: decree
     date: 2006-01-01
-    officer: President
+    by: President
