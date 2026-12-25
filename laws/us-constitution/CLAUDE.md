@@ -10,7 +10,8 @@ project.
 - Amendments are added in `amendments/`, and never change `constitution/`. A repealed one
   stays, with the note of the National Archives.
 - An amendment gets its number, `amendments/amendment-<nn>.md`, only when it is ratified.
-  Until then it is `amendments/<id>.md`.
+  Until then it is `amendments/<id>.md`. In an adopted one, that is the version `congress`,
+  which all the reviews are about, and the final text only adds the number.
 - Without an official text, the page goes in `proposals/<id>.md`, labelled `missing-text`.
 - `unverified` marks data in doubt, such as a printed text that may not be the one voted
   on. The description says which.

@@ -12,8 +12,12 @@ sources:
 tags:
 - amendment-24
 release: Amendment XXIV
+versions:
+- id: congress
+  subject: Propose the text sent to the States
 reviews:
 - type: senate
+  version: congress
   date: 1962-03-27
   votes_for: 77
   votes_against: 16
@@ -21,6 +25,7 @@ reviews:
     name: Voteview
     url: https://voteview.com/rollcall/RS0870226
 - type: house
+  version: congress
   date: 1962-08-27
   votes_for: 295
   votes_against: 86
@@ -29,6 +34,7 @@ reviews:
     url: https://voteview.com/rollcall/RH0870193
   notes: The motion was to suspend the rules and pass it.
 - type: ratification
+  version: congress
   date: 1964-01-23
   ratified: 38
   states: 50

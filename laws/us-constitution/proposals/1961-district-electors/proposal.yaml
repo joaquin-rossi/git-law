@@ -12,8 +12,12 @@ sources:
 tags:
 - amendment-23
 release: Amendment XXIII
+versions:
+- id: congress
+  subject: Propose the text sent to the States
 reviews:
 - type: senate
+  version: congress
   date: 1960-02-02
   votes_for: 70
   votes_against: 18
@@ -22,14 +26,17 @@ reviews:
     url: https://voteview.com/rollcall/RS0860222
   notes: With other articles, which the House took out.
 - type: house
+  version: congress
   date: 1960-06-14
   result: passed
   notes: Voice vote.
 - type: senate
+  version: congress
   date: 1960-06-16
   result: passed
   notes: Voice vote. The Senate agreed to the text of the House. The GPO dates the proposal June 17.
 - type: ratification
+  version: congress
   date: 1961-03-29
   ratified: 38
   states: 50

@@ -12,8 +12,12 @@ sources:
 tags:
 - amendment-21
 release: Amendment XXI
+versions:
+- id: congress
+  subject: Propose the text sent to the States
 reviews:
 - type: senate
+  version: congress
   date: 1933-02-16
   votes_for: 63
   votes_against: 23
@@ -21,6 +25,7 @@ reviews:
     name: Voteview
     url: https://voteview.com/rollcall/RS0720272
 - type: house
+  version: congress
   date: 1933-02-20
   votes_for: 289
   votes_against: 121
@@ -29,6 +34,7 @@ reviews:
     url: https://voteview.com/rollcall/RH0720112
   notes: The motion was to suspend the rules and pass it.
 - type: ratification
+  version: congress
   date: 1933-12-05
   ratified: 36
   states: 48

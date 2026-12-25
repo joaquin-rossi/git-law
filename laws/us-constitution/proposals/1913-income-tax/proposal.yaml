@@ -12,8 +12,12 @@ sources:
 tags:
 - amendment-16
 release: Amendment XVI
+versions:
+- id: congress
+  subject: Propose the text sent to the States
 reviews:
 - type: senate
+  version: congress
   date: 1909-07-05
   votes_for: 77
   votes_against: 0
@@ -21,6 +25,7 @@ reviews:
     name: Voteview
     url: https://voteview.com/rollcall/RS0610108
 - type: house
+  version: congress
   date: 1909-07-12
   votes_for: 318
   votes_against: 14
@@ -28,6 +33,7 @@ reviews:
     name: Voteview
     url: https://voteview.com/rollcall/RH0610028
 - type: ratification
+  version: congress
   date: 1913-02-03
   ratified: 36
   states: 48

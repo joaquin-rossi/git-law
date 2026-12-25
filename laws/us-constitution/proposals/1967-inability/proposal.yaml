@@ -12,13 +12,18 @@ sources:
 tags:
 - amendment-25
 release: Amendment XXV
+versions:
+- id: congress
+  subject: Propose the text sent to the States
 reviews:
 - type: senate
+  version: congress
   date: 1965-02-19
   votes_for: 72
   votes_against: 0
   notes: Voteview has another count, 61–0, in [this roll call](https://voteview.com/rollcall/RS0890018).
 - type: house
+  version: congress
   date: 1965-04-13
   votes_for: 368
   votes_against: 29
@@ -26,10 +31,12 @@ reviews:
     name: Voteview
     url: https://voteview.com/rollcall/RH0890037
 - type: house
+  version: congress
   date: 1965-06-30
   result: passed
   notes: Voice vote. The House agreed to the conference report.
 - type: senate
+  version: congress
   date: 1965-07-06
   votes_for: 68
   votes_against: 5
@@ -38,6 +45,7 @@ reviews:
     url: https://voteview.com/rollcall/RS0890139
   notes: The Senate agreed to the conference report.
 - type: ratification
+  version: congress
   date: 1967-02-10
   ratified: 38
   states: 50

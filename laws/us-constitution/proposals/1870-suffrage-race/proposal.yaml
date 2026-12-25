@@ -12,8 +12,12 @@ sources:
 tags:
 - amendment-15
 release: Amendment XV
+versions:
+- id: congress
+  subject: Propose the text sent to the States
 reviews:
 - type: senate
+  version: congress
   date: 1869-02-17
   votes_for: 35
   votes_against: 11
@@ -21,6 +25,7 @@ reviews:
     name: Voteview
     url: https://voteview.com/rollcall/RS0400671
 - type: house
+  version: congress
   date: 1869-02-20
   votes_for: 139
   votes_against: 37
@@ -29,6 +34,7 @@ reviews:
     url: https://voteview.com/rollcall/RH0400647
   notes: Ames gives 140–37.
 - type: house
+  version: congress
   date: 1869-02-25
   votes_for: 143
   votes_against: 44
@@ -37,6 +43,7 @@ reviews:
     url: https://voteview.com/rollcall/RH0400666
   notes: The House agreed to the conference report. Other sources give 144–44.
 - type: senate
+  version: congress
   date: 1869-02-26
   votes_for: 39
   votes_against: 13
@@ -45,6 +52,7 @@ reviews:
     url: https://voteview.com/rollcall/RS0400688
   notes: The Senate agreed to the conference report.
 - type: ratification
+  version: congress
   date: 1870-02-03
   ratified: 29
   states: 37

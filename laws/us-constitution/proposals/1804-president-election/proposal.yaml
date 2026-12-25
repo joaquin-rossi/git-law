@@ -11,8 +11,12 @@ sources:
 tags:
 - amendment-12
 release: Amendment XII
+versions:
+- id: congress
+  subject: Propose the text sent to the States
 reviews:
 - type: senate
+  version: congress
   date: 1803-12-02
   votes_for: 22
   votes_against: 10
@@ -20,6 +24,7 @@ reviews:
     name: Voteview
     url: https://voteview.com/rollcall/RS0080015
 - type: house
+  version: congress
   date: 1803-12-09
   votes_for: 84
   votes_against: 42
@@ -28,6 +33,7 @@ reviews:
     url: https://voteview.com/rollcall/RH0080024
   notes: Ames gives 83–42. Voteview dates it December 8.
 - type: ratification
+  version: congress
   date: 1804-06-15
   ratified: 13
   states: 17
