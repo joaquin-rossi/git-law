@@ -1,0 +1,3 @@
+# Art. 2
+
+DE SEDE VACANTE

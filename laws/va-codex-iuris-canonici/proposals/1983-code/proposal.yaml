@@ -1,0 +1,13 @@
+title: Code of Canon Law of 1983
+subject: promulgate the Code of Canon Law
+state: merged
+decided: 1983-01-25
+in_force: 1983-11-27
+author: Pontifical Commission for the Revision of the Code of Canon Law
+committer: John Paul II
+tags:
+  - v1983-01-25
+release: Code of Canon Law of 1983
+sources:
+  - https://www.vatican.va/archive/aas/documents/AAS-75-1983-II-ocr.pdf
+tree: replace

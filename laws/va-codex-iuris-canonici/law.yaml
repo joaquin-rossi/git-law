@@ -1,0 +1,47 @@
+repository:
+  name: joaquin-rossi/git-law-va-codex-iuris-canonici
+  description: The history of the Code of Canon Law in git
+  topics: [canon-law, catholic-church, law]
+
+email_domain: canon-law.invalid
+utc_offset: '+01:00'
+
+order:
+  - 1983-code
+  - 1998-ad-tuendam-fidem
+  - 2009-omnium-in-mentem
+  - 2015-mitis-iudex
+  - 2016-concordia-inter-codices
+  - 2017-magnum-principium
+  - 2019-communis-vita
+  - 2020-authenticum-charismatis
+  - 2021-spiritus-domini
+  - 2021-pascite-gregem-dei
+  - 2022-competentias-quasdam
+  - 2022-recognitum-librum-vi
+  - 2023-expedit-ut-iura
+  - 2023-personal-prelatures
+
+milestones:
+  close: []
+  open: []
+
+labels:
+  unconfirmed:
+    color: 8250df
+    description: Some data is not confirmed
+
+numbers:
+  thousands: ','
+  decimal: .
+
+procedures:
+  motu-proprio:
+    reviews: [promulgation]
+  apostolic-constitution:
+    reviews: [promulgation]
+
+reviews:
+  promulgation:
+    required: [published_in]
+    optional: [notes]
