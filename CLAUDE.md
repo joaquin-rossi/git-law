@@ -13,7 +13,8 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 .venv/bin/python -m gitlaw.publish laws/<name>            # writes to GitHub
 ```
 
-Publish only when asked. Never edit a generated repository: fix the data here.
+Publish only when asked. Data merged here reaches the generated repository only then.
+Never edit a generated repository: fix the data here.
 
 ### After publishing a new repository
 
@@ -46,6 +47,15 @@ When in doubt, do what git would do.
 
 ## Data
 
+- Include what would change the text of the law and was enacted or voted on, plus the
+  drafts below. Leave out laws that only interpret it, and campaigns that ended without
+  a vote, unless they were already published as drafts.
+- Without an official text, a proposal only adds a page that sums it up and cites its
+  sources. Do not guess which articles it would have changed.
+- `superseded_by` is for proposals that lost to another one voted on the same day, not
+  for those that merely failed on that day.
+- In Uruguay, `v<year>` and a release mark each text approved in a plebiscite, once for
+  each day, plus the one of 1830. `golpe-<year>` marks the last commit before a coup.
 - Use official texts and cite the source. Never invent or complete a text: copy it
   with its misprints, and if it is missing, say so and label the proposal.
 - Edit an article only if the proposal expressly changed it.
