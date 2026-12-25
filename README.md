@@ -160,7 +160,8 @@ branches are deleted.
 `--dry-run` lists what would change without changing anything. It exits with 0 if the
 repository is up to date, 1 if there is something to publish, and 2 if `publish`
 would refuse. Reviews submitted by hand only give a warning, since GitHub cannot
-delete them.
+delete them, and so do settings that it is not allowed to read, as in some cloud
+environments.
 
 `main` and the pull request numbers never change once published. If an edit would
 rewrite them, `publish` says which proposal is to blame and stops before touching

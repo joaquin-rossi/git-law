@@ -85,6 +85,10 @@ def render_releases(law):
     return releases
 
 
+class Forbidden(RuntimeError):
+    """GitHub, or a proxy on the way, refuses to answer."""
+
+
 class GitHub:
     def __init__(self, repo):
         self.repo = repo
@@ -103,7 +107,8 @@ class GitHub:
                 return None
             retry = any(s in result.stderr for s in ("rate limit", "HTTP 429", "HTTP 50"))
             if not retry or wait is None:
-                raise RuntimeError(f"{method} {path}: {result.stderr.strip()}")
+                error = Forbidden if "HTTP 403" in result.stderr and not retry else RuntimeError
+                raise error(f"{method} {path}: {result.stderr.strip()}")
             time.sleep(wait)
 
     def repository(self, method, path, data=None, missing_ok=False):
@@ -134,6 +139,13 @@ class Publisher:
         self.changes = []  # What was done, or would be.
         self.missing = False  # A dry run of a repository that does not exist.
         self.git = Git(result.path)
+        # Log in as the GitHub CLI, so that it is the only thing to set up.
+        self.git.env |= {
+            "GIT_CONFIG_COUNT": "1",
+            "GIT_CONFIG_KEY_0": "credential.helper",
+            "GIT_CONFIG_VALUE_0": "!gh auth git-credential",
+            "GIT_TERMINAL_PROMPT": "0",
+        }
         self.main = f"refs/heads/{law.repository.branch}"
         self.pulls = {}  # Pull request number -> what GitHub knows about it.
         self.milestones = {}  # Title -> what GitHub knows about it.
@@ -163,6 +175,16 @@ class Publisher:
 
     def get(self, path):
         return self.github.repository("GET", path)
+
+    def setting(self, path, wanted):
+        """What GitHub knows about a setting. A dry run that cannot read it assumes it is as wanted."""
+        try:
+            return self.github.repository("GET", path, missing_ok=True)
+        except Forbidden:
+            if not self.dry:
+                raise
+            print(f"warning: cannot read {path}, so it was not checked", file=sys.stderr)
+            return wanted
 
     def every(self, path):
         return [] if self.missing else self.github.every(path)
@@ -219,13 +241,13 @@ class Publisher:
             self.change(f"settings: {', '.join(changed)}", "PATCH", "", changed)
         if set(current.get("topics") or []) != set(repository.topics):
             self.change("settings: topics", "PUT", "topics", {"names": repository.topics})
-        if self.missing or self.get("actions/permissions")["enabled"]:
+        if self.missing or self.setting("actions/permissions", {"enabled": False})["enabled"]:
             self.change("settings: disable actions", "PUT", "actions/permissions", {"enabled": False})
         for name, path in SECURITY.items():
             if name == "vulnerability reports" and repository.visibility == "private":
                 continue  # Only public repositories have them.
             # GitHub answers 404 to what is off, or says if it is enabled, or nothing at all.
-            found = {} if self.missing else self.github.repository("GET", path, missing_ok=True)
+            found = {} if self.missing else self.setting(path, None)
             if found is not None and found.get("enabled", True):
                 self.change(f"settings: disable {name}", "DELETE", path)
 
@@ -234,7 +256,7 @@ class Publisher:
         if repository.visibility == "private":
             return  # Free plans do not allow it.
         path = f"branches/{quote(repository.branch, safe='')}/protection"
-        current = None if self.missing else self.github.repository("GET", path, missing_ok=True)
+        current = None if self.missing else self.setting(path, {"enforce_admins": {}})
         # Each rule is an object, which says if it is enabled or only appears when it is.
         # Requiring signatures is not part of what the PUT below sets.
         rules = {
@@ -493,7 +515,7 @@ class Publisher:
 
 def publish(law, result, github=None, remote="", dry=False):
     """Returns the changes that were made, or that a dry run would make."""
-    remote = remote or f"git@github.com:{law.repository.name}.git"
+    remote = remote or f"https://github.com/{law.repository.name}.git"
     publisher = Publisher(law, result, github or GitHub(law.repository.name), remote, dry)
     publisher.publish()
     return publisher.changes
