@@ -10,7 +10,7 @@ from unittest import mock
 
 import yaml
 
-from gitlaw.build import build
+from gitlaw.build import build, main
 from gitlaw.dates import parse
 from gitlaw.law import LawError, Loader, load
 from gitlaw.publish import Forbidden, publish, render_body, render_releases, render_reviews, render_title
@@ -129,6 +129,14 @@ class LawTest(unittest.TestCase):
                 ("v1972", "- Charge fees\n- Use clocks\nSince v1950."),
                 ("v1990", "- Unite the clubs again\nSince v1972."),
             ])
+
+    def test_command(self):
+        """The command says where each branch ends."""
+        with tempfile.TemporaryDirectory() as directory, contextlib.redirect_stdout(io.StringIO()) as output, \
+                mock.patch("sys.argv", ["build", str(CLUBS), f"{directory}/repo"]):
+            main()
+            ends = [git(f"{directory}/repo", "rev-parse", name).strip() for name in ("south", "north")]
+        self.assertEqual(output.getvalue(), f"7 commits, south is {ends[0]}, north is {ends[1]}\n")
 
     def test_wrong_branches(self):
         for file, old, new, error in [
