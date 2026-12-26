@@ -1,5 +1,5 @@
-title: Fix the Latin text of the Roman Church
-subject: fix the Latin text as the Roman Church uses it
+title: Settle the Latin text of the Roman Church
+subject: settle the Latin text as the Roman Church uses it
 procedure: council
 state: merged
 decided: 1546-02-04
@@ -11,6 +11,8 @@ sources:
   - https://archive.org/details/canonesetdecret00stergoog
   - "Canones et decreta, Milan: Antonio Antoniano, 1564, session III, f. 9"
   - https://archive.org/details/gri_canonesetdec00coun
+  - "The Gelasian Sacramentary, ed. H. A. Wilson (1894), I 35, p. 57, notes 24-45"
+  - https://archive.org/details/gelasiansacrame00gelagoog
   - https://www.vatican.va/content/eugenius-iv/la/documents/bulla-exultate-deo-22-nov-1439.html
 
 reviews:

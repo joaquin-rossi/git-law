@@ -4,8 +4,8 @@ but refuses to change the text. According to the *Liber Pontificalis*, he later 
 engraved on silver shields in Greek and Latin, without the addition.
 
 **Text.** No document has the whole text that was proposed. Only the word in dispute is added
-here, to the Latin of {pr:0451-creed-of-constantinople}. The Franks sang another translation,
-*qui ex patre filioque procedit*. The Greek does not change.
+here, to the Latin of {pr:0451-creed-of-constantinople}. The Franks sang it with other
+words, *qui ex patre filioque procedit*. The Greek does not change.
 
 **Doubts.** The date of the meeting comes from the heading of its report, whose indiction does not
 match the year. The editor corrects it and dates it in 810.
