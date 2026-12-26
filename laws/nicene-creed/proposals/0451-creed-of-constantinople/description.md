@@ -18,5 +18,8 @@ edited text lacks some words, such as *φῶς ἐκ φωτός* and *ἁγία�
 **The Latin is the version of Rusticus**, from the 6th century. It has *deum ex deo*, which is not
 in the Greek, and lacks "holy", "according to the Scriptures" and "suffered", which are.
 
+It is the last text that the branches `west` and `east` share. The churches did not separate then,
+but centuries later.
+
 In 431 the Council of Ephesus had forbidden composing another faith than that of Nicaea (canon
 7). The later dispute over the *Filioque* turns on that rule.

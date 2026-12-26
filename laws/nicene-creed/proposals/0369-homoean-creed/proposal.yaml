@@ -1,0 +1,23 @@
+title: Remove the word "substance", also in Rome
+subject: accept the creed without the word "substance"
+procedure: council
+state: closed
+base: 0325-nicaea
+author: Council of Constantinople of 360
+labels: [unconfirmed, missing-text]
+tree: restore
+restore_from: 0359-homoean-creed
+sources:
+  - "Theodoret, Historia ecclesiastica II 22, ed. L. Parmentier, GCS 19 (1911)"
+  - https://archive.org/details/theodoretkirchen00theo
+  - https://www.newadvent.org/fathers/27022.htm
+
+reviews:
+  - type: decision
+    by: Damasus I and a council in Rome
+    date: 0369/0372
+    result: rejected
+    notes: >-
+      In a letter to the bishops of Illyria, they uphold the creed of Nicaea and say that the
+      number of bishops in Rimini proves nothing, because the bishop of Rome, among others, did
+      not agree. The year of the letter is disputed.

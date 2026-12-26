@@ -1,11 +1,12 @@
 title: Remove the word "substance"
 subject: remove the word "substance"
 procedure: council
-state: closed
-base: 0325-nicaea
-decided: 0369/0372
+branch: homoean
+state: merged
 author: Council of Constantinople of 360
-labels: [unconfirmed, missing-text]
+labels: [missing-text]
+tags: [homoean-0360]
+release: Homoean creed of Constantinople
 delete: [latin.md]
 sources:
   - "Nike: Theodoret, Historia ecclesiastica II 21,3-7, ed. L. Parmentier, GCS 19 (1911), pp. 145-146"
@@ -13,7 +14,6 @@ sources:
   - "Constantinople: Athanasius, De synodis 30,2-10, ed. H.-G. Opitz, Athanasius Werke II, pp. 258-259"
   - https://archive.org/details/AthanasiusWerkeII
   - https://www.newadvent.org/fathers/2817.htm
-  - https://www.newadvent.org/fathers/27022.htm
   - "Ulfilas: Socrates, Historia ecclesiastica II 41"
   - https://www.newadvent.org/fathers/26012.htm
   - "Law of 386: Codex Theodosianus XVI,1,4"
@@ -45,11 +45,3 @@ reviews:
     result: adopted
     notes: >-
       The council had begun in December 359. It adopted the formula with some changes.
-  - type: decision
-    by: Damasus I and a council in Rome
-    date: 0369/0372
-    result: rejected
-    notes: >-
-      In a letter to the bishops of Illyria, they uphold the creed of Nicaea and say that the
-      number of bishops in Rimini proves nothing, because the bishop of Rome, among others, did
-      not agree. The year of the letter is disputed.

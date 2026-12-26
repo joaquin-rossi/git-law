@@ -5,11 +5,14 @@ the project.
 
 - Everything is in English, except the text, in Greek and Latin. There are no translations
   into modern languages.
-- `main` follows Rome, up to the Latin text of Trent. The Eastern churches share its history
-  until 451 and never accepted the *Filioque*. The Greek never receives it.
+- `west` follows Rome, up to the Latin text of Trent. `east` leaves it after 451 and never gets
+  the *Filioque*. `homoean` leaves it after 325, for the creed of 360 without *ousia*.
+- A branch is a tradition whose text became different. It starts at the last text it shares, not
+  at the schism. Churches that use the same text do not have their own.
 - A proposal is a change that a council or a pope adopted, or a decisive one that was
   rejected. Local creeds, liturgical uses and lesser councils are only mentioned in the
-  descriptions.
+  descriptions. So are unions of churches that did not change the text, such as that of Florence.
+- The Greek never receives the *Filioque*.
 - A new translation is not a change of the creed. It only enters as part of a text that a
   council or a pope adopted, and the description says so.
 - Each text comes from one recognized edition, cited with its page. Never mix two. Tell the
@@ -19,6 +22,7 @@ the project.
   year survives.
 - One file for each language, with one clause on each line, divided in the same places in
   every version. The division is ours.
-- `v<year>`, with four digits, and a release mark each text adopted.
+- `v<year>`, with four digits, and a release mark each text adopted in `west`. In another branch
+  the tag is `<branch>-<year>`.
 - `missing-text` marks a change without a text of its time. `unconfirmed` marks doubtful data.
   The description says which.
