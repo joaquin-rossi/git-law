@@ -1,0 +1,23 @@
+title: Fix the Latin text of the Roman Church
+subject: fix the Latin text as the Roman Church uses it
+procedure: council
+state: merged
+decided: 1546-02-04
+author: Council of Trent
+tags: [v1546]
+release: Latin text of the Council of Trent
+sources:
+  - "Canones et decreta sacrosancti oecumenici Concilii Tridentini, Leipzig: Tauchnitz, 1866, session III, pp. 14-15"
+  - https://archive.org/details/canonesetdecret00stergoog
+  - "Canones et decreta, Milan: Antonio Antoniano, 1564, session III, f. 9"
+  - https://archive.org/details/gri_canonesetdec00coun
+  - https://www.vatican.va/content/eugenius-iv/la/documents/bulla-exultate-deo-22-nov-1439.html
+
+reviews:
+  - type: decision
+    by: Council of Trent, session III
+    date: 1546-02-04
+    result: adopted
+    notes: >-
+      It decreed that the creed "quo sancta Romana ecclesia utitur" be set down "totidem verbis,
+      quibus in omnibus ecclesiis legitur".
