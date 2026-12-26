@@ -21,9 +21,12 @@ Turns the history of a law into a git repository.
 ## Laws
 
 - [`ar-constitucion`](laws/ar-constitucion): the Constitution of Argentina since 1853, in
-  Spanish, with the acts of its de facto governments. Not published yet.
+  Spanish, with the acts of its de facto governments. Published as
+  [joaquin-rossi/git-law-ar-constitucion](https://github.com/joaquin-rossi/git-law-ar-constitucion).
 - [`us-constitution`](laws/us-constitution): the Constitution of the United States since
   1787, in English, with every amendment that got a final vote in either chamber of Congress.
+  Published as
+  [joaquin-rossi/git-law-us-constitution](https://github.com/joaquin-rossi/git-law-us-constitution).
 - [`uy-constitucion`](laws/uy-constitucion): the Constitution of Uruguay since
   1830, in Spanish. Published as
   [joaquin-rossi/git-law-uy-constitucion](https://github.com/joaquin-rossi/git-law-uy-constitucion).
@@ -31,10 +34,12 @@ Turns the history of a law into a git repository.
   Latin Church since 1983, in Latin, with everything else in English. Published as
   [joaquin-rossi/git-law-va-codex-iuris-canonici](https://github.com/joaquin-rossi/git-law-va-codex-iuris-canonici).
 - [`un-charter`](laws/un-charter): the Charter of the United Nations since 1945, with the
-  Statute of the International Court of Justice, in English. Not published yet.
+  Statute of the International Court of Justice, in English. Published as
+  [joaquin-rossi/git-law-un-charter](https://github.com/joaquin-rossi/git-law-un-charter).
 - [`va-universi-dominici-gregis`](laws/va-universi-dominici-gregis): the apostolic constitution
   on the vacancy of the Apostolic See and the election of the Pope since 1996, in Latin, with
-  everything else in English. Not published yet.
+  everything else in English. Published as
+  [joaquin-rossi/git-law-va-universi-dominici-gregis](https://github.com/joaquin-rossi/git-law-va-universi-dominici-gregis).
 
 ## Other texts
 
@@ -42,7 +47,8 @@ They are not laws, but they change like one.
 
 - [`animal-farm-commandments`](laws/animal-farm-commandments): the Seven Commandments of
   *Animal Farm*, the novel by George Orwell, with every change that the wall of the barn hides,
-  in English. Not published yet.
+  in English. Published as
+  [joaquin-rossi/git-law-animal-farm-commandments](https://github.com/joaquin-rossi/git-law-animal-farm-commandments).
 
 ## Layout
 
