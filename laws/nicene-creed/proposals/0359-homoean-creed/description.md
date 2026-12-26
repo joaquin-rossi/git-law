@@ -6,9 +6,21 @@ It is the most serious attempt to replace the creed of Nicaea. It was imposed in
 but Rome rejected it.
 
 **Versions.** The first commit is the text signed in Nike, and the last one that of
-Constantinople. Part of the
-difference between them is not a change of the creed: according to the editor of Theodoret, he
-and Athanasius give different translations.
+Constantinople. Part of the difference between them is not a change of the creed: according to
+the editor of Theodoret, he and Athanasius give different translations.
+
+**Later use.** Rome rejected it, but others followed those councils for centuries:
+
+- Ulfilas, bishop of the Goths, accepted that of Constantinople, according to Socrates.
+- In 386 a law of Valentinian II still allowed those who followed Rimini and Constantinople to
+  meet.
+- In 484 Huneric, king of the Vandals, invoked Rimini against the bishops who defended the
+  *homoousios*.
+- In 589 the bishops of the Goths of Spain left Arianism in the Council of Toledo, and
+  condemned whoever did not reject Rimini "ex toto corde".
+
+These sources name the councils and do not copy the creed, so they do not show with what words
+each people professed it.
 
 **Missing text.** No Latin text of the time could be consulted, so `latin.md` is removed instead
 of translating it.
