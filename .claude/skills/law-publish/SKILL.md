@@ -57,4 +57,4 @@ Repeat the dry run. It has to exit with 0. If it does not, publish once more, an
 are still changes, show them and stop.
 
 Finish by reporting the link, what changed, and any warnings. If the repository is new,
-remind the user of the manual steps in CLAUDE.md.
+follow "After publishing a new repository" in CLAUDE.md.
