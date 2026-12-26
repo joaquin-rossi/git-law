@@ -18,13 +18,12 @@ Never edit a generated repository: fix the data here.
 
 ### After publishing a new repository
 
-Remind the user to do this by hand:
-
-- Turn off "Allow comments on individual commits", in the settings of the repository,
-  under Commits. GitHub has no known API for it, and otherwise outsiders can comment.
-- Add the repository to the scheduled task that runs `law-update`, in
-  [claude.ai/code/routines](https://claude.ai/code/routines). Otherwise it cannot do the
+- Add the repository to the scheduled tasks that run `law-update` and `law-verify`, in
+  [claude.ai/code/routines](https://claude.ai/code/routines). Otherwise they cannot do the
   dry run of that law.
+- Remind the user to turn off "Allow comments on individual commits" by hand, in the settings of
+  the repository, under Commits. GitHub has no known API for it, and otherwise outsiders can
+  comment.
 
 ## The metaphor
 
