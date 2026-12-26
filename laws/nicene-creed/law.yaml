@@ -1,0 +1,54 @@
+repository:
+  name: joaquin-rossi/git-law-nicene-creed
+  description: The history of the Nicene Creed in git, with a branch for each tradition, in Greek and Latin
+  branch: west
+  branches:
+    homoean:
+      from: 0325-nicaea
+    east:
+      from: 0451-creed-of-constantinople
+  topics: [christianity, creed, greek, latin, nicene-creed]
+
+email_domain: nicene-creed.invalid
+utc_offset: '+00:00'
+
+order:
+  - 0325-nicaea
+  - 0359-homoean-creed
+  - 0369-homoean-creed
+  - 0451-creed-of-constantinople
+  - 0809-filioque
+  - 1014-filioque
+  - 1546-council-of-trent
+
+milestones:
+  close: []
+  open: []
+
+labels:
+  missing-text:
+    color: d4a72c
+    description: No text of the time survives or could be consulted
+  unconfirmed:
+    color: 8250df
+    description: Some data is not confirmed
+
+numbers:
+  thousands: ','
+  decimal: .
+dates:
+  approximate: around {}
+  uncertain: '{}, uncertain'
+  between: between {} and {}
+  bc: '{} BC'
+
+procedures:
+  council:
+    reviews: [decision]
+  papal:
+    reviews: [decision]
+
+reviews:
+  # Of a council or a pope, before or after the change.
+  decision:
+    required: [result, notes]

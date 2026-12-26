@@ -1,0 +1,32 @@
+title: Say that the Holy Spirit also proceeds from the Son, again
+subject: add "filioque"
+procedure: papal
+state: merged
+decided: 1014?
+author: Henry II
+committer: Benedict VIII
+labels: [unconfirmed, missing-text]
+tags: [v1014]
+release: Filioque
+sources:
+  - "Berno of Reichenau, De officio missae, c. 2, Patrologia Latina 142, cols. 1060-1061"
+  - https://archive.org/details/p2patrologiaecur142mign
+  - https://www.vatican.va/content/eugenius-iv/la/documents/bulla-laetentur-caeli-6-iulii-1439.html
+  - https://www.ewtn.com/catholicism/library/greek-and-latin-traditions-regarding-the-procession-of-the-holy-spirit-29259
+
+reviews:
+  - type: decision
+    by: Benedict VIII
+    date: 1014?
+    result: adopted
+    notes: >-
+      Berno says that the emperor persuaded him to have the creed sung at public Masses. He does
+      not mention the "Filioque".
+  - type: decision
+    by: Council of Florence
+    date: 1439-07-06
+    result: confirmed
+    notes: >-
+      The bull "Laetentur caeli" declares that the "Filioque" was added to the creed "licite ac
+      rationabiliter". It was signed with the Greeks, but the Eastern churches did not keep the
+      union.

@@ -1,0 +1,39 @@
+title: Expand the creed, as attributed to the Council of Constantinople
+subject: expand the article on the Holy Spirit and drop the anathemas
+procedure: council
+state: merged
+decided: 0451-10-22
+author: Council of Constantinople of 381
+committer: Council of Chalcedon
+labels: [unconfirmed]
+tags: [v0451]
+release: Creed of Constantinople, received in Chalcedon
+sources:
+  - "Greek: E. Schwartz, Acta conciliorum oecumenicorum II,1,2, p. 80 [276]"
+  - "Latin: E. Schwartz, Acta conciliorum oecumenicorum II,3,2, pp. 6-7 [265-266]"
+  - "Definition: E. Schwartz, Acta conciliorum oecumenicorum II,1,2, pp. 127-128 [323-324]"
+  - https://archive.org/details/ActaConciliorumOecumenicorum.ConciliumUniversaleChalcedonensiscomplete
+  - https://www.newadvent.org/fathers/3604117.htm
+
+reviews:
+  - type: decision
+    by: Council of Chalcedon, reading of the creeds
+    date: 0451-10-10
+    result: acclaimed
+    notes: >-
+      Aetius, archdeacon of Constantinople, read it as the creed of the 150 fathers, after that of
+      Nicaea.
+  - type: decision
+    by: Council of Chalcedon, definition of faith
+    date: 0451-10-22
+    result: adopted
+    notes: >-
+      The definition includes both creeds. That of Nicaea keeps its authority, and that of the 150
+      fathers is received for what it teaches on the Holy Spirit.
+  - type: decision
+    by: Leo I
+    date: 0453-03-21
+    result: confirmed
+    notes: >-
+      He approved what the council had decided on the faith, but not the privileges that it gave to
+      Constantinople.

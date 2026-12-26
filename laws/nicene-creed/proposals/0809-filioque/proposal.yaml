@@ -1,0 +1,30 @@
+title: Say that the Holy Spirit also proceeds from the Son
+subject: add "filioque"
+procedure: papal
+state: closed
+base: 0451-creed-of-constantinople
+decided: 0810
+author: Charlemagne
+coauthors: [Council of Aachen]
+labels: [unconfirmed, missing-text]
+sources:
+  - "Monumenta Germaniae Historica, Concilia II,1, ed. A. Werminghoff (1906), pp. 235-244"
+  - https://archive.org/details/conciliaaevikaro01unse
+
+reviews:
+  - type: decision
+    by: Council of Aachen
+    date: 0809-11
+    result: requested
+    notes: >-
+      It discussed the procession of the Holy Spirit and sent envoys to the pope. Its acts are
+      lost.
+  - type: decision
+    by: Leo III
+    date: 0810
+    result: rejected
+    notes: >-
+      He agreed with the doctrine, but not with adding it to a text that the councils had forbidden
+      to change: "illicite in prohibitis nec scribendo nec cantando licet inserere". He advised the
+      court to stop singing the creed little by little, so that the addition would disappear. In
+      Rome, he said, it was read and not sung.

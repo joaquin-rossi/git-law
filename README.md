@@ -51,6 +51,8 @@ They are not laws, but they change like one.
   *Animal Farm*, the novel by George Orwell, with every change that the wall of the barn hides,
   in English. Published as
   [joaquin-rossi/git-law-animal-farm-commandments](https://github.com/joaquin-rossi/git-law-animal-farm-commandments).
+- [`nicene-creed`](laws/nicene-creed): the Nicene Creed since 325, in Greek and Latin,
+  with a branch for each tradition. Not published yet.
 
 ## Layout
 

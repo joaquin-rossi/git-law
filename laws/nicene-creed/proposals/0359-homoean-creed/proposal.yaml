@@ -1,0 +1,47 @@
+title: Remove the word "substance"
+subject: remove the word "substance"
+procedure: council
+branch: homoean
+state: merged
+author: Council of Constantinople of 360
+labels: [missing-text]
+tags: [homoean-0360]
+release: Homoean creed of Constantinople
+delete: [latin.md]
+sources:
+  - "Nike: Theodoret, Historia ecclesiastica II 21,3-7, ed. L. Parmentier, GCS 19 (1911), pp. 145-146"
+  - https://archive.org/details/theodoretkirchen00theo
+  - "Constantinople: Athanasius, De synodis 30,2-10, ed. H.-G. Opitz, Athanasius Werke II, pp. 258-259"
+  - https://archive.org/details/AthanasiusWerkeII
+  - https://www.newadvent.org/fathers/2817.htm
+  - "Ulfilas: Socrates, Historia ecclesiastica II 41"
+  - https://www.newadvent.org/fathers/26012.htm
+  - "Law of 386: Codex Theodosianus XVI,1,4"
+  - https://www.thelatinlibrary.com/theodosius/theod16.shtml
+  - "Huneric: Victor of Vita, Historia persecutionis III 5, ed. C. Halm, MGH Auctores antiquissimi III,1 (1879), p. 41"
+  - https://archive.org/details/cuavictorisvitens00vict
+  - "Toledo: Collectio canonum ecclesiae Hispanae (1808), Council of Toledo III, anathema 17, col. 344"
+  - https://archive.org/details/A28009301
+
+versions:
+  - id: nike
+    subject: remove the word "substance", as signed in Nike
+    author: Envoys of the Council of Rimini
+    delete: [latin.md]
+
+reviews:
+  - type: decision
+    by: Envoys of the Council of Rimini
+    version: nike
+    date: 0359-10-10
+    result: signed
+    notes: >-
+      They signed in Nike, in Thrace. The bishops in Rimini had first upheld the creed of Nicaea,
+      and then signed this one too. According to Theodoret, some were frightened and others
+      deceived.
+  - type: decision
+    by: Council of Constantinople
+    date: 0360
+    result: adopted
+    notes: >-
+      The council had begun in December 359. It adopted the formula with some changes.
