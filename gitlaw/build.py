@@ -211,7 +211,8 @@ def main():
     parser.add_argument("output", help="an empty or new directory")
     args = parser.parse_args()
     result = build(load(args.law), args.output)
-    print(f"{len(result.commits)} commits, main is {result.main}")
+    ends = ", ".join(f"{name} is {commit}" for name, commit in result.branches.items())
+    print(f"{len(result.commits)} commits, {ends}")
 
 
 if __name__ == "__main__":
