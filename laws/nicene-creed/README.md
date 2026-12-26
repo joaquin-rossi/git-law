@@ -25,15 +25,15 @@ git diff --word-diff east v1014 -- latin.md
 **A branch starts at the last text that it shares**, not when the churches separated. Those of
 East and West did it centuries after 451.
 
-**The Latin is a translation** until 1546. The versions of 325 and 451 are those of Rusticus,
-from the 6th century, who follows the Greek closely. They are not what was sung in each place.
-Much of what changes in 1546 is another translation, already in use long before. In `east` the
-Latin only stays as it was in 451: its churches use the Greek and other translations.
+**The Latin is a translation**, later than the Greek. That of 325 was copied by Hilary of Poitiers
+some thirty years later. That of 451 is the one that Rome used in baptism, from a manuscript of
+the 7th or 8th century. In `east` it only stays as it was in 451: its churches use the Greek and other
+translations.
 
-**The texts are copied from critical editions**, without mixing them: Schwartz for 325 and 451,
-Opitz and Parmentier for 359 and 360, and an edition of the decrees of Trent for 1546. Each
-pull request cites its own and tells the main variants. The division into lines is not in the
-sources. Square brackets are the editor's.
+**The texts are copied from critical editions**, without mixing them. In Greek, Schwartz for 325
+and 451, and Opitz and Parmentier for 359 and 360. In Latin, Feder for 325, Wilson for 451, and an
+edition of the decrees of Trent for 1546. Each pull request cites its own and tells the main
+variants. The division into lines is not in the sources. Square brackets are the editor's.
 
 The commits before 1970 are dated that year, because git hosts do not accept earlier dates. The
 real dates are in the messages and the pull requests.

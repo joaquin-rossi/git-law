@@ -18,6 +18,9 @@ the project.
 - Each text comes from one recognized edition, cited with its page. Never mix two. Tell the
   variants that matter in the description. Keep the spelling, the iota adscript and the
   brackets of the edition.
+- The Latin of 325 is that of Hilary of Poitiers, and that of 451 the one of the Roman baptism. Do
+  not use that of the acts of Chalcedon (Rusticus): it is only a translation of the acts, and next
+  to the text of Trent its differences look like changes of the creed.
 - In the Latin of 1014 only `filioque` is added to the text of 451, because no text of that
   year survives.
 - One file for each language, with one clause on each line, divided in the same places in

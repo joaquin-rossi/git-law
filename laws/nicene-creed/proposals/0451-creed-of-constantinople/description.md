@@ -11,12 +11,15 @@ says so before 451. Epiphanius has an almost equal creed in 374. Some scholars d
 tradition, such as Hort and Harnack, and many now accept some link with the council. The date
 here is that of Chalcedon, from which Rome knew it.
 
-**Source.** Both texts are in the acts of Chalcedon, edited by Schwartz. The Greek is the one read
-on 451-10-10. In the definition of 451-10-22 the manuscripts mix it with that of Nicaea, and the
-edited text lacks some words, such as *φῶς ἐκ φωτός* and *ἁγίαν*.
+**Source.** The Greek is in the acts of Chalcedon, edited by Schwartz, as it was read on 451-10-10.
+In the definition of 451-10-22 the manuscripts mix it with that of Nicaea, and the edited text
+lacks some words, such as *φῶς ἐκ φωτός* and *ἁγίαν*.
 
-**The Latin is the version of Rusticus**, from the 6th century. It has *deum ex deo*, which is not
-in the Greek, and lacks "holy", "according to the Scriptures" and "suffered", which are.
+**The Latin is not from 451.** It is the one that Rome used in baptism, according to the Gelasian
+Sacramentary, a Roman book in a Frankish manuscript of the 7th or 8th century. It is the oldest
+Roman use of this creed that could be consulted, and it does not have the *Filioque*. It says "I believe" where
+the Greek says "we believe". The edition keeps the grammar of the manuscript, such as
+*consubstantialem Patris*, but makes the spelling uniform.
 
 It is the last text that the branches `west` and `east` share. The churches did not separate then,
 but centuries later.
