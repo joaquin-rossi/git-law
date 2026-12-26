@@ -19,7 +19,8 @@ from .fake_github import FakeGitHub, Interrupted
 
 HERE = Path(__file__).parent
 EXAMPLE = HERE / "laws" / "club-rules"
-LAWS = [*sorted((HERE.parent / "laws").iterdir()), EXAMPLE]
+CLUBS = HERE / "laws" / "two-clubs"
+LAWS = [*sorted((HERE.parent / "laws").iterdir()), EXAMPLE, CLUBS]
 
 
 def git(path, *args):
@@ -37,10 +38,13 @@ class LawTest(unittest.TestCase):
                 self.check_text(law)
 
     def check_history(self, law, result):
-        # One commit in main for each integrated proposal, and no merges.
-        integrated = [result.commits[id] for id in law.history if law.proposals[id].state == "merged"]
-        self.assertEqual(git(result.path, "rev-list", "--reverse", "main").split(), integrated)
-        self.assertEqual(git(result.path, "rev-list", "--all", "--merges"), "")
+        # One commit in its branch for each integrated proposal, and no merges but the declared ones.
+        for branch in result.branches:
+            integrated = [result.commits[id] for id in law.line(branch)]
+            self.assertEqual(git(result.path, "rev-list", "--reverse", "--first-parent", branch).split(), integrated)
+        merges = {commit for id, proposal in law.proposals.items() if proposal.merges
+                  for commit in (result.commits[id], result.heads[id])}
+        self.assertEqual(set(git(result.path, "rev-list", "--all", "--merges").split()), merges)
         # Nothing about the machine that built it.
         for email in git(result.path, "log", "--all", "--format=%ae%n%ce").split():
             self.assertTrue(email.endswith(f"@{law.email_domain}"), email)
@@ -102,6 +106,136 @@ class LawTest(unittest.TestCase):
                 render_reviews(law, law.proposals["2010-clocks"]),
                 ["Approved in #6 (2009-03-01). It takes effect on 2050-01-01."],
             )
+
+    def test_branches(self):
+        """A club splits, each side changes on its own, and they come together."""
+        with tempfile.TemporaryDirectory() as directory:
+            law = load(CLUBS)
+            result = build(law, f"{directory}/repo")
+            show = lambda commit: git(result.path, "ls-tree", "--name-only", commit).split()
+            parents = lambda id: git(result.path, "log", "-1", "--format=%P", result.commits[id]).split()
+            commits = result.commits
+            self.assertEqual(result.branches, {"south": commits["1990-union"], "north": commits["1971-tea"]})
+            self.assertEqual(parents("1971-tea"), [commits["1960-fees"]])
+            self.assertEqual(show("north"), ["README.md", "fees.md", "rules.md", "tea.md"])
+            # The text comes from the branch that receives, plus what the union says.
+            self.assertEqual(parents("1980-union"), [commits["1972-clocks"], commits["1971-tea"]])
+            self.assertEqual(show(commits["1980-union"]), show(commits["1972-clocks"]))
+            self.assertEqual(parents("1990-union"), [commits["1972-clocks"], commits["1971-tea"]])
+            self.assertEqual(git(result.path, "show", "south:tea.md"), "At four.\n")
+            self.assertEqual([(tag, notes) for _, tag, notes in render_releases(law)], [
+                ("v1950", "Since the start."),
+                ("north-1971", "- Charge fees\n- Serve tea\nSince v1950."),
+                ("v1972", "- Charge fees\n- Use clocks\nSince v1950."),
+                ("v1990", "- Unite the clubs again\nSince v1972."),
+            ])
+
+    def test_wrong_branches(self):
+        for file, old, new, error in [
+            ("law.yaml", "north:", "south:", "is the main branch"),
+            ("law.yaml", "north:", "motion:", "is also a procedure"),
+            ("law.yaml", "from: 1960-fees", "from: 1980-union", "from needs a merged proposal"),
+            ("law.yaml", "from: 1960-fees", "from: 1971-tea", "starts nowhere"),
+            ("law.yaml", "from: 1960-fees", "from: 1972-clocks", "north starts later"),
+            ("proposals/1971-tea/proposal.yaml", "branch: north", "branch: west", "unknown branch west"),
+            ("proposals/1990-union/proposal.yaml", "[north]", "[south]", "merges needs other branches"),
+            ("proposals/1995-hours/proposal.yaml", "base: 1990-union", "base: 1971-tea", "is not in south"),
+            ("proposals/1995-hours/proposal.yaml", "base: 1990-union", "base: 1990-union\nmerges: [north]", "nothing to merge"),
+        ]:
+            with self.subTest(new), tempfile.TemporaryDirectory() as directory:
+                path = Path(directory, "law")
+                shutil.copytree(CLUBS, path)
+                text = (path / file).read_text()
+                self.assertIn(old, text)
+                (path / file).write_text(text.replace(old, new))
+                with self.assertRaisesRegex(LawError, error):
+                    build(load(path), f"{directory}/repo")
+
+    def test_publish_branches(self):
+        """Each pull request goes to its branch, and none of them is rewritten."""
+        with tempfile.TemporaryDirectory() as directory, mock.patch("gitlaw.publish.PAUSE", 0), \
+                mock.patch("gitlaw.publish.time.sleep"), contextlib.redirect_stdout(io.StringIO()):
+            path, github, count = Path(directory, "law"), FakeGitHub(f"{directory}/github", "south"), 0
+            shutil.copytree(CLUBS, path)
+
+            def run(target):
+                nonlocal count
+                count += 1
+                law = load(path)
+                result = build(law, f"{directory}/{count}")
+                planned = publish(law, result, target, target.remote, dry=True)
+                self.assertEqual(publish(law, result, target, target.remote), planned)
+                self.assertEqual(publish(law, result, target, target.remote, dry=True), [])
+                return result
+
+            run(github)
+            self.assertEqual([pull["base"]["ref"] for pull in github.pulls], ["south", "north", "south", "south", "south", "south"])
+            self.assertEqual(
+                [github.state(pull) for pull in github.pulls], ["merged", "merged", "merged", "closed", "merged", "draft"]
+            )
+            self.assertEqual(github.merges, [1, 2, 3, 5])
+            self.assertEqual(set(github.protection), {"south", "north"})
+            self.assertEqual([r["tag_name"] for r in github.releases if r["make_latest"] == "true"], ["v1990"])
+
+            broken, writes = FakeGitHub(f"{directory}/broken", "south"), 0
+            law = load(path)
+            result = build(law, f"{directory}/broken-repo")
+            while True:
+                broken.budget = 1
+                try:
+                    publish(law, result, broken, broken.remote)
+                    break
+                except Interrupted:
+                    writes += 1
+                    self.assertLess(writes, 200)
+            self.assertEqual(broken.snapshot(), github.snapshot())
+
+            def edit(file, old, new):
+                text = (path / file).read_text()
+                self.assertIn(old, text)
+                (path / file).write_text(text.replace(old, new))
+
+            # North goes on after the union, and a new branch leaves it. Another union waits as a draft.
+            for id, extra in {
+                "1996-cake": "branch: north\nstate: merged",
+                "1997-union": "merges: [north]\nstate: draft\nbase: 1990-union",
+                "1998-music": "state: merged",
+                "1999-songs": "branch: islands\nstate: merged",
+            }.items():
+                shutil.copytree(path / "proposals/1995-hours", path / "proposals" / id)
+                (path / "proposals" / id / "files/hours.md").rename(path / "proposals" / id / f"files/{id}.md")
+                edit(f"proposals/{id}/proposal.yaml", "state: draft\nbase: 1990-union", extra)
+                edit("law.yaml", "milestones:", f"  - {id}\nmilestones:")
+            edit("law.yaml", "    north:", "    islands:\n      from: 1996-cake\n    north:")
+            run(github)
+            self.assertEqual(github.merges[4:], [7, 9, 10])
+            self.assertIn("islands", github.protection)
+
+            # The draft passes after a later pull request.
+            edit("proposals/1997-union/proposal.yaml", "state: draft\nbase: 1990-union", "state: merged\nmerge_after: 1998-music")
+            result = run(github)
+            self.assertEqual(github.merges[-1], 8)
+            self.assertEqual(
+                git(result.path, "log", "-1", "--format=%P", "south").split(),
+                [result.commits["1998-music"], result.commits["1996-cake"]],
+            )
+            new = FakeGitHub(f"{directory}/new", "south")
+            run(new)
+            self.assertEqual(github.snapshot(), new.snapshot())
+
+            # What is already in any branch cannot change, and neither can the branches.
+            refs, writes = github.snapshot(), github.writes
+            for file, old, new, error in [
+                ("proposals/1971-tea/files/tea.md", "five", "six", "1971-tea would rewrite north"),
+                ("proposals/1999-songs/proposal.yaml", "branch: islands", "branch: north", "islands has 5 commits, but the law only 4"),
+                ("law.yaml", "from: 1996-cake", "from: 1960-fees", "would rewrite islands"),
+            ]:
+                text = (path / file).read_text()
+                edit(file, old, new)
+                with self.subTest(error), self.assertRaisesRegex(LawError, error):
+                    run(github)
+                (path / file).write_text(text)
+            self.assertEqual((github.snapshot(), github.writes), (refs, writes))
 
     def test_dates(self):
         for value, exact, year in [
@@ -247,7 +381,7 @@ class LawTest(unittest.TestCase):
             law, github = load(EXAMPLE), FakeGitHub(f"{directory}/github")
             result = build(law, f"{directory}/repo")
             publish(law, result, github, github.remote)
-            clean, main = github.snapshot(), result.main
+            clean, main = github.snapshot(), result.branches["main"]
             extra = {"id": 1000, "body": "Hello."}
             url = "https://github.invalid/pulls/1"
 
@@ -261,9 +395,9 @@ class LawTest(unittest.TestCase):
                 "#1: remove the assignees": lambda: github.pulls[0].update(assignees=[{"login": "someone"}]),
                 "#1: labels and milestone": lambda: github.pulls[0]["labels"].append({"name": "other"}),
                 "#1: lock": lambda: github.pulls[0].update(locked=False),
-                "settings: protect main": lambda: setattr(github, "protection", None),
-                "settings: protect main ": lambda: github.protection.update(allow_force_pushes={"enabled": True}),
-                "settings: protect main  ": lambda: github.protection.update(required_pull_request_reviews={}),
+                "settings: protect main": lambda: github.protection.clear(),
+                "settings: protect main ": lambda: github.protection["main"].update(allow_force_pushes={"enabled": True}),
+                "settings: protect main  ": lambda: github.protection["main"].update(required_pull_request_reviews={}),
                 "settings: delete_branch_on_merge": lambda: github.settings.update(delete_branch_on_merge=True),
                 "settings: disable security updates": lambda: github.security.add("automated-security-fixes"),
                 "settings: disable vulnerability alerts": lambda: github.security.add("vulnerability-alerts"),
@@ -315,11 +449,11 @@ class LawTest(unittest.TestCase):
             self.assertEqual(github.git("branch", "--list", "main").stdout, "")
             self.assertEqual(github.settings["visibility"], "private")
             self.assertEqual(github.settings["topics"], ["chess", "rules"])
-            self.assertIsNone(github.protection)
+            self.assertEqual(github.protection, {})
 
             run("public", private, ("private", "public"), ("[chess, rules]", "[chess]"), ("  homepage: https://club.invalid\n", ""))
             self.assertEqual(github.settings["visibility"], "public")
-            self.assertTrue(github.protection["enforce_admins"]["enabled"])
+            self.assertTrue(github.protection["rulebook"]["enforce_admins"]["enabled"])
             self.assertEqual(github.settings["topics"], ["chess"])
             self.assertEqual(github.settings["homepage"], "")
 

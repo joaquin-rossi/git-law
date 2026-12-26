@@ -15,6 +15,8 @@ Turns the history of a law into a git repository.
 | A campaign without a final text | A draft pull request |
 | Approved, but not yet in force | An open pull request |
 | A text amended before it passed | Several commits in a branch, one in `main` |
+| A law that splits in two | Another branch next to `main` |
+| Two that come together | A merge commit |
 
 `main` is always the text that was applied at the time, legitimate or not.
 
@@ -100,12 +102,13 @@ repository:
   name: example/club-rules
   description: The rules of an invented chess club
   branch: main                      # optional, like the rest
+  branches: {}                      # see Branches
   homepage: https://club.invalid
   topics: [chess, rules]
   visibility: public                # or private
 ```
 
-Everything but the name and the branch can change after publishing.
+Everything but the name and the branches can change after publishing. New branches can be added.
 
 ### Versions
 
@@ -133,6 +136,39 @@ When a law takes effect in parts, each part is a proposal. Those already approve
 but not yet in force are `state: open`, with a `base`. A part that takes effect after a later
 pull request says so with `merge_after: <id>`: it keeps its number, but reaches
 `main` after that one.
+
+### Branches
+
+When a law splits in two that go on separately, each one is a branch. The main one is
+`branch`, and any other says after which merged proposal it starts:
+
+```yaml
+# law.yaml
+repository:
+  branch: south
+  branches:
+    north:
+      from: 1960-fees
+```
+
+```yaml
+# proposals/1971-tea/proposal.yaml
+branch: north                       # without it, the main one
+```
+
+```yaml
+# proposals/1990-union/proposal.yaml
+merges: [north]                     # what comes together with its branch
+```
+
+The text is never merged by itself: it starts from that of the branch that receives, and the
+proposal adds what the union changed, which can be nothing. A union that failed is a proposal
+with `merges` and `state: closed`. To copy files from the other branch without a union, use
+`restore_from: <id>` and `restore: [<file>]`. If both sides decide on the same thing, each one
+has its own proposal.
+
+Pull request numbers and `order` are common to all branches, and each release is compared
+with the previous one in its branch. [`tests/laws/two-clubs`](tests/laws/two-clubs) is an example.
 
 ### Dates
 
@@ -183,8 +219,8 @@ would refuse. Reviews submitted by hand only give a warning, since GitHub cannot
 delete them, and so do settings that it is not allowed to read, as in some cloud
 environments.
 
-`main` and the pull request numbers never change once published. If an edit would
-rewrite them, `publish` says which proposal is to blame and stops before touching
+`main`, the other `branches` and the pull request numbers never change once published. If an
+edit would rewrite them, `publish` says which proposal is to blame and stops before touching
 anything. Add new proposals at the end of `order`, or delete the repository on
 GitHub and publish again; `publish` never deletes one. To change the README of a
 published repository, add `files/README.md` to a new proposal.

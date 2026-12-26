@@ -1,0 +1,30 @@
+# An invented club that splits in two, and comes together again.
+repository:
+  name: example/two-clubs
+  description: The rules of two invented chess clubs
+  branch: south
+  branches:
+    north:
+      from: 1960-fees
+
+email_domain: clubs.invalid
+utc_offset: '+00:00'
+order:
+  - 1950-rules
+  - 1960-fees
+  - 1971-tea
+  - 1972-clocks
+  - 1980-union
+  - 1990-union
+  - 1995-hours
+milestones:
+  close: []
+  open: []
+labels: {}
+numbers:
+  thousands: ','
+  decimal: .
+
+procedures:
+  motion: {}
+reviews: {}
