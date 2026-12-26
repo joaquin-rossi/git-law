@@ -42,7 +42,7 @@ class Build:
     versions: dict  # Proposal id -> {version id: commit hash}.
     trees: dict  # Proposal id -> {path: content}.
     parents: dict  # Proposal id -> id of the proposal it starts from.
-    main: str
+    branches: dict  # Name of each branch -> commit at its end.
 
 
 def apply(proposal, base, trees):
@@ -120,10 +120,10 @@ def build(law, path):
     git("init", "-q", "-b", law.repository.branch)
     index = {"GIT_INDEX_FILE": str(path.resolve() / ".git" / "build-index")}
     blobs, commits, heads, versions, trees, parents = {}, {}, {}, {}, {}, {}
-    previous = ""  # Last proposal integrated in main.
+    last = {}  # Branch -> last proposal merged in it.
     tick = 0
 
-    def commit(tree, parent, text, *signed):
+    def commit(tree, parents, text, *signed):
         nonlocal tick
         write_blobs(git, blobs, tree.values())
         git("read-tree", "--empty", env=index)
@@ -131,17 +131,25 @@ def build(law, path):
         git("update-index", "--index-info", input=entries, env=index)
         if signed[2].year < EPOCH_YEAR:
             tick += 1
-        parent = ["-p", parent] if parent else []
+        parents = [word for parent in parents if parent for word in ("-p", parent)]
         env = signature(law, *signed, tick)
-        return git("commit-tree", git("write-tree", env=index), *parent, input=text, env=env)
+        return git("commit-tree", git("write-tree", env=index), *parents, input=text, env=env)
 
     def text_after(proposal, parent):
         base = trees.get(parent, {"README.md": law.readme})
         tree = apply(proposal, base, trees)
         # A proposal can bring a new README. Otherwise it stays the same.
         tree["README.md"] = proposal.files.get("README.md", base["README.md"])
-        require(not parent or tree != base, f"{proposal.id}: changes nothing")
+        # Two branches can come together and leave the text as it was.
+        require(not parent or tree != base or proposal.merges, f"{proposal.id}: changes nothing")
         return tree
+
+    def merged_commits(proposal, parent, tips):
+        """The other parents of a commit that merges branches."""
+        for name, tip in tips.items():
+            new = git("rev-list", "--count", f"{commits[parent]}..{commits[tip]}")
+            require(new != "0", f"{proposal.id}: {name} has nothing to merge")
+        return [commits[tip] for tip in tips.values()]
 
     for id in law.history:
         proposal = law.proposals[id]
@@ -154,37 +162,47 @@ def build(law, path):
             amended = {file: tree[file] for file in tree if file not in version.delete} | version.files
             require(amended != tree, f"{id}: version {version.id} changes nothing")
             text = law.render("version.txt", proposal=proposal, version=version) + "\n"
-            head = commit(amended, head, text, version.author, version.author, version.date, None)
+            head = commit(amended, [head], text, version.author, version.author, version.date, None)
             tree, versions[id][version.id] = amended, head
-            git("update-ref", f"refs/heads/{version.branch}", head)
+            git("update-ref", f"refs/heads/{version.head}", head)
 
-        # The branch keeps every version. Main gets a single commit.
+        # Its own branch keeps every version. The one where it is merged gets a single commit.
         text = message(law, proposal, commits)
         merged = proposal.state == "merged"
         if proposal.versions or proposal.merge_after:
             final = text_after(proposal, opened_on)
-            if final != tree:
-                head = commit(final, head, text, *signed)
+            if final != tree or proposal.merges:
+                tips = {name: law.tip(name, proposal.number) for name in proposal.merges}
+                head = commit(final, [head, *merged_commits(proposal, opened_on, tips)], text, *signed)
             heads[id], trees[id], parents[id] = head, final, opened_on
         if merged or id not in heads:
-            parent = previous if merged else opened_on
+            tips = {name: law.tip(name, proposal.number) for name in proposal.merges}
+            parent = opened_on
+            if merged:
+                parent = last.get(proposal.branch) or law.start(proposal.branch)
+                tips = {name: last.get(name) or law.start(name) for name in tips}
             trees[id], parents[id] = text_after(proposal, parent), parent
-            commits[id] = commit(trees[id], commits.get(parent), text, *signed)
+            commits[id] = commit(
+                trees[id], [commits.get(parent), *merged_commits(proposal, parent, tips)], text, *signed
+            )
             heads.setdefault(id, commits[id])
         else:
             commits[id] = heads[id]
         check_revert(proposal, trees[id], trees, parents)
         if proposal is not law.root:
-            git("update-ref", f"refs/heads/{proposal.branch}", commits[id])
+            git("update-ref", f"refs/heads/{proposal.head}", commits[id])
         for tag in proposal.tags:
             git("tag", tag, commits[id])
         if merged:
-            previous = id
+            last[proposal.branch] = id
 
-    git("update-ref", f"refs/heads/{law.repository.branch}", commits[previous])
+    branches = {}
+    for name in [law.repository.branch, *law.repository.branches]:
+        branches[name] = commits[last.get(name) or law.start(name)]
+        git("update-ref", f"refs/heads/{name}", branches[name])
     (path / ".git" / "build-index").unlink()
     git("reset", "-q", "--hard", law.repository.branch)
-    return Build(path, commits, heads, versions, trees, parents, commits[previous])
+    return Build(path, commits, heads, versions, trees, parents, branches)
 
 
 def main():

@@ -37,16 +37,19 @@ When in doubt, do what git would do.
 - A commit subject says what the change does, not which act did it.
 - `main` is linear, with one commit for each merged proposal, and holds the text
   that was applied at the time, legitimate or not.
+- A law that split has a branch for each side, under the same rules. Only a union of both is
+  a merge commit.
 
 ## Engine
 
 - `gitlaw/` knows nothing about any country, procedure or language. Whatever is
   specific goes in `law.yaml`, the templates or the proposals.
 - Builds are deterministic: no clocks, randomness or network.
-- `publish` never rewrites `main` and never deletes a repository.
+- `publish` never rewrites `main` or the other branches of a law, and never deletes a repository.
 - Generated repositories are closed to outsiders. This one accepts issues and
   pull requests.
-- Out of scope: law without an official text, or with several parallel authorities.
+- Out of scope: law without an official text, or whose parallel authorities do not each have
+  their own branch.
 - Every feature needs a test. `tests/laws/club-rules` is the example law.
 
 ## Data

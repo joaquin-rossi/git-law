@@ -39,7 +39,7 @@ SECURITY = {
     "vulnerability reports": "private-vulnerability-reporting",
 }
 
-# Nobody can rewrite or delete the main branch. Pushing to it has to stay possible.
+# Nobody can rewrite or delete the branches of the law. Pushing to them has to stay possible.
 PROTECTION = {
     "enforce_admins": True,
     "allow_force_pushes": False,
@@ -70,19 +70,26 @@ def render_reviews(law, proposal):
 
 def render_releases(law):
     """Name, tag and notes of each release, oldest first."""
-    releases, changes, previous = [], [], None
-    for id in law.history:
-        proposal = law.proposals[id]
-        if proposal.state != "merged":
-            continue
-        if proposal is not law.root:
-            changes.append(proposal)
-        if proposal.release:
-            tag = proposal.tags[0]
-            notes = law.render("release.md", proposal=proposal, changes=changes, previous=previous, tag=tag)
-            releases.append((proposal.release, tag, notes))
-            changes, previous = [], tag
-    return releases
+    releases = {}
+    for branch in [law.repository.branch, *law.repository.branches]:
+        changes, previous = [], None
+        for id in law.line(branch):
+            proposal = law.proposals[id]
+            if proposal is not law.root:
+                changes.append(proposal)
+            if proposal.release:
+                tag = proposal.tags[0]
+                if id not in releases:
+                    notes = law.render("release.md", proposal=proposal, changes=changes, previous=previous, tag=tag)
+                    releases[id] = proposal.release, tag, notes
+                changes, previous = [], tag
+    return [releases[id] for id in law.history if id in releases]
+
+
+def latest_release(law):
+    """The tag of the last release of the main branch."""
+    tags = [law.proposals[id].tags[0] for id in law.line(law.repository.branch) if law.proposals[id].release]
+    return tags[-1] if tags else ""
 
 
 class Forbidden(RuntimeError):
@@ -147,6 +154,7 @@ class Publisher:
             "GIT_TERMINAL_PROMPT": "0",
         }
         self.main = f"refs/heads/{law.repository.branch}"
+        self.branches = [law.repository.branch, *law.repository.branches]
         self.pulls = {}  # Pull request number -> what GitHub knows about it.
         self.milestones = {}  # Title -> what GitHub knows about it.
         self.published = {}  # Ref on GitHub -> commit.
@@ -204,10 +212,14 @@ class Publisher:
         self.extras()
         if self.main not in self.published:
             self.push("push the first text", f"{self.result.commits[self.law.root.id]}:{self.main}")
-        self.protect()
+        for branch in self.branches:
+            if f"refs/heads/{branch}" in self.published:
+                self.protect(branch)
         self.labels()
         self.create_milestones()
         self.pull_requests()
+        for branch in self.law.repository.branches:
+            self.start(branch)
         self.links()
         self.close_milestones()
         self.refs()
@@ -251,11 +263,18 @@ class Publisher:
             if found is not None and found.get("enabled", True):
                 self.change(f"settings: disable {name}", "DELETE", path)
 
-    def protect(self):
+    def start(self, branch):
+        """Create a branch where it leaves another one, unless it exists."""
+        ref = f"refs/heads/{branch}"
+        if ref not in self.published:
+            self.push(f"start {branch}", f"{self.result.commits[self.law.start(branch)]}:{ref}")
+            self.protect(branch)
+
+    def protect(self, branch):
         repository = self.law.repository
         if repository.visibility == "private":
             return  # Free plans do not allow it.
-        path = f"branches/{quote(repository.branch, safe='')}/protection"
+        path = f"branches/{quote(branch, safe='')}/protection"
         current = None if self.missing else self.setting(path, {"enforce_admins": {}})
         # Each rule is an object, which says if it is enabled or only appears when it is.
         # Requiring signatures is not part of what the PUT below sets.
@@ -264,29 +283,39 @@ class Publisher:
             if isinstance(rule, dict) and rule.get("enabled", True) and name != "required_signatures"
         }
         if rules != {"enforce_admins"}:
-            self.change(f"settings: protect {repository.branch}", "PUT", path, PROTECTION)
+            self.change(f"settings: protect {branch}", "PUT", path, PROTECTION)
 
     def check(self, refs):
         """Before changing anything, refuse what would rewrite published history."""
         law, commits = self.law, self.result.commits
-        branch = law.repository.branch
+        main = law.repository.branch
         heads = [ref for ref in refs if ref.startswith("refs/heads/")]
-        require(self.main in refs or not heads, f"{law.repository.name} has no {branch}: its branch cannot be renamed")
-        if self.main in refs:
-            self.git("fetch", "-q", self.remote, self.main)
-            published = self.git("rev-list", "--reverse", "FETCH_HEAD").split()
-            merged = [id for id in law.history if law.proposals[id].state == "merged"]
+        require(self.main in refs or not heads, f"{law.repository.name} has no {main}: its branch cannot be renamed")
+        rewritten = {}  # Proposal id -> branch.
+        for branch in self.branches:
+            if f"refs/heads/{branch}" not in refs:
+                continue
+            self.git("fetch", "-q", self.remote, f"refs/heads/{branch}")
+            published = self.git("rev-list", "--reverse", "--first-parent", "FETCH_HEAD").split()
+            merged = law.line(branch)
             for number, commit in enumerate(published):
                 require(number < len(merged), f"{branch} has {len(published)} commits, but the law only {len(merged)}")
-                require(
-                    commit == commits[merged[number]],
-                    f"{merged[number]} would rewrite {branch}. If it is newly merged, use merge_after. "
-                    f"Otherwise delete {law.repository.name} and publish it again",
-                )
+                if commit != commits[merged[number]]:
+                    rewritten[merged[number]] = branch
+                    break
+        # Merging a branch carries its changes, so the first one is to blame.
+        for id in law.history:
+            require(
+                id not in rewritten,
+                f"{id} would rewrite {rewritten.get(id)}. If it is newly merged, use merge_after. "
+                f"Otherwise delete {law.repository.name} and publish it again",
+            )
         for number, pull in self.pulls.items():
             require(number < len(law.order), f"#{number} is not in the law")
             proposal = law.pull_requests[number - 1]
-            require(pull["head"]["ref"] == proposal.branch, f"#{number} is {pull['head']['ref']}, not {proposal.branch}")
+            require(pull["head"]["ref"] == proposal.head, f"#{number} is {pull['head']['ref']}, not {proposal.head}")
+            base = pull["base"]["ref"]
+            require(base == proposal.branch, f"#{number} goes to {base}, not {proposal.branch}")
             if pull["merged_at"]:
                 require(proposal.state == "merged", f"#{number} {proposal.id} is already merged")
 
@@ -345,27 +374,34 @@ class Publisher:
             if waiting and (
                 not proposal.date.exact
                 or waiting[0].date != proposal.date
-                or self.law.merged_with(self.law.opened_on(proposal)) in waiting
+                or any(self.law.merged_with(id) in waiting for id in self.needs(proposal))
             ):
                 settle()
             self.open(proposal)
             waiting.append(proposal)
         settle()
 
+    def needs(self, proposal):
+        """What has to be merged before its pull request is opened."""
+        return [self.law.opened_on(proposal), *(self.law.tip(name, proposal.number) for name in proposal.merges)]
+
     def open(self, proposal):
         """Create the pull request, or update its text."""
         law, number = self.law, proposal.number
         title, body = render_title(law, proposal), render_body(law, proposal)
         if number not in self.pulls:
+            if proposal.branch != law.repository.branch:
+                self.start(proposal.branch)
             versions = self.result.versions[proposal.id].values()
             first = next(iter(versions), self.result.heads[proposal.id])
             data = {"title": title, "body": body, "draft": proposal.state == "draft"}
-            self.push(None, f"+{first}:refs/heads/{proposal.branch}")
+            self.push(None, f"+{first}:refs/heads/{proposal.head}")
             pull = self.change(f"#{number}: open, {title}", "POST", "pulls", {
-                **data, "head": proposal.branch, "base": law.repository.branch,
+                **data, "head": proposal.head, "base": proposal.branch,
             }) or {
                 **data, "number": number, "node_id": None, "state": "open", "merged_at": None, "labels": [],
-                "assignees": [], "milestone": None, "head": {"ref": proposal.branch, "sha": first},
+                "assignees": [], "milestone": None, "head": {"ref": proposal.head, "sha": first},
+                "base": {"ref": proposal.branch},
             }
             require(pull["number"] == number, f"{proposal.id} got number {pull['number']}")
             self.pulls[number] = pull
@@ -393,8 +429,8 @@ class Publisher:
         if pull["state"] == "closed" and not pull["merged_at"]:
             # GitHub ignores what is pushed to a closed pull request.
             if proposal.state != "closed" or pull["head"]["sha"] != head:
-                if f"refs/heads/{proposal.branch}" not in self.published:
-                    self.push(f"#{number}: restore the branch", f"{pull['head']['sha']}:refs/heads/{proposal.branch}")
+                if f"refs/heads/{proposal.head}" not in self.published:
+                    self.push(f"#{number}: restore the branch", f"{pull['head']['sha']}:refs/heads/{proposal.head}")
                 self.update("reopen", proposal, state="open")
         is_open = self.pulls[number]["state"] == "open"
         if is_open and pull["draft"] != (proposal.state == "draft"):
@@ -430,7 +466,7 @@ class Publisher:
         number = proposal.number
         if self.pulls[number]["head"]["sha"] == commit:
             return
-        self.push(f"#{number}: move to {commit[:7]}", f"+{commit}:refs/heads/{proposal.branch}")
+        self.push(f"#{number}: move to {commit[:7]}", f"+{commit}:refs/heads/{proposal.head}")
         if self.dry:
             self.pulls[number]["head"] = {**self.pulls[number]["head"], "sha": commit}
             return
@@ -442,11 +478,11 @@ class Publisher:
         raise RuntimeError(f"#{number} did not move to {commit}")
 
     def merge(self, proposal):
-        """Moving main to the same commit marks the pull request as merged."""
+        """Moving its branch to the same commit marks the pull request as merged."""
         commit = self.result.commits[proposal.id]
         if not self.pulls[proposal.number]["merged_at"]:
             self.move(proposal, commit)
-            self.push(f"#{proposal.number}: merge", f"{commit}:{self.main}")
+            self.push(f"#{proposal.number}: merge", f"{commit}:refs/heads/{proposal.branch}")
         for other in self.law.pull_requests:
             if other.merge_after == proposal.id:
                 self.merge(other)
@@ -465,13 +501,13 @@ class Publisher:
 
     def refs(self):
         """Push the tags and the branches that are missing, and remove any other."""
-        wanted = {self.main: self.result.main}
+        wanted = {f"refs/heads/{name}": commit for name, commit in self.result.branches.items()}
         for proposal in self.law.proposals.values():
             commits = self.result.versions[proposal.id]
             wanted |= {f"refs/tags/{tag}": self.result.commits[proposal.id] for tag in proposal.tags}
-            wanted |= {f"refs/heads/{version.branch}": commits[version.id] for version in proposal.versions}
+            wanted |= {f"refs/heads/{version.head}": commits[version.id] for version in proposal.versions}
             if proposal.number:
-                wanted[f"refs/heads/{proposal.branch}"] = self.result.commits[proposal.id]
+                wanted[f"refs/heads/{proposal.head}"] = self.result.commits[proposal.id]
         gone = [
             ref for ref in self.published if ref not in wanted and ref.startswith(("refs/heads/", "refs/tags/"))
         ]
@@ -486,7 +522,7 @@ class Publisher:
         for name, tag, notes in releases:
             old = current.pop(tag, None)
             if old is None:
-                latest = "true" if tag == releases[-1][1] else "false"
+                latest = "true" if tag == latest_release(self.law) else "false"
                 data = {"tag_name": tag, "name": name, "body": notes, "make_latest": latest}
                 self.change(f"release {tag}: create", "POST", "releases", data)
             elif not same(old["name"], name) or not same(old["body"], notes):
@@ -505,8 +541,11 @@ class Publisher:
                 state = "merged" if pull["merged_at"] else "draft" if pull["draft"] else pull["state"]
                 if state != proposal.state or pull["head"]["sha"] != self.result.commits[proposal.id]:
                     wrong.append(f"#{pull['number']} is {state}, not {proposal.state}")
-            if self.remote_refs().get(self.main) != self.result.main:
-                wrong.append(f"{self.law.repository.branch} is behind")
+            refs = self.remote_refs()
+            wrong += [
+                f"{name} is behind" for name, commit in self.result.branches.items()
+                if refs.get(f"refs/heads/{name}") != commit
+            ]
             if not wrong:
                 return
             time.sleep(3)

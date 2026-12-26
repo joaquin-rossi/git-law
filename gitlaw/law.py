@@ -73,7 +73,7 @@ class Version:
 
     id: str
     subject: str
-    branch: str
+    head: str  # The branch that keeps it.
     files: dict
     author: str
     date: Date | None = None  # The date of its first review, unless given.
@@ -97,6 +97,8 @@ class Proposal:
     coauthors: list = field(default_factory=list)
     committer: str = ""  # Who made the last review, unless given.
     base: str = ""
+    branch: str = ""  # Where it is merged. The main one, unless given.
+    merges: list = field(default_factory=list)  # Other branches that it brings in.
     merge_after: str = ""  # A later pull request that is merged before this one.
     versions: list = field(default_factory=list)
     milestone: str = ""
@@ -120,7 +122,8 @@ class Proposal:
         return self.decided or self.proposed
 
     @property
-    def branch(self):
+    def head(self):
+        """The branch of its pull request."""
         return f"{self.procedure}/{self.id}"
 
 
@@ -131,6 +134,7 @@ class Repository:
     name: str  # owner/repository
     description: str
     branch: str = "main"
+    branches: dict = field(default_factory=dict)  # Name of any other -> where it starts: {"from": proposal}.
     homepage: str = ""
     topics: list = field(default_factory=list)
     visibility: str = "public"
@@ -155,7 +159,7 @@ class Law:
 
     @property
     def history(self):
-        """Every proposal in the order in which it is built, which is that of main."""
+        """Every proposal in the order in which it is built, which is that of its branch."""
         history = []
 
         def add(id):
@@ -175,16 +179,31 @@ class Law:
             id = self.proposals[id].merge_after
         return self.proposals[id]
 
-    def opened_on(self, proposal):
-        """What main contains when the pull request is opened."""
-        if proposal.base:
-            return proposal.base
-        merged = [
-            id
-            for id in self.history
-            if self.proposals[id].state == "merged" and self.merged_with(id).number < proposal.number
+    def start(self, branch):
+        """The proposal where a branch leaves another one. The main one has none."""
+        return self.repository.branches.get(branch, {}).get("from", "")
+
+    def merged_in(self, branch):
+        return [
+            id for id in self.history if self.proposals[id].state == "merged" and self.proposals[id].branch == branch
         ]
-        return merged[-1] if merged else ""
+
+    def line(self, branch):
+        """What a branch contains, oldest first, without what it got by merging others."""
+        before = []
+        if start := self.start(branch):
+            before = self.line(self.proposals[start].branch)
+            before = before[:before.index(start) + 1]
+        return before + self.merged_in(branch)
+
+    def tip(self, branch, number):
+        """The last proposal of a branch when the pull request with that number is opened."""
+        merged = [id for id in self.merged_in(branch) if self.merged_with(id).number < number]
+        return merged[-1] if merged else self.start(branch)
+
+    def opened_on(self, proposal):
+        """What its branch contains when the pull request is opened."""
+        return proposal.base or self.tip(proposal.branch, proposal.number)
 
     @property
     def root(self):
@@ -248,7 +267,7 @@ def load_versions(directory, data):
         fill(values, ["id", "subject"], ["author", "date", "delete"], where)
         values = {"author": data["author"], **values, "date": parse_date(values.get("date"), where)}
         files = read_files(directory / "versions" / values["id"])
-        versions.append(Version(branch=f"{data['procedure']}/{directory.name}@{values['id']}", files=files, **values))
+        versions.append(Version(head=f"{data['procedure']}/{directory.name}@{values['id']}", files=files, **values))
     folder = directory / "versions"
     folders = {d.name for d in folder.iterdir()} if folder.exists() else set()
     ids = [version.id for version in versions]
@@ -322,6 +341,8 @@ def load(path):
         },
         **settings,
     )
+    for proposal in law.proposals.values():
+        proposal.branch = proposal.branch or law.repository.branch
     validate(law)
     return law
 
@@ -333,7 +354,10 @@ def validate(law):
     require(len(law.order) == len(known), "order has duplicates")
     repository = law.repository
     require(repository.visibility in ("public", "private"), "repository: visibility is public or private")
-    require(repository.branch not in law.procedures, f"repository: {repository.branch} is also a procedure")
+    require(repository.branch not in repository.branches, f"repository: {repository.branch} is the main branch")
+    branches = {repository.branch, *repository.branches}
+    for name in branches:
+        require(name not in law.procedures, f"repository: {name} is also a procedure")
     topics = [topic for topic in repository.topics if not TOPIC.fullmatch(topic)]
     require(not topics, f"repository: topics need lowercase letters, digits and hyphens: {topics}")
     require(set(law.milestones) == {"close", "open"}, "milestones needs close and open")
@@ -354,6 +378,17 @@ def validate(law):
         if proposal.merge_after:
             require(target and proposal.state == target.state == "merged", f"{id}: merge_after needs merged proposals")
             require(target.number > proposal.number > 0, f"{id}: merge_after needs a later proposal")
+            require(target.branch == proposal.branch, f"{id}: merge_after needs a proposal of the same branch")
+    for name, values in repository.branches.items():
+        fill(values or {}, ["from"], [], f"branch {name}")
+        start = law.proposals.get(values["from"])
+        require(start and start.state == "merged", f"branch {name}: from needs a merged proposal")
+        seen = {name}
+        while start.branch != repository.branch:
+            require(start.branch in repository.branches and start.branch not in seen, f"branch {name}: starts nowhere")
+            seen.add(start.branch)
+            start = law.proposals.get(repository.branches[start.branch].get("from"))
+            require(start, f"branch {name}: starts nowhere")
     position = {id: number for number, id in enumerate(law.history)}
     for proposal in law.proposals.values():
         id = proposal.id
@@ -364,12 +399,26 @@ def validate(law):
         require(not proposal.milestone or proposal.milestone in milestones, f"{id}: unknown milestone")
         if proposal is law.root:
             require(proposal.state == "merged" and not proposal.versions, f"{id}: the first one is only a commit")
+            in_main = proposal.branch == repository.branch
+            require(in_main and not proposal.merges, f"{id}: the first one starts the main branch")
         else:
-            in_main = proposal.state == "merged"
-            require(in_main != bool(proposal.base), f"{id}: only proposals outside main take a base")
+            merged = proposal.state == "merged"
+            require(merged != bool(proposal.base), f"{id}: only proposals that are not merged take a base")
+            for name in {proposal.branch, *proposal.merges}:
+                require(name in branches, f"{id}: unknown branch {name}")
+                start = law.start(name)
+                require(
+                    not start or law.merged_with(start).number < proposal.number, f"{id}: {name} starts later"
+                )
+            merges = {proposal.branch, *proposal.merges}
+            require(len(merges) == len(proposal.merges) + 1, f"{id}: merges needs other branches, once each")
         references = set(REFERENCE.findall(proposal.description))
         references |= {*proposal.reverts, *proposal.partially_reverts}
         references |= {x for x in (proposal.base, proposal.restore_from, proposal.superseded_by) if x}
         require(references <= known, f"{id}: unknown proposals {references - known}")
         for other in {*proposal.reverts, *proposal.partially_reverts, proposal.base, proposal.restore_from} - {""}:
             require(position[other] < position[id], f"{id}: {other} comes later")
+        base = proposal.base
+        while base and law.proposals[base].state != "merged":
+            base = law.proposals[base].base
+        require(not base or base in law.line(proposal.branch), f"{id}: {proposal.base} is not in {proposal.branch}")

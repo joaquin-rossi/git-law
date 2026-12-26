@@ -17,7 +17,7 @@ class FakeGitHub:
         self.settings = None
         self.writes = 0  # Changes other than pushes.
         self.actions = True
-        self.protection = None
+        self.protection = {}  # Branch -> its rules.
         self.security = {"automated-security-fixes", "vulnerability-alerts", "private-vulnerability-reporting"}
         self.next = 0  # Last id given to a comment or a release.
         self.pulls, self.comments, self.merges = [], {}, []
@@ -40,7 +40,7 @@ class FakeGitHub:
             if head != pull["head"]["sha"]:
                 pull["head"]["sha"] = head
                 pull["heads"].append(head)
-            if not self.git("merge-base", "--is-ancestor", head, self.branch).returncode:
+            if not self.git("merge-base", "--is-ancestor", head, pull["base"]["ref"]).returncode:
                 pull |= {"state": "closed", "merged_at": "now"}
                 self.merges.append(pull["number"])
 
@@ -53,7 +53,7 @@ class FakeGitHub:
         self.refresh()
         refs = self.git("for-each-ref", "--format=%(refname) %(objectname)").stdout
         pulls = [
-            (p["number"], self.state(p), p["head"], p["title"], p["body"].strip(), p["labels"],
+            (p["number"], self.state(p), p["head"], p["base"], p["title"], p["body"].strip(), p["labels"],
              (p["milestone"] or {}).get("title"), p["locked"], p["assignees"], [c["body"] for c in self.comments.get(p["number"], [])])
             for p in self.pulls
         ]
@@ -122,12 +122,12 @@ class FakeGitHub:
             case "DELETE", ("automated-security-fixes" | "vulnerability-alerts" | "private-vulnerability-reporting") as name:
                 assert name != "private-vulnerability-reporting" or self.settings["visibility"] == "public"
                 self.security.remove(name)
-            case "GET", "branches", self.branch, "protection":
-                return self.protection
-            case "PUT", "branches", self.branch, "protection":
+            case "GET", "branches", branch, "protection":
+                return self.protection.get(branch)
+            case "PUT", "branches", branch, "protection":
                 assert self.settings["visibility"] == "public"
-                assert not self.git("rev-parse", "-q", "--verify", f"refs/heads/{self.branch}").returncode
-                self.protection = {
+                assert not self.git("rev-parse", "-q", "--verify", f"refs/heads/{branch}").returncode
+                self.protection[branch] = {
                     name: {"enabled": rule} if isinstance(rule, bool) else rule
                     for name, rule in data.items() if rule is not None
                 }
@@ -139,12 +139,13 @@ class FakeGitHub:
                 return self.pulls[int(number) - 1]
             case "POST", "pulls":
                 head = self.git("rev-parse", f"refs/heads/{data['head']}").stdout.strip()
-                assert data["base"] == self.branch
-                assert self.git("merge-base", "--is-ancestor", head, self.branch).returncode, "nothing to merge"
+                assert self.git("merge-base", head, data["base"]).stdout, "unknown base"
+                assert self.git("merge-base", "--is-ancestor", head, data["base"]).returncode, "nothing to merge"
                 number = len(self.pulls) + 1
                 self.pulls.append({
                     "number": number, "node_id": number, "state": "open", "merged_at": None, "draft": data["draft"],
-                    "head": {"ref": data["head"], "sha": head}, "heads": [head], "locked": False,
+                    "head": {"ref": data["head"], "sha": head}, "heads": [head],
+                    "base": {"ref": data["base"]}, "locked": False,
                     "title": data["title"], "body": data["body"], "labels": [], "milestone": None,
                     "assignees": [],
                 })
