@@ -6,15 +6,15 @@ base: '1949-constitucion'
 author: Partido Peronista
 labels:
   - texto-pendiente
-  - por-verificar
 sources:
+  - https://www.argentina.gob.ar/normativa/nacional/ley-14404-296692
   - https://dialnet.unirioja.es/descarga/articulo/1952617.pdf
 
 reviews:
   - type: necesidad
     by: Congreso
-    date: 1955-05
+    date: 1955-05-20
     notas: Ley 14.404. La convención no llegó a reunirse.
     fuente:
-      nombre: Dana Montaño
-      url: https://dialnet.unirioja.es/descarga/articulo/1952617.pdf
+      nombre: Ley 14.404
+      url: https://www.argentina.gob.ar/normativa/nacional/ley-14404-296692

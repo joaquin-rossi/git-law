@@ -4,17 +4,15 @@ procedure: convencion
 state: closed
 base: '1866-exportaciones'
 author: Congreso de la Nación
-labels:
-  - texto-pendiente
-  - por-verificar
 sources:
+  - https://www.argentina.gob.ar/normativa/nacional/ley-1030-283634/texto
   - https://es.wikipedia.org/wiki/Historia_constitucional_de_Argentina
 
 reviews:
   - type: necesidad
     by: Congreso
-    date: 1880-09
-    notas: Ley 1030. Nunca se promulgó, porque la provincia cedió la ciudad.
+    date: 1880-09-20
+    notas: Ley 1030, promulgada el 1880-09-21. La convención no se convocó, porque la provincia cedió la ciudad.
     fuente:
-      nombre: Historia constitucional argentina
-      url: https://es.wikipedia.org/wiki/Historia_constitucional_de_Argentina
+      nombre: Ley 1030
+      url: https://www.argentina.gob.ar/normativa/nacional/ley-1030-283634/texto
