@@ -238,6 +238,6 @@ Fix mistakes here, not in the generated repositories.
 
 ## License
 
-Copyright (C) 2026 Joaquín Rossi. Licensed under the GNU Affero General Public
+Copyright (C) 2026-2027 Joaquín Rossi. Licensed under the GNU Affero General Public
 License, version 3 or any later version (`AGPL-3.0-or-later`). See
 [LICENSE](LICENSE).
